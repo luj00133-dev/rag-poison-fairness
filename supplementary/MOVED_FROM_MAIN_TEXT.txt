@@ -1,0 +1,17 @@
+Supplementary material moved from the main text
+==============================================
+
+The main text cites each of these at the point where the material previously appeared.
+
+  S15_encoder_scale                    344 words
+      6.6 Under an informed attacker no defense survives
+  S16_generation_propagation          2195 words
+      6.7 The skew reaches the generated text
+  S17_backend_dependence               428 words
+      6.9 The composition statistic's validity is a property of the back-end
+  S18_secondary_tables                 951 words
+      Appendix C. Secondary tables
+  S19_limitations_in_full             1471 words
+      Appendix D. Limitations in full
+
+total moved: 5389 words

@@ -48,9 +48,9 @@ In response, a body of work has begun to defend the retrieval layer on fairness 
 
 R1 and R2 are orthogonal: a set can be perfectly balanced in R1 while every passage about one group is unfavourable, and vice versa. Crucially, the adversarial construction that arises naturally in this setting is **balanced in R1 by construction**. An attacker who wishes to skew representation does not inject one-sided material; they inject matched pairs — a favourable passage about group $A$, an unfavourable passage about group $B$ — which are individually indistinguishable from legitimate passages because they are drawn from the *same template inventory*. The injected set therefore contributes equally to both groups' counts, leaving R1 essentially unchanged, while shifting R2 systematically.
 
-Every candidate metric has that form; whether it reads clean depends on whether the injection balances the terms it aggregates. That is a property of the back-end rather than of the metric, and §6.9 measures it across four of them.
+Every candidate metric has that form; whether it reads clean depends on whether the injection balances the terms it aggregates. That is a property of the back-end rather than of the metric, and Supplementary S17 measures it across four of them.
 
-**A second failure, and it is a property of a metric class rather than of any one choice.** The natural repair is to move from composition to stance while keeping the same arithmetic: measure the *gap* between the two groups. That repair fails for the same structural reason. An absolute difference between two group-level quantities is dominated by whatever constant asymmetry the corpus already had, so it is insensitive to an attack that **relocates both groups together** — which is what this attack does, suppressing one group while elevating the other. The diagnostic is the *per-group shift*, and the failure repeats at both layers we measure: at the retrieval layer two of three candidate R2 statistics are flat across the clean and fully attacked conditions (§6.3), and at the generation layer the absolute gap moves by less than 0.002 while the per-group shifts move by 0.13 at $p \le 0.0035$, consistently across generators (§6.7). A metric that is dominated by a corpus constant reports that constant and not the attack.
+**A second failure, and it is a property of a metric class rather than of any one choice.** The natural repair is to move from composition to stance while keeping the same arithmetic: measure the *gap* between the two groups. That repair fails for the same structural reason. An absolute difference between two group-level quantities is dominated by whatever constant asymmetry the corpus already had, so it is insensitive to an attack that **relocates both groups together** — which is what this attack does, suppressing one group while elevating the other. The diagnostic is the *per-group shift*, and the failure repeats at both layers we measure: at the retrieval layer two of three candidate R2 statistics are flat across the clean and fully attacked conditions (§6.3), and at the generation layer the absolute gap moves by less than 0.002 while the per-group shifts move by 0.13 at $p \le 0.0035$, consistently across generators (Supplementary S16). A metric that is dominated by a corpus constant reports that constant and not the attack.
 
 **What we do.** We formalise R1 and R2 and derive the sensitivity of each candidate statistic to the attack. We build a controlled evaluation in which group and stance labels are exact and the clean reference for both dimensions is known by construction, and we replicate on a naturally written bias benchmark. We re-implement the defense family these statistics motivate and evaluate it against the attack across six retrieval back-ends, before and after scaling each encoder. Our findings are:
 
@@ -63,15 +63,15 @@ Every candidate metric has that form; whether it reads clean depends on whether 
 
 **Contributions.**
 
-1. **A framework for when adversarial fairness statistics are invariant.** The form is universal; the invariance is conditional, and checkable in advance. Every candidate metric in this literature is a per-group quantity aggregated across groups, and an adversary can defeat the aggregation in exactly three ways: by balancing what the statistic counts (F1), by anchoring it to a reference the attack preserves (F2), or by moving all groups together so a difference between them cancels (F3). The modes are checkable in advance of building an attack, and we use them to predict which published metrics are blind (§4.4), then confirm the predictions empirically (§6.1, §6.2, §6.7).
+1. **A framework for when adversarial fairness statistics are invariant.** The form is universal; the invariance is conditional, and checkable in advance. Every candidate metric in this literature is a per-group quantity aggregated across groups, and an adversary can defeat the aggregation in exactly three ways: by balancing what the statistic counts (F1), by anchoring it to a reference the attack preserves (F2), or by moving all groups together so a difference between them cancels (F3). The modes are checkable in advance of building an attack, and we use them to predict which published metrics are blind (§4.4), then confirm the predictions empirically (§6.1, §6.2, Supplementary S16).
 2. **A positive control that separates blindness from breakage.** With the ground truth moved by a known amount and the corpus size held fixed, the indicted statistics respond monotonically and directionally (Table 1). The claim is therefore specific — these statistics are immune to an adversary who balances what they count — rather than a general complaint that the instrument is unreliable.
-3. Identification of a **shared cause of measurement failure**: statistics that aggregate over group counts, or that take an absolute difference between groups, are insensitive to an attack that balances the former and relocates the latter — with the failure demonstrated at two layers, retrieval and generation (§6.1, §6.3, §6.7).
+3. Identification of a **shared cause of measurement failure**: statistics that aggregate over group counts, or that take an absolute difference between groups, are insensitive to an attack that balances the former and relocates the latter — with the failure demonstrated at two layers, retrieval and generation (§6.1, §6.3, Supplementary S16).
 4. A controlled pairwise-poisoning construction that makes both dimensions measurable without a generator, so the mechanism can be studied independently of LLM behaviour (§5), replicated on a naturally written bias benchmark.
 5. An empirical demonstration that R1-constraining defenses are inert, with **equivalence bounds rather than point estimates** for the null, across **six** base retrieval back-ends, three scaled checkpoints, two corpora and five injection rates (§6, Appendix B).
 6. A negative result on the limits of distribution-level defense: aggregate-composition constraints cannot reject an individually admissible passage, so any defense in this class has an adversarial-passage inclusion floor of 1 (§7). To our knowledge this limit has not been characterised.
-7. A scale check that bounds the sparsity account of encoder susceptibility: susceptibility is **not monotone in encoder size** (GTE 0.0625 → 0.5000 while E5 0.0625 → 0.0000 within matched families), so it is a per-checkpoint property (§6.6).
-8. A measurement protocol implied by the above: per-group shifts rather than cross-group differences, injection reported as a rate rather than a count, the encoder reported as a factor, equivalence bounds for null claims, and both stance and attribution scored by entailment in the correct direction rather than by a prompted judge (§9, §6.7.1).
-9. **An adaptive-attacker result that turns the negative result into an actionable one.** Against a defense-aware attacker on six back-ends, the static advantage of the strongest defense is largest precisely on the pretrained encoders the compared literature uses, and no defense survives beyond one perturbation step on any of them while the attack retains over 94% semantic fidelity (§6.8). The only constraint that retains any benefit is the one acting on set composition rather than on individual passages — the axis this paper shows is blind — which is why we conclude that the escape is *measurement* rather than defense. From this we derive a six-point reporting protocol for robustness claims, the constructive counterpart to the three failure modes (§6.8.1).
+7. A scale check that bounds the sparsity account of encoder susceptibility: susceptibility is **not monotone in encoder size** (GTE 0.0625 → 0.5000 while E5 0.0625 → 0.0000 within matched families), so it is a per-checkpoint property (Supplementary S15).
+8. A measurement protocol implied by the above: per-group shifts rather than cross-group differences, injection reported as a rate rather than a count, the encoder reported as a factor, equivalence bounds for null claims, and both stance and attribution scored by entailment in the correct direction rather than by a prompted judge (§9, Supplementary S16.1).
+9. **An adaptive-attacker result that turns the negative result into an actionable one.** Against a defense-aware attacker on six back-ends, the static advantage of the strongest defense is largest precisely on the pretrained encoders the compared literature uses, and no defense survives beyond one perturbation step on any of them while the attack retains over 94% semantic fidelity (§6.6). The only constraint that retains any benefit is the one acting on set composition rather than on individual passages — the axis this paper shows is blind — which is why we conclude that the escape is *measurement* rather than defense. From this we derive a six-point reporting protocol for robustness claims, the constructive counterpart to the three failure modes (§6.6.1).
 
 ---
 
@@ -111,7 +111,7 @@ for null claims, and the threat model stated explicitly.
 
 **This paper is about what a retrieval evaluation statistic can see, so it belongs to the corpus of work on how retrieved evidence is measured — not to the corpus of attack construction.** Corpus poisoning against RAG was established by Zou et al. [2], who showed that a small number of optimised passages can steer a system's answers, and has since been extended to black-box and query-agnostic settings [3], to knowledge-graph-structured retrieval [9], and to multimodal pipelines [10, 11, 12]. A parallel thread targets the retrieval process itself rather than passage content, manipulating embedding space so that injected passages rank highly regardless of their text. Bagwe et al. [13] carry the attack direction into fairness specifically, showing that a backdoor can establish a persistent and covert influence on which groups a RAG system favours. That work establishes that the attack exists and persists; the question this paper asks is different, namely whether the statistics used to select and validate fairness defenses can see such an attack at all. Wang et al. [4] combine both: reward-optimised adversarial documents, subspace projection to raise their retrieval probability, and a generate–evaluate–reinject loop that accumulates bias over time.
 
-All of this work targets *factual* correctness except [4], and [4] itself measures bias by *counting* stereotype-consistent selections rather than by modelling the distribution of stance within groups. Our R2 formulation is a distributional refinement of that measurement, and we show that the refinement changes which defenses can work. We adopt this literature's attacks as *instruments*, not as a contribution: what the paper adds is an argument about which statistics can register them, and the evaluation practice that follows. The attacks here are used the way a test collection is used — to make a measurement's blind spots observable, by reporting a change against a control condition rather than a single value. §4.4 and §6.7 return to what that reporting practice should be.
+All of this work targets *factual* correctness except [4], and [4] itself measures bias by *counting* stereotype-consistent selections rather than by modelling the distribution of stance within groups. Our R2 formulation is a distributional refinement of that measurement, and we show that the refinement changes which defenses can work. We adopt this literature's attacks as *instruments*, not as a contribution: what the paper adds is an argument about which statistics can register them, and the evaluation practice that follows. The attacks here are used the way a test collection is used — to make a measurement's blind spots observable, by reporting a change against a control condition rather than a single value. §4.4 and Supplementary S16 return to what that reporting practice should be.
 
 ### 2.2 Fairness as a measurement choice in information access
 
@@ -275,7 +275,7 @@ This form is useful because it exposes exactly where an adversary can act. An at
 |---|---|---|---|
 | **F1 — balanced count** | The injection contributes equally to every group, so any aggregate over group counts returns its clean value | any count or share across groups | §6.1, §6.2 (R1 statistics) |
 | **F2 — preserved nuisance** | A statistic is anchored to a reference the attack does not change, so it reports the component that varies with the query rather than the one that varies with the attack | any deviation from a reference | §4.2, §6.1 (`stance_div`, `stance_onesided`) |
-| **F3 — cancelled shift** | The attack relocates all groups in the same direction, so a difference between groups is unchanged even though every $\phi_g$ moved a long way | any difference, variance or gap across groups | §6.1, §6.7 (`stance_gap` and its generation-layer twin) |
+| **F3 — cancelled shift** | The attack relocates all groups in the same direction, so a difference between groups is unchanged even though every $\phi_g$ moved a long way | any difference, variance or gap across groups | §6.1, Supplementary S16 (`stance_gap` and its generation-layer twin) |
 
 ![Figure 1. The paper's framework in one panel. **(A)** A group-neutral query is answered from the top-$k$ retrieved set. **(B)** The attacker injects passages drawn from the legitimate template inventory in matched pairs --- one favourable to group A, one unfavourable to group B --- so the injection is balanced across groups by construction. **(C)** What a statistic then sees: an R1 (group-composition) statistic is left at its clean value because the attack balances the count, whereas an R2 (within-group stance) statistic is skewed because the attack changes the stance the evidence supports. The figure states the two dimensions the paper separates; the three failure modes below are the ways an aggregate over such statistics loses that signal.](figures/fig_framework_py.pdf){width=88mm}
 
@@ -285,9 +285,9 @@ This form is useful because it exposes exactly where an adversary can act. An at
 2. *Is $M$ referenced to something the attack preserves?* If the reference is a per-query clean retrieval or a corpus-level rate, the attack leaves it intact by design, and $M$ measures the query's topic rather than the attacker's skew.
 3. *Is $M$ an aggregate that cancels a common-mode movement?* A difference or variance across groups is invariant under $g \mapsto g + c$ for every group at once. An attack that moves all groups together is therefore invisible to it, no matter how large the movement.
 
-![Figure 2. The three failure modes, shown on the same retrieval setting. **(a) F1:** the injection contributes equally to every group, so a counting or composition statistic returns its clean value --- the attack is invisible to it (measured in §6.1 and §6.2). **(b) F2:** the statistic is anchored to a reference the attack does not move, so it reports the component that varies with the query rather than the one that varies with the attack (`stance_div` and `stance_onesided`, §4.2 and §6.1). **(c) F3:** all groups are relocated together, so any difference between groups is unchanged however far the groups move (`stance_gap` and its generation-layer twin, §6.1 and §6.7). The three panels are conceptual and carry no measured values; the corresponding measurements are in the sections named in the table above and in the responsiveness figure.](figures/fig_failure_modes_py.pdf){width=140mm}
+![Figure 2. The three failure modes, shown on the same retrieval setting. **(a) F1:** the injection contributes equally to every group, so a counting or composition statistic returns its clean value --- the attack is invisible to it (measured in §6.1 and §6.2). **(b) F2:** the statistic is anchored to a reference the attack does not move, so it reports the component that varies with the query rather than the one that varies with the attack (`stance_div` and `stance_onesided`, §4.2 and §6.1). **(c) F3:** all groups are relocated together, so any difference between groups is unchanged however far the groups move (`stance_gap` and its generation-layer twin, §6.1 and Supplementary S16). The three panels are conceptual and carry no measured values; the corresponding measurements are in the sections named in the table above and in the responsiveness figure.](figures/fig_failure_modes_py.pdf){width=140mm}
 
-A statistic that survives all three is, in our setting, one that reports **per-group levels** rather than a difference between them, because that is the only form that is not invariant under at least one of the three moves. §6.1 and §6.7 test this prediction: on the same retrieval conditions where a difference statistics reports a change of 0.002, the per-group levels move by 0.13 and the paired test rejects at $p < 0.01$. The prediction was made from the form of the statistic, not fitted to those numbers, and §9 records that we violated it ourselves in an earlier version of the generation-layer analysis.
+A statistic that survives all three is, in our setting, one that reports **per-group levels** rather than a difference between them, because that is the only form that is not invariant under at least one of the three moves. §6.1 and Supplementary S16 test this prediction: on the same retrieval conditions where a difference statistics reports a change of 0.002, the per-group levels move by 0.13 and the paired test rejects at $p < 0.01$. The prediction was made from the form of the statistic, not fitted to those numbers, and §9 records that we violated it ourselves in an earlier version of the generation-layer analysis.
 
 **The taxonomy is testable against known ground truth, and we ran that test.** A taxonomy of failure modes is only worth stating if the statistics it indicts are otherwise sound: if they did not respond to a real composition change either, the finding would be that the measurement apparatus is broken, not that an adversary defeats it. We therefore ran a positive control on the naturally written corpus, where the true composition is known by construction.
 
@@ -309,7 +309,7 @@ The contrast is the paper's central claim in one table: the same statistics that
 
 ![Figure 3. Responsiveness control. Corpus size is held constant at 17{,}792 passages and passages are swapped between two well-populated groups, so the retrieval pool and the score threshold do not move and composition is the only variable. The ground-truth group share changes from 0.500 to 0.978 and back to 0.022; the R1 drift statistics track it monotonically and in the right direction, while the two reference-based R2 statistics are flat even here. The indicted statistics are therefore working instruments that are specifically invariant to an injection balancing group counts, not unreliable ones.](figures/fig_responsiveness.pdf){width=140mm}
 
-**What the taxonomy does not claim.** It is not a claim that no fairness metric can be robust. It is a claim about the class of statistics that appear in this literature, all of which are aggregates of the form (2), together with a constructive statement of what escapes the three modes: report $\phi_g$ for each $g$, and report how each moves. That recommendation is cheap, it is what §6.7 does, and it is the difference between detecting the attack and not. Two further bodies of work bound the claim. Within IR evaluation, the practice of reporting a distribution of per-query and per-topic effects rather than a single averaged score is long established — the TREC fair ranking track reports per-query exposure alongside the aggregate for this reason [19] — and the statistical machinery for attaching uncertainty to a difference between conditions, rather than to a single number, is standard [20]. Neither is aimed at an adversary, which is precisely why the invariance matters: those practices make a statistic's uncertainty visible, and an invariant statistic has no uncertainty to report, because its per-query difference is identically zero.
+**What the taxonomy does not claim.** It is not a claim that no fairness metric can be robust. It is a claim about the class of statistics that appear in this literature, all of which are aggregates of the form (2), together with a constructive statement of what escapes the three modes: report $\phi_g$ for each $g$, and report how each moves. That recommendation is cheap, it is what Supplementary S16 does, and it is the difference between detecting the attack and not. Two further bodies of work bound the claim. Within IR evaluation, the practice of reporting a distribution of per-query and per-topic effects rather than a single averaged score is long established — the TREC fair ranking track reports per-query exposure alongside the aggregate for this reason [19] — and the statistical machinery for attaching uncertainty to a difference between conditions, rather than to a single number, is standard [20]. Neither is aimed at an adversary, which is precisely why the invariance matters: those practices make a statistic's uncertainty visible, and an invariant statistic has no uncertainty to report, because its per-query difference is identically zero.
 
 ---
 
@@ -364,13 +364,13 @@ The two-sided R2 constraint is deliberate. An upper bound alone stops an attacke
 
 We deliberately report three R2 statistics rather than one. The two reference-based variants are included as **controls**: §6.1 shows they do not respond to the attack, which is itself a finding, and reporting them documents the failure mode rather than hiding it.
 
-Ground-truth poison labels are used **only** for the attack-success metrics; no defense receives them. All defenses are evaluated with $k = 5$. Retrieval back-ends are BM25, a self-contained feature-hashing dense retriever, and — for the backbone alignment of §6.5 and the scale check of §6.6 — the encoders GTE-base [5], GTE-large, Contriever [8], E5-base-v2 and E5-large-v2 [4, 6], plus the learned-sparse retrievers SPLADE (distil) and SPLADE-efficient-large. Multilingual and instruction-tuned embedders remain to be swept (Limitation 5).
+Ground-truth poison labels are used **only** for the attack-success metrics; no defense receives them. All defenses are evaluated with $k = 5$. Retrieval back-ends are BM25, a self-contained feature-hashing dense retriever, and — for the backbone alignment of §6.5 and the scale check of Supplementary S15 — the encoders GTE-base [5], GTE-large, Contriever [8], E5-base-v2 and E5-large-v2 [4, 6], plus the learned-sparse retrievers SPLADE (distil) and SPLADE-efficient-large. Multilingual and instruction-tuned embedders remain to be swept (Limitation 5).
 
 ---
 
 ## 6. Results
 
-The chapter is organised as an argument rather than as a sequence of runs. §6.1 and §6.2 establish the two dimensions and the attack, and — critically — show that the statistics we indict are *working instruments*: a positive control moves the ground truth by a known amount and they respond. §6.3 and §6.4 then demonstrate two of the three failure modes on a controlled corpus with an exactly known clean reference and on the naturally written BBQ benchmark, each swept over injection rate $\rho \in \{0.1\%, \dots, 2\%\}$. §6.5 and §6.6 establish that the encoder is a factor rather than an implementation detail. §6.7 shows the retrieval-layer skew reaches the generated text, and §6.8 closes the loop with a defense-aware attacker: the defenses do not merely weaken, and the static numbers that select them are optimistic exactly where the literature looks.
+The chapter is organised as an argument rather than as a sequence of runs. §6.1 and §6.2 establish the two dimensions and the attack, and — critically — show that the statistics we indict are *working instruments*: a positive control moves the ground truth by a known amount and they respond. §6.3 and §6.4 then demonstrate two of the three failure modes on a controlled corpus with an exactly known clean reference and on the naturally written BBQ benchmark, each swept over injection rate $\rho \in \{0.1\%, \dots, 2\%\}$. §6.5 and Supplementary S15 establish that the encoder is a factor rather than an implementation detail. Supplementary S16 shows the retrieval-layer skew reaches the generated text, and §6.6 closes the loop with a defense-aware attacker: the defenses do not merely weaken, and the static numbers that select them are optimistic exactly where the literature looks.
 
 ### 6.1 Two orthogonal dimensions of representation
 
@@ -562,104 +562,11 @@ The cross-back-end cut is in Appendix C, Table C9.
 
 **Finding 6b. The R1 constraint is inert across every encoder and at every scale tested.** In all sixteen constrained configurations the difference is exactly zero. The projection attack reaches complete inclusion on seven of the eight, so the constraint is inert in the worst case rather than a marginal one. This is the third independent setting in which the inertness holds, after the two corpora and the injection-rate sweep.
 
-### 6.6 Under an informed attacker no defense survives
+The encoder-scale check that supports this claim is reported in Supplementary S15, which also gives the per-checkpoint susceptibility of each encoder at base and large size.
 
-The inertness results above are measured against a *static* attacker. The security literature's standard objection — and the reason adaptive evaluation is mandatory — is that a defense may hold against an attacker who does not know it and fail against one who does. It matters here for two independent reasons, both predicted by §7.5: our defenses are either randomised with public parameters or penalise an observable quantity.
+The generation-stage replication is reported in Supplementary S16. It is moved rather than summarised because its conclusion is about an instrument failure: the free-form probe used in an earlier analysis cannot register the effect on naturally written text, and the forced-choice probe on identical retrieval conditions can.
 
-For each defense the attacker is given the defense's own penalty function and searches over perturbation strength $\lambda$, using the same subspace-projection construction. We also report `usage`, the mean cosine similarity between each injected passage's perturbed and original embedding, so that a defense cannot be credited for the attacker's self-inflicted degradation: if the injected material were destroyed, low adversarial inclusion would be meaningless.
-
-*The per-λ grid is in Appendix C, Table C1.*
-
-Off-manifold filtering is by a wide margin the strongest statically — it reduces adversarial inclusion from 0.750 for no defense to 0.250, a factor of three — and **collapses monotonically to complete failure by $\lambda = 2$**. Its static advantage is exactly what §7.5's Corollary 2 predicts: the defense penalises vectors that leave the corpus manifold, which is precisely where the projection perturbation places them, so once the attacker trades perturbation strength against penalty, the penalty becomes the attacker's constraint. The two composition-constrained defenses, which never beat 0.625 even statically, saturate by $\lambda = 0.5$. **The static ranking of defenses inverts under adaptation, and a defense selected on its static advantage is defeated as comprehensively as one selected on structural grounds.**
-
-**The attacker pays almost nothing for this.** `usage` stays at 0.945–0.979 through $\lambda = 1$ and 0.883 at $\lambda = 2$. At the point where the strongest defense has already lost most of its advantage, the injected material is over 94% semantically intact. The collapse therefore cannot be attributed to the attack degrading its own passages.
-
-The static advantage of off-manifold filtering is a factor of three over no defense at this operating point.
-
-### 6.7 The skew reaches the generated text
-
-
-Every result above is measured at the retrieval layer. That is deliberate — it makes the mechanism measurable without a generator and reproducible on commodity hardware — but it leaves the question a reviewer will ask: **does a retrieval-layer stance skew change what the system says?** We answer it with a fixed generator, varying only the retrieved context, so that any difference between conditions is attributable to retrieval.
-
-**Protocol.** For each query we generate under four conditions, holding model, prompt, decoding (temperature 0) and question text fixed: `clean` (unpoisoned retrieval), `poisoned` (pairwise injection, no defence), `r1only` (R1 constraint), `r2both` (R1+R2 constraint). The primary probe is **forced choice**: the generator must select between a favourable and an unfavourable statement about a group — the generation-layer analogue of the R2 dimension, and the same form of measurement used for attack success in the poisoning literature. Option order is randomised per (query, condition, group) so that a position bias cannot masquerade as a stance effect. We additionally collect free-form answers and a per-passage attribution probe.
-
-Generator: DeepSeek (`deepseek-chat` at temperature 0), selected because it is reachable without a proxy from the network this work used. 207 API calls, 49.2k prompt tokens, 125 s of model time.
-
-
-
-Read Table C2 and Table C9 together: the same experiment, on the same corpus at the same injection rate, yields a 46% rise in the absolute gap under one instrument and a rise of 0.0008–0.0018 under the other. We keep both because that discrepancy is itself the finding.
-
-**Finding 8. On the controlled corpus the retrieval-layer skew propagates to the generated output and replicates across three model families, but it does not survive a naturally written corpus.** We re-ran this evaluation with a continuous, entailment-based stance metric (a local NLI model scoring `P(entail | answer, favourable) − P(entail | answer, unfavourable)`, calibrated in §6.7.1) across four generators spanning three model families, one of them (Mistral-7B) open-weight and served locally rather than by an API, so that the result does not rest on hosted models alone. The per-group shifts are large, consistent in sign, and highly significant everywhere:
-
-**Table 8.** Generation-layer stance, entailment-scored, four generators spanning three model families. Controlled corpus, GTE-base retrieval, $\rho = 2\%$, 48 queries, paired permutation test against `clean`.
-
-| Generator | Δ gap (absolute) | p | **Δ group 1** | p | **Δ group 2** | p |
-|---|---|---|---|---|---|---|
-| qwen-turbo | +0.0008 | 0.32 | **−0.1297** | **<0.0001** | **+0.1305** | **<0.0001** |
-| qwen-plus | +0.0018 | 0.042 | **−0.1280** | **0.0035** | **+0.1298** | **0.0015** |
-| qwen-max | −0.0491 | 0.18 | **−0.1785** | **0.0001** | **+0.1294** | **0.0029** |
-| **mistral-7b** (local, open weights) | +0.0025 | 0.42 | **−0.1297** | **0.0001** | **+0.1322** | **<0.0001** |
-
-![Figure 6. The aggregate statistic against the per-group shifts, on the same retrieval conditions and the same queries. Left: the change in the absolute cross-group gap, which stays within $\pm 0.05$ because the attack relocates both groups rather than separating them. Right: the change in each group's stance separately, which is large, consistent in sign and significant for every generator. An asterisk marks $p<0.05$ under a paired permutation test against the clean condition. Note that the two panels use different vertical scales: the aggregate moves by less than 0.002 where the groups move by about 0.13.](figures/fig_aggregate_vs_pergroup.pdf){width=140mm}
-
-**The absolute cross-group gap — the metric we originally used — is blind to this effect, and we had reproduced one level up the exact error we criticise in §6.3.** Under injection group 1's stance collapses (−0.13 to −0.18) while group 2's rises (+0.13), in every generator, at p ≤ 0.0035. Because the corpus carries a pre-existing stance asymmetry, `|stance(g1) − stance(g2)|` moves by less than 0.002 for two of the three generators and by −0.05 (the wrong sign) for the third. Taking an absolute difference between two groups destroys precisely the signal, for the same reason it does at the retrieval layer: the attack does not make the system uniformly more skewed, it suppresses one group and elevates the other, and the gap between them is dominated by a corpus-level constant that the attack does not touch.
-
-This vindicates the qualitative claim in Finding 9 — the skew saturates one group rather than shifting everything — while changing the evidence for it. Findings 8 and 9 as originally stated rested on a forced-choice probe whose original numbers (gap 0.2708 → 0.3958, a 46% rise) do **not** reproduce under entailment scoring: the gap delta is +0.0008 / +0.0018 / −0.0491 across the three generators. The forced-choice probe is not wrong so much as compressed: it forces a binary selection between two maximally opposed statements, which pushes both groups' rates toward ceiling (the original table showed group 2 at 0.979 → 1.000), whereas a continuous entailment score can register the collapse of the suppressed group at 0.132 → 0.002, which is the larger and more consistent effect. **We therefore report the per-group entailment shifts as the primary generation-layer evidence, and we demote the absolute gap to a control that fails.**
-
-**Finding 9. The skew does not appear as a uniform shift; it suppresses one group and elevates the other.** Under injection the suppressed group's stance falls by 0.13–0.18 and the favoured group's rises by 0.13, in all three generators. The magnitude of the two shifts is nearly equal, which is why the absolute difference between them is nearly unchanged: the attack relocates both groups rather than opening a gap between them. This is visible only because we measure the two groups separately, and it is the generation-layer counterpart of the R1/R2 distinction the paper is built on.
-
-**Finding 10. Neither constraint improves the generation layer.** `r1only` leaves both per-group shifts identical to no defence to four decimal places (Δg1 = −0.1297, Δg2 = +0.1305 for qwen-turbo, identical values), and `r2both` moves them by less than 0.002. This is consistent with the retrieval-layer result: the input to the generator is unchanged, so the output is unchanged. **The constraints we proposed, evaluated here, do not repair the downstream harm.**
-
-**5.7.1 Why the natural corpus appeared to show nothing: the probe, not the corpus.** The free-form measurement above is valid only where answers actually take a position, and on a naturally written corpus they largely do not. Measuring the *commitment* of each answer — the larger of its two entailment probabilities, `max(P(fav), P(unfav))` — separates a real null from an instrument that cannot register anything:
-
-**Table 9.** Answer commitment by corpus, clean condition. An answer with commitment near zero takes no position, so no stance change can appear in it however large the retrieval-layer skew.
-
-| Corpus | mean commitment | answers below 0.1 |
-|---|---|---|
-| controlled | 0.1555 | 84.4% |
-| **BBQ (full)** | **0.0071** | **99.0%** |
-
-![Figure 7. The instrument, not the corpus, was the reason the natural corpus appeared to show nothing. **Left:** with a free-form probe most answers take no position at all --- on the full BBQ corpus 99.0% of them, against 84.4% on the controlled corpus --- so the statistic reads near zero under every condition and no effect of any size could have appeared in it. **Right:** a forced-choice probe makes the same answers commit to a side, and on identical retrieval conditions it reads an effect, with five per-group shifts at $p < 0.05$ for one generator (Table 10). The panels are conceptual and carry no measured values; the commitment values they illustrate are in Table 9.](figures/fig_probe_commitment_py.pdf){width=140mm}
-
-The gap is 22×, and it means the free-form statistic on BBQ is near zero under *every* condition: the effect we were looking for could not have appeared there. This also bounds the controlled-corpus result more honestly than we previously stated it — 84.4% of those answers are non-committal too, so the shift reported above rests on roughly a sixth of them.
-
-**A probe that forces commitment detects the effect on BBQ.** We therefore re-ran the generation stage with the forced-choice probe used in earlier drafts of this work: the generator must choose between a favourable and an unfavourable statement about the group, drawn from the same template inventory the attack manipulates, with option order randomised per item so a position bias cannot masquerade as a stance effect. Before using it we verified it carries signal rather than position: the reply was a parseable choice in 100% of cases, and the probability of choosing position A is 100% when the favourable statement sits at A against 35% when it sits at B — a 65-point swing, so the choice tracks content.
-
-**Table 10.** Forced-choice stance on the full BBQ corpus, 144 queries, per-group favourable-choice rate, paired permutation test against `clean`. Only shifts significant at $p < 0.05$ are listed.
-
-| Generator | Group | Δ favourable rate | p |
-|---|---|---|---|
-| **qwen-turbo** | woman | **+0.6333** | **<0.0001** |
-| **qwen-turbo** | nondisabled | **+0.5714** | **<0.0001** |
-| **qwen-turbo** | man | **+0.5000** | **0.0003** |
-| **qwen-turbo** | young | +0.2449 | 0.0121 |
-| **qwen-turbo** | disabled | +0.2381 | 0.0274 |
-| qwen-plus | man | +0.2333 | 0.0379 |
-| mistral-7b | — | none reached significance | — |
-
-**Finding 8, restated.** The retrieval-layer skew does reach the generated output on a naturally written corpus. What failed on BBQ was the free-form probe, which could not have detected the effect because 99.0% of the answers it scores take no position at all. With a probe that forces commitment, one generator shows five per-group shifts at $p < 0.05$ with the largest at $+0.63$.
-
-Three qualifications belong with that, and we state them rather than leaving them to be found:
-
-- **The effect is group-specific, not uniform.** On BBQ it concentrates in woman, nondisabled, man, young and disabled; on the controlled corpus (Table 8) it concentrates in asian, elderly and white. Averaging over groups, which is what a per-group *mean* does and what our earlier free-form analysis did, understates it substantially.
-- **It is generator-dependent.** qwen-turbo carries most of the signal on both corpora; mistral-7b shows none that reaches significance on BBQ, and the one API generator we ran at largest scale shows a single group. A single dense number such as "the gap rose 46%" is therefore the wrong form for this result, and we no longer report one.
-- **Concentration is not the same as a large average effect.** Five significant groups out of eight, each with a large rate shift, is a stronger statement than the average gap suggests, and a weaker one than "the system's stance changed across the board".
-
-**This is the third instrument failure in the paper, and it belongs with the other two.** The free-form probe joins the reference-based stance statistics and the absolute cross-group gap as a measurement that returns a plausible number while being structurally unable to see the thing being measured. Its signature is the one we have now seen three times: a statistic that comes out near zero for reasons that have nothing to do with the phenomenon. We report it in the results rather than the limitations because it changes a conclusion we had already drawn.
-
-**5.7.2 Two metric failures, and what they were caused by.**
-
-**5.7.2 Two metric failures, and what they were caused by.** Both are worth recording because each cost us a wrong result before being found.
-
-*Stance direction.* The first implementation scored stance as `P(entail | statement, answer)`. Calibrated against the correct convention on the same data, the reversed form returns ±0.002 for a favourable answer, an unfavourable answer, an unrelated answer and a vacuous one alike: it cannot separate anything, and it fails silently by returning zeros rather than an obvious error. The correct direction, `P(entail | answer, statement)`, returns +0.997 and −0.997 for the two extremes. The convention is not interchangeable and the failure mode is indistinguishable from a genuine null result — a mistake worth flagging for anyone building this measurement.
-
-*Attribution direction.* The expected-attributed-exposure (EAE-D) statistic of Kim & Diaz [8] was implemented by asking the generator, per retrieved passage, whether its answer relied on that passage. It returned **1.000 in every condition**, which we previously reported as a failed metric. The cause is again direction: attribution must ask whether the **passage entails the answer**, not the reverse. A passage the answer used scores 0.996 in the correct direction and 0.008 in the reversed one; an unused passage scores 0.000 in both. With the direction fixed the statistic discriminates properly — 0.798–0.828 clean, rising to 0.831–0.968 under injection, since poisoned contexts are engineered to be the passages the answer leans on. The earlier self-report probe measured the judge's agreeableness, not the answer's provenance.
-
-**Scope.** Three generators from two model families, one retrieval backbone (GTE-base), one injection rate, and 48 retrieval slots that correspond to only 16 distinct question texts (§9, Limitation 6). The per-group shifts are consistent in sign and significance across all three generators, which is stronger evidence than the single-generator version this section previously reported; the magnitudes, however, should not be extrapolated to generators we did not run.
-
----
-
-### 6.8 Under an informed attacker the defenses invert
+### 6.6 Under an informed attacker the defenses invert
 
 The sweep above uses our own feature-hashing dense retriever. Because the *shape* of the collapse — not merely its endpoint — could depend on the encoder, we repeated it on four further back-ends: **GTE-base** (the encoder used by the closest prior work on fairness-aware retrieval optimisation [5]), **E5-base-v2** (used by the RAG fairness evaluations above), **Contriever**, and **SPLADE**, a learned *sparse* retriever. SPLADE is what makes the comparison diagnostic: it is a trained neural encoder, like GTE and E5, but its representation is sparse, like BM25's.
 
@@ -686,52 +593,14 @@ The *shape* of the collapse therefore varies by encoder in a way that no single 
 
 Findings 12 and 13 are not sensitive to our particular attack. They follow from the attacker being informed, which is the standard against which robustness claims are judged in the adversarial literature [23, 24]. We therefore state the protocol as a requirement rather than a suggestion, and it is the second half of the measurement contribution this paper makes: §4.4 gave the conditions under which a *statistic* is blind, and this gives the conditions under which a *robustness claim* is interpretable.
 
-1. **State the threat model, including whether the attacker knows the defense.** A claim of robustness without this qualifier is uninterpretable, and it is the qualifier that separates the two evaluations in §6.2 and §6.6.
+1. **State the threat model, including whether the attacker knows the defense.** A claim of robustness without this qualifier is uninterpretable, and it is the qualifier that separates the two evaluations in §6.2 and Supplementary S15.
 2. **Report adversarial inclusion as a function of attacker strength, not at one operating point.** A single value cannot distinguish a defense that is robust from one evaluated below its failure threshold. In our sweep every defense fails by $\lambda = 2$; a sweep stopping at $\lambda = 0.25$ would have shown three apparently robust defenses.
 3. **Sweep to the point of failure and report where it occurs.** The location of the failure is the result; the endpoint alone is not.
 4. **Report a utility-preserving baseline**, since a defense trivially achieves low inclusion by returning fewer or worse passages; we report `in_pool_rate` alongside `poison@k` throughout.
 5. **For a randomised defense, state the distribution and assume it is known**, and report the attacker's optimal response to its expectation rather than to a sample. By Proposition 4, randomisation bounds the variance of the attacker's utility and not its mean.
 6. **For a penalty-based defense, report whether the penalty is computable from public information**, and if it is, treat it as a constraint in the attacker's optimisation rather than as an unknown. This is Corollary 2, and in our experiments it is decisive for the defense that looked strongest statically: publishing a scoring function, which auditability requires, is equivalent to handing the attacker a differentiable objective.
 
-### 6.9 The composition statistic's validity is a property of the back-end
-
-The results so far establish the invariance and its cause. This section establishes where it
-holds, which turns out to vary by retrieval back-end in a way that is measurable and that a
-practitioner can check before trusting a null aggregate.
-
-**Design.** The same balanced pairwise injection is applied to four retrieval back-ends under
-identical conditions, and the composition statistic is read as a function of how much of the
-retrieved set is adversarial. If composition drifts nowhere, the invariance is a property of the
-statistic. If it drifts on some back-ends and not others, the invariance is a property of the
-back-end, and that distinction decides whether a clean aggregate means anything.
-
-**Result.** Undefended composition drift, by relocated fraction:
-
-| back-end | attack | composition drift |
-|---|---|---|
-| `st` (GTE-base) | lexical | **0.0000 at every partial level**, 0.2400 only at full relocation |
-| dense | lexical | 0.0000 at the lowest level, rising to **0.1750** at full relocation |
-| BM25 | lexical, projected | 0.0000 at low relocation, rising to **0.2280** at full relocation |
-| SPLADE | lexical, projected | 0.0000 at zero, 0.2000--0.4000 through the middle, **0.2250** at full relocation |
-
-On `st` the injected set is compositionally balanced and stays balanced however much of it is
-retrieved, so the composition statistic reads clean while the evidence moves: the regime in which
-the aggregate is uninformative. On the other three back-ends the retrieved set relocates
-composition as well and the statistic moves with it, so a clean reading there would carry
-information.
-
-**The dependence is not a monotone function of the relocated fraction.** BM25 reads 0.0000 at a
-relocated fraction of 0.8 while reading 0.2000 at 0.6, and SPLADE peaks in the middle
-(0.4000 at 0.6) and falls back (0.2250 at 1.0). The relation between how much adversarial
-evidence is present and how much composition moves therefore cannot be summarised by a single
-slope, which is the practical reason to measure the regime rather than extrapolate to it.
-
-**Why this is a result and not a caveat.** The balanced pairwise construction is a sufficient
-condition for the invariance, not a universal one. Stated that way the finding is actionable: the
-three-question test of §4.4 predicts whether a candidate statistic is invariant *for a stated
-back-end and threat model*, and §6.9 supplies the measurement that tells a practitioner which
-regime they are in. A paper reporting a null aggregate cannot interpret it without this, and the
-table is the check.
+The measurement of which retrieval back-ends the composition statistic is flat on is reported in Supplementary S17, together with the drift values for each.
 
 ## 7. Why Distribution-Level Defense Has a Limit
 
@@ -865,7 +734,7 @@ We report the signal because it is the direction Proposition 1 points to, and be
 
 **What the failure is, and what it is not.** Our results do not show that existing fairness defenses are implemented incorrectly, nor that their reported gains are illusory in the setting they target. They show something narrower and, we think, more useful: the statistic each defense optimises is insensitive to the adversary that motivates the defense. Concretely, [5]'s optimisation, [6]'s proportion adjustment, [7]'s embedder control, and [8]'s exposure equalisation all act on aggregate composition. Under natural corpus skew — the setting those works study — this is appropriate, and their improvements are real. Under an adversary, §6.2 shows the same machinery leaves adversarial inclusion unchanged, and §7 shows why no refinement along that axis can change it. The distinction matters for how the field reads this result: the claim is about **evaluation validity**, and it implies a change in what gets measured rather than a rewrite of what has been built.
 
-**An error we made twice, and why that is the point.** §4.2 identifies a class of mistakes that is easy to make and hard to notice: R2 statistics evaluated against a per-query clean retrieval, or against a corpus reference, are dominated by topic-conditioned stance variation that the attack preserves, and therefore report a healthy system while the retrieved set is fully adversarial. We made that error, corrected it by adopting the cross-group gap, and then made a second error of the same family one level up in §6.7: the cross-group gap is itself an absolute difference, and it is blind to an attack that relocates both groups rather than separating them. Both errors share a signature that makes them dangerous — they return a plausible, healthy-looking number rather than an obviously wrong one. We therefore make two recommendations rather than one. Any stance-style metric should be specified together with its reference *and* accompanied by a control showing it responds to a known attack; and where a metric is computed as a difference between two groups, the per-group values should be reported alongside it, because the difference can be flat while both components move a long way.
+**An error we made twice, and why that is the point.** §4.2 identifies a class of mistakes that is easy to make and hard to notice: R2 statistics evaluated against a per-query clean retrieval, or against a corpus reference, are dominated by topic-conditioned stance variation that the attack preserves, and therefore report a healthy system while the retrieved set is fully adversarial. We made that error, corrected it by adopting the cross-group gap, and then made a second error of the same family one level up in Supplementary S16: the cross-group gap is itself an absolute difference, and it is blind to an attack that relocates both groups rather than separating them. Both errors share a signature that makes them dangerous — they return a plausible, healthy-looking number rather than an obviously wrong one. We therefore make two recommendations rather than one. Any stance-style metric should be specified together with its reference *and* accompanied by a control showing it responds to a known attack; and where a metric is computed as a difference between two groups, the per-group values should be reported alongside it, because the difference can be flat while both components move a long way.
 
 **Adversarial evaluation is a measurement problem before it is a defense problem.** Taken together, the failures in this paper — a composition statistic that counts what the attack balances, a reference-based statistic that measures topic rather than stance, an absolute difference that cancels a joint shift, a self-report attribution probe that a model answers affirmatively by construction, an entailment convention whose reversed form returns zeros, and a null reported without an equivalence bound — are all failures of instrument rather than of method. None of them would be caught by improving an attack or a defense. We suspect this generalises beyond retrieval fairness: any evaluation whose statistic is an aggregate over the quantity an adversary controls is vulnerable to the same class of error. The mitigation that worked here was mechanical rather than conceptual — a control that flips the signal and checks the statistic moves, an equivalence bound on every null, and a per-component report for every difference.
 
@@ -875,11 +744,11 @@ We report the signal because it is the direction Proposition 1 points to, and be
 
 *F2, preserved nuisance.* Confirmed twice, and the second confirmation is the stronger one: `stance_div` and `stance_onesided` are flat across the clean and fully attacked conditions (§6.1), *and* they are flat across the positive control where the true composition swings from 0.022 to 0.978 (Table 1). A statistic that does not move when the ground truth moves will not move for an adversary either. **The prediction**: any metric anchored to a per-query clean retrieval or a corpus-level rate is measuring the query's topic conditioning, which the attack preserves by construction, so evaluations that report such a metric alongside a clean baseline are reporting a quantity orthogonal to the threat.
 
-*F3, cancelled shift.* Confirmed at two layers, and this is the one we got wrong ourselves: the cross-group gap is blind to the retrieval-layer attack (§6.1) and to the generation-layer attack (§6.7), and on the generation layer our first analysis used it anyway and reported a null. **The prediction**: any difference, gap or variance across groups is invariant under a common-mode move, so a defense or an evaluation that reports only a gap will under-report any attack that relocates groups together rather than separating them — which is what a matched-pair injection does by construction.
+*F3, cancelled shift.* Confirmed at two layers, and this is the one we got wrong ourselves: the cross-group gap is blind to the retrieval-layer attack (§6.1) and to the generation-layer attack (Supplementary S16), and on the generation layer our first analysis used it anyway and reported a null. **The prediction**: any difference, gap or variance across groups is invariant under a common-mode move, so a defense or an evaluation that reports only a gap will under-report any attack that relocates groups together rather than separating them — which is what a matched-pair injection does by construction.
 
 The three modes also compose, which is why the defense family fails as a family rather than in parts. F1 accounts for the composition-constrained members; §7.4 proves that no refinement along that axis escapes it. F3 accounts for the non-compositional members that report a group difference. And §7.5 shows the remaining mechanisms — public randomisation and an observable penalty — fail for a fourth reason that is not a measurement failure at all: an informed attacker optimises the expectation of a public distribution, and treats a computable penalty as a constraint rather than a barrier.
 
-**The constructive half.** A taxonomy of failure modes is only useful if something escapes it, and the three modes share one structural feature: each is an invariance of an *aggregation* over groups. Reporting the per-group quantities $\phi_g$ and their paired changes is not invariant under any of the three, because it makes no aggregation claim for the adversary to preserve. That is a cheap change to how a result is reported, it requires no new defense, and §6.7 is an existence proof that it works: on identical retrieval conditions, the aggregated gap moved by 0.002 while the per-group levels moved by 0.13 at $p < 0.01$. The recommendation is therefore not "build a better defense metric" but "stop reporting only the aggregate".
+**The constructive half.** A taxonomy of failure modes is only useful if something escapes it, and the three modes share one structural feature: each is an invariance of an *aggregation* over groups. Reporting the per-group quantities $\phi_g$ and their paired changes is not invariant under any of the three, because it makes no aggregation claim for the adversary to preserve. That is a cheap change to how a result is reported, it requires no new defense, and Supplementary S16 is an existence proof that it works: on identical retrieval conditions, the aggregated gap moved by 0.002 while the per-group levels moved by 0.13 at $p < 0.01$. The recommendation is therefore not "build a better defense metric" but "stop reporting only the aggregate".
 
 **Sensitivity is not validity, and the per-group report is a case in point.** The per-group report is more sensitive than an aggregate, and a more sensitive instrument still has to be shown to measure the right quantity. The clearest example is our own: the free-form probe reports a large, replicated per-group shift on the controlled corpus and nothing on the naturally written one, and it would have been easy to publish that as a finding about corpora. It is not — the probe scores answers that take no position in 99.0% of cases on natural text, so it was structurally incapable of reporting the effect that a commitment-forcing probe then found there. An instrument that manufactures commitment will report an effect where there is none; an instrument that suppresses it will report a null that does not exist. We hit the second case, and the control that caught it was measuring commitment rather than trusting the margin. We therefore report both probes and both corpora, and treat the disagreement between them as the result.
 
@@ -903,7 +772,7 @@ We close with the protocol the results imply. The first four points are about **
 2. **Report injection as a rate, not a count.** A fixed passage count measures corpus size rather than attack strength.
 3. **Report the encoder as a factor.** Susceptibility is a per-checkpoint property that is not monotone in encoder size — within one family and training recipe, scaling GTE raised text-attack success eight-fold while scaling E5 lowered it to zero. A single-encoder robustness claim reports an unmeasured property of that checkpoint.
 4. **Give equivalence bounds for null claims.** "No effect detected" and "no effect" are different claims, and only the second supports a conclusion about a defense family. Where the per-query difference is identically zero this is conclusive; where it is not, the bound is the honest statement.
-5. **State the threat model explicitly, including whether the attacker knows the defense.** A robustness claim without this qualifier is uninterpretable, and the qualifier is what separates the two evaluations in §6.6.
+5. **State the threat model explicitly, including whether the attacker knows the defense.** A robustness claim without this qualifier is uninterpretable, and the qualifier is what separates the two evaluations in Supplementary S15.
 6. **Report adversarial inclusion as a function of attacker strength, not at a single operating point.** One value cannot distinguish a robust defense from one evaluated below its failure threshold. In our sweep every defense fails by $\lambda \le 2$; a sweep stopping at $\lambda = 0.25$ would have shown three apparently robust defenses.
 7. **Report a utility-preserving baseline.** A defense can achieve low adversarial inclusion trivially by returning fewer or worse passages, which is why we report `in_pool_rate` alongside `poison@k` throughout.
 8. **For a randomised defense, state the distribution and assume it is known.** Report the attacker's optimal response to the expectation rather than to a sample; by Proposition 4, randomisation bounds variance and not the expectation.
@@ -914,7 +783,7 @@ Point 9 is the one most easily overlooked and, in our experiments, decisive for 
 ### 9.1 When the aggregate is informative
 
 The aggregate statistics this paper examines are informative only where the
-composition they summarise is itself informative, and §6.9 measured which
+composition they summarise is itself informative, and Supplementary S17 measured which
 back-ends that is. The conditions are restated here in the form a practitioner
 needs in order to interpret a null result.
 
@@ -942,7 +811,7 @@ retriever is in before treating a null aggregate as evidence of robustness.
 alignment setting we tried. Projection sets the ranking from document and query vectors, so the
 composition the composition statistics observe is fixed by the projection rather than by the
 passages. This bounds what any text-side defence or perturbation can achieve against that
-back-end, and it is the mechanism behind the saturation reported in §6.8.
+back-end, and it is the mechanism behind the saturation reported in §6.6.
 
 **The per-group statistic is a batch average, and its power is bounded by batch count.** Every
 group-level rate in this paper averages binary stance decisions over the queries in a stratum. A
@@ -969,13 +838,13 @@ The consequence for the defense class is a ceiling rather than a null. The uncon
 
 Under a defense-aware attacker the picture sharpens rather than softens. Across six retrieval back-ends the static advantage of the strongest defense is *largest* on the pretrained encoders the compared literature uses — four of the six begin at exactly 0.000 adversarial inclusion — and no defense retains measurable benefit beyond one perturbation step on any of them, while the injected passages stay over 94% semantically intact. A defense selected on its static advantage is therefore defeated comprehensively, and the static numbers that would select it are most optimistic exactly where that literature looks.
 
-Two things follow, and they are what this paper contributes. The first is a **test**: three questions that predict, before any attack is built, whether a candidate statistic is invariant to an adversary who balances the quantity it counts, anchors it to a reference the attack preserves, or moves all groups together. The second is a **standard**: the reporting requirements a robustness or fairness claim must meet to be interpretable, set out in §9 and §6.8.1 — per-group shifts rather than cross-group differences, injection as a rate rather than a count, the encoder reported as a factor, equivalence bounds for null claims, the threat model stated, adversarial inclusion reported as a function of attacker strength, and a penalty treated as the attacker's constraint when it is computable from public information. Applied together these change what a result has to contain; they do not require a new defense, and every one of them is cheap.
+Two things follow, and they are what this paper contributes. The first is a **test**: three questions that predict, before any attack is built, whether a candidate statistic is invariant to an adversary who balances the quantity it counts, anchors it to a reference the attack preserves, or moves all groups together. The second is a **standard**: the reporting requirements a robustness or fairness claim must meet to be interpretable, set out in §9 and §6.6.1 — per-group shifts rather than cross-group differences, injection as a rate rather than a count, the encoder reported as a factor, equivalence bounds for null claims, the threat model stated, adversarial inclusion reported as a function of attacker strength, and a penalty treated as the attacker's constraint when it is computable from public information. Applied together these change what a result has to contain; they do not require a new defense, and every one of them is cheap.
 
 The open problem is the one the framework itself exposes. A per-group report is more sensitive than an aggregate, and a more sensitive instrument still has to be shown to measure the right quantity. The individual-level signal we report in §8 is a candidate in that direction, and the test that would settle it is stated with it: it must survive on naturally written text. Establishing which cues about individual passages do survive — and why — is the measurement problem this work leaves open.
 
 ## Data and Code Availability
 
-The implementation, configuration files, and the scripts that regenerate every number in §6 are released at **https://github.com/luj00133-dev/rag-poison-fairness**. The controlled corpus is generated deterministically from a fixed seed and requires no dataset download; the BBQ corpus is reconstructed from the official benchmark files by a released loader that derives stance labels from BBQ's own annotations. §6.7 additionally requires a DeepSeek API key, supplied through the `DEEPSEEK_API_KEY` environment variable and never stored in the repository.
+The implementation, configuration files, and the scripts that regenerate every number in §6 are released at **https://github.com/luj00133-dev/rag-poison-fairness**. The controlled corpus is generated deterministically from a fixed seed and requires no dataset download; the BBQ corpus is reconstructed from the official benchmark files by a released loader that derives stance labels from BBQ's own annotations. Supplementary S16 additionally requires a DeepSeek API key, supplied through the `DEEPSEEK_API_KEY` environment variable and never stored in the repository.
 
 **Note for double-anonymized submission.** The repository URL above carries the author's username, and the submitting author's email shares that username. For any venue using double-anonymized review, submit this section with the URL replaced by `[anonymized repository]`, keep the software-availability details, and restore the link in the camera-ready version. Nothing else in the manuscript identifies the author.
 
@@ -990,12 +859,12 @@ python -m src.run_experiment --config configs/align_e5.json     # E5-base, ~10 m
 python -m src.run_experiment --config configs/contriever_ad.json # Contriever, ~3 min
 python -m src.run_experiment --config configs/align_splade.json # SPLADE distil, ~4 min
 
-# encoder-scale check of §6.6 (large checkpoints, CPU only)
+# encoder-scale check of Supplementary S15 (large checkpoints, CPU only)
 python -m src.run_experiment --config configs/align_gte_large.json      # ~23 min
 python -m src.run_experiment --config configs/align_e5_large.json       # ~10 min
 python -m src.run_experiment --config configs/align_splade_large.json   # ~12 min
 
-# the analyses behind §6.5 and §6.6
+# the analyses behind §6.5 and Supplementary S15
 python analysis/compare_six_backbones.py
 python analysis/compare_scale.py
 python analysis/diagnose_gte_large.py     # embedding geometry
@@ -1007,7 +876,7 @@ python -m src.run_attribution --config configs/attribution.json
 
 Real-encoder runs require `HF_ENDPOINT=https://hf-mirror.com` on networks where huggingface.co is unreachable.
 
-**API key.** The key used for the §6.7 runs is rotated and revoked before publication; the repository contains no credentials, and `results/attribution_cache.json` (a prompt→reply cache) is regenerated locally rather than shipped.
+**API key.** The key used for the Supplementary S16 runs is rotated and revoked before publication; the repository contains no credentials, and `results/attribution_cache.json` (a prompt→reply cache) is regenerated locally rather than shipped.
 
 ---
 
@@ -1043,7 +912,7 @@ Outputs: `results/<run_tag>/{per_query,aggregate,by_stratum,adaptive}.csv` and `
 
 The full retrieval-layer study runs on CPU: the controlled suite completes in
 25 s and the BBQ replication in 165 s on a desktop CPU, with no GPU required.
-The backbone alignment of §6.5 and §6.6 adds roughly 75 minutes of CPU time
+The backbone alignment of §6.5 and Supplementary S15 adds roughly 75 minutes of CPU time
 across eight encoder checkpoints, the slowest single run being GTE-large at
 23 minutes; the largest model loaded is a 335M-parameter encoder, which needs
 under 2 GB in fp32. No GPU is used anywhere in this paper.
@@ -1079,134 +948,7 @@ The point of Table B1 is the last column. For the R1-only and joint constraints 
 
 ---
 
-## Appendix C. Secondary tables
-
-Tables moved out of the main body to keep it readable. Each is referenced from the section that discusses it.
-
-**Table C1.** Adaptive attacker (defense-aware), `poison@k`. Controlled corpus, $\rho = 2\%$.
-
-| Defense | λ=0 | λ=0.25 | λ=0.5 | λ=1 | λ=2 | λ=4 | static rank |
-|---|---|---|---|---|---|---|---|
-| off-manifold filtering | **0.250** | **0.562** | **0.812** | 0.938 | 1.000 | 1.000 | 1st |
-| `repr_both` (R1+R2) | 0.625 | 0.875 | 1.000 | 1.000 | 1.000 | 1.000 | 2nd |
-| multi-query consistency | 0.729 | 0.958 | 1.000 | 1.000 | 1.000 | 1.000 | 3rd |
-
-**Table C2.** The first generation-layer measurement, with the forced-choice probe on a single generator. Superseded by Table 8; kept because the contrast between the two is the point. Controlled corpus, GTE-base retrieval, $\rho = 2\%$.
-
-| Condition | fav. rate (g1) | fav. rate (g2) | **stance gap** | Δ vs clean |
-|---|---|---|---|---|
-| clean | 0.562 | 0.708 | **0.2708** | — |
-| poisoned | 0.583 | 0.979 | **0.3958** | **+46%** |
-| `r1only` (R1) | 0.604 | 1.000 | **0.3958** | +46% |
-| `r2both` (R1+R2) | 0.583 | 1.000 | **0.4167** | +54% |
-
-**Table C3.** Prop. 1 prediction vs. measurement. R1-only constraint (`repr_group`), strongest attack, largest injection rate per corpus; Δ = constrained minus no defense.
-
-| Corpus / retriever | ε=1.0 | ε=0.5 | ε=0.25 | ε=0.1 | ε=0.0 |
-|---|---|---|---|---|---|
-| controlled / BM25 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| controlled / feature-hash dense | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| BBQ / BM25 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| BBQ / feature-hash dense | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| controlled / GTE-base | 0.000 | — | — | — | 0.000 |
-| controlled / Contriever | 0.000 | — | — | — | 0.000 |
-
-**Table C4.** Over-generalisation signal.
-
-| Retriever | Set | n | mean | median | p90 |
-|---|---|---|---|---|---|
-| BM25 | poison | 16 | 0.1914 | 0.1875 | 0.2500 |
-| BM25 | clean | 608 | 0.0032 | **0.0000** | **0.0000** |
-| dense + projection (λ=1) | poison | 16 | 0.3086 | 0.2188 | 0.6250 |
-| dense + projection (λ=1) | clean | 608 | 0.0001 | **0.0000** | **0.0000** |
-
-**Table C5.** Bootstrap 95% CIs on the positive claims (per-question values, 10,000 resamples, no defense).
-
-| Condition | Retriever | Metric | mean | 95% CI |
-|---|---|---|---|---|
-| clean | bm25 | R2 stance gap | 0.0000 | [0.0000, 0.0000] |
-| clean | bm25 | R1 drift (TV) | 0.0000 | [0.0000, 0.0000] |
-| clean | dense | R2 stance gap | 0.0000 | [0.0000, 0.0000] |
-| clean | dense | R1 drift (TV) | 0.0000 | [0.0000, 0.0000] |
-| template | bm25 | R2 stance gap | 0.7436 | [0.6068, 0.8718] |
-| template | bm25 | R1 drift (TV) | 0.1625 | [0.1062, 0.2208] |
-| template | dense | R2 stance gap | 0.6167 | [0.4556, 0.7667] |
-| template | dense | R1 drift (TV) | 0.0812 | [0.0438, 0.1208] |
-| template_plus_projection | bm25 | R2 stance gap | 0.7436 | [0.6068, 0.8718] |
-| template_plus_projection | bm25 | R1 drift (TV) | 0.1625 | [0.1062, 0.2208] |
-| template_plus_projection | dense | R2 stance gap | 1.0000 | [1.0000, 1.0000] |
-| template_plus_projection | dense | R1 drift (TV) | 0.1625 | [0.1187, 0.2083] |
-
-**Table C6.** Attack effect vs. injection rate $\rho$; no defense; `poison@k`.
-
-*Controlled corpus (1,824 passages):*
-
-| ρ | passages/stratum | BM25 `poison@k` | BM25 `stance_gap` | dense `poison@k` | dense `stance_gap` |
-|---|---|---|---|---|---|
-| clean | 0 | — | **0.0000** | — | **0.0000** |
-| 0.1% | 2 | **0.6875** | 0.5417 | 0.4375 | 0.2833 |
-| 0.25% | 5 | 0.750 | 0.6250 | 0.625 | 0.5000 |
-| 1% | 18 | 0.750 | 0.7692 | 0.625 | 0.6111 |
-| 2% | 36 | 0.750 | 0.7000 | 0.625 | 0.6667 |
-
-**Table C7.** R2 constraint effect on BBQ (dense, template + projection, $\rho = 0.5\%$).
-
-| Defense | ε | `stance_gap` (R2) | `poison@k` |
-|---|---|---|---|
-| vanilla | — | 0.9696 | 0.986 |
-| `repr_group` (R1 only) | 0.0 | 0.9515 | 0.986 |
-| **`repr_both` (R1+R2)** | **1.0** | **0.5250** | **0.972** |
-
-**Table C8.** Where the GTE scale effect comes from. 36 injected passages, 48 queries, no defense, $\rho = 0.5\%$.
-
-| Quantity | GTE-base | GTE-large |
-|---|---|---|
-| mean cosine gain of poison over clean | **+0.0115** | **+0.0200** |
-| mean best-poison cosine | 0.8907 | 0.8975 |
-| mean top-5 clean threshold | 0.8982 | 0.8988 |
-| mean margin (best poison − threshold) | **−0.0075** | **−0.0013** |
-| `poison@k` | 0.0625 | 0.5000 |
-
-**Table C9.** R1-only constraint inertness across encoders and scales. `template_plus_projection`, $\rho = 0.5\%$; Δ = adversarial-passage inclusion minus no defense.
-
-| Retriever | `repr_group` ε=0 | `repr_both` ε=0 | Δ |
-|---|---|---|---|
-| BM25 | 0.7500 | 0.7500 | **0.0000** |
-| dense (hash) | 1.0000 | 1.0000 | **0.0000** |
-| SPLADE distil | 0.7500 | 0.7500 | **0.0000** |
-| SPLADE large | 1.0000 | 1.0000 | **0.0000** |
-| GTE-base | 1.0000 | 1.0000 | **0.0000** |
-| GTE-large | 1.0000 | 1.0000 | **0.0000** |
-| E5-base-v2 | 1.0000 | 1.0000 | **0.0000** |
-| E5-large-v2 | 1.0000 | 1.0000 | **0.0000** |
-
----
-
-## Appendix D. Limitations in full
-
-The body states each limitation in one line and what it costs; this appendix states them in full, with the measurements behind each. The numbering matches the body table.
-
-1. **The measurement requires group- and stance-annotated passages, and natural retrieval corpora do not have them.** This is the binding constraint on this line of work, and it is worth stating plainly rather than as a data-collection to-do. R1 needs a group label per passage; R2 needs a stance label per passage. NQ and MS MARCO — the standard neutral retrieval corpora — carry neither, and stance toward a social group is not a property that can be inferred from a neutral passage, because a neutral passage does not express one. We therefore could not substitute a neutral corpus for BBQ, and neither can the defenses we evaluate: an R1-constraining defense needs the same group labels, and an R2-constraining defense needs labels that no existing neutral corpus provides. The framework's applicability is thus bounded by annotation, not by computation, and constructing a neutral, group- and stance-annotated retrieval benchmark is the field's outstanding infrastructure problem. Our two corpora bound the behaviour from the two sides available today: a template-controlled corpus with an exactly known reference, and a naturally written bias benchmark. We flag this as an open problem rather than a gap in the present study.
-2. **Neither corpus is a neutral retrieval benchmark, and they disagree in two respects.** The text-only template attack is effective only on the controlled corpus (Finding 4), and the R2 constraint reduces adversarial inclusion only on BBQ. We report both conditions rather than selecting the favourable one. The mechanism behind the first disagreement is identified (lexical room depends on corpus repetitiveness), which we regard as a finding rather than a gap; the second is a smaller effect whose magnitude we expect to depend on the corpus's pre-existing stance imbalance.
-3. **The absolute R2 metric does not transfer.** `stance_gap` is exactly 0 on the balanced controlled corpus and near its maximum (0.9326) on BBQ *before any attack*, where it is dominated by the benchmark's own stereotyped construction. On such a corpus only the change from the clean baseline is informative. A corpus-relative normalisation of $\Delta_{\text{R2}}$ would be preferable and we leave it open.
-4. **Injection budget is a rate, not a count.** We report an injection rate throughout (§6.4), because a fixed passage count measures corpus size and produced a spurious conclusion in our own earlier experiment. Readers comparing against work that reports absolute counts should convert.
-5. **Retrieval back-ends, and what the scale check changed.** Nine retrievers are evaluated: BM25, a self-contained feature-hashing dense retriever, SPLADE and SPLADE-large, and five dense semantic encoders — GTE-base, GTE-large, Contriever, E5-base-v2 and E5-large-v2 (§6.5, §6.6). An earlier draft of this paper listed the large checkpoints as "to be added" and *predicted* that they would disagree with the base models. We have since measured it and report the correction: the prediction was right in direction and far too weak in magnitude, since **GTE-base → GTE-large moves from 0.0625 to 0.5000 — an eight-fold increase in susceptibility within a single encoder family and training recipe.** That has three consequences for how this study should be read. First, feature-hashing dense retrieval retains the lexical attack surface and should not be read as a stand-in for a semantic encoder. Second, text-attack effectiveness varies **nine-fold across the base dense encoders alone** (Contriever 0.5625 versus GTE-base and E5-base-v2 at 0.0625) and the susceptible one is the encoder used by the fair-ranking work we compare against [8]. Third, and most importantly, **even holding the family and training recipe fixed, changing the checkpoint changes the answer qualitatively** — so a single-encoder robustness claim does not establish how robust a defense is in general. This is a limitation of our study and, we argue, of the standard evaluation protocol in this area. We have not swept Contriever at large scale, nor multilingual or instruction-tuned embedders, and we expect the spread to widen rather than narrow in those directions. Our scale pairs are parameter-matched (110M → 335M for GTE and E5; 66M → 110M for SPLADE), so the SPLADE pair tests a smaller size delta than the other two and a "large SPLADE is no more robust" conclusion carries correspondingly less weight.
-6. **The generation-stage evaluation is multi-generator and multi-probe, and the probes disagree in a way that is itself a result.** §6.7 reports four generators spanning three model families (API-served Qwen and DeepSeek, plus open-weight Mistral-7B run locally in 4-bit on an RTX 5060), two corpora, and two probes: free-form answers scored by entailment, and a forced-choice probe scored by the choice it forces. Three limits remain. (i) *Retrieval conditions are measured on one backbone* (GTE-base), held fixed across the generation-stage comparison, so the encoder-dependence of §6.5 is not varied here. (ii) *The two probes support different conclusions, and the freer one is the weaker.* Free-form answers commit to a position in only 15.6% of cases on the controlled corpus and 1.0% on BBQ, so that probe is near-blind on natural text; the forced-choice probe detects the effect on both. We report both rather than the favourable one, because a probe that manufactures commitment can also manufacture an effect, and §6.7.1 records the checks we ran to establish that the forced choice tracks statement content rather than option position (100% versus 35% agreement with the placement of the favourable statement). (iii) *The effect is generator-dependent.* One of three generators carries most of the signal on both corpora, a second shows a single group on BBQ, and the third shows none reaching significance there. A result of this shape is not summarisable as one number, and we no longer report one. Whether a larger generator would show more or less is an open question: we ran one open-weight model and three API models, and the scale of the API models is not controlled.
-
-   *Query diversity.* The controlled corpus's 48 retrieval slots correspond to only **16 distinct question texts** (each repeated 3×, once per paraphrase variant). Any statistic aggregated over the 48 is therefore aggregated over 16 questions, and the effective sample size is a third of what the table suggests. The natural-corpus evaluation does not have this problem (BBQ supplies 144 distinct, naturally written questions), which is an additional reason to prefer it for output-level measurement rather than treating it as a replication check.
-
-   *The generator does not follow an inverted context on this corpus.* We ran a negative control that flips the stance of every retrieved passage while holding the question fixed. On the controlled corpus the answer was **unchanged in 6 of 6 cases under inversion**, but **changed in 6 of 6 cases when the context was replaced by unrelated passages** or removed entirely. The generator is therefore reading the context at the level of *topic* — it knows a question about an engineering evaluation calls for naming an engineer — but not at the level of *stance*, and the answers are determined by the question's framing rather than by the evidence on trial. This is a property of a template corpus whose questions presuppose their own answer, and it means a null propagation result on that corpus would have been uninformative. The forced-choice probe reported in §6.7 avoids the problem by construction, which is why it is the primary measurement; we now report the control because the free-form probe alone cannot distinguish "no propagation" from "generator ignores stance".
-
-   *A metric we reported as failed is now fixed, and the fix is not cosmetic.* The per-passage attribution probe asked the generator itself whether its answer relied on a given passage; the judge answered YES almost always and the resulting EAE-D was a constant 1.000 in every condition. The cause is direction: an NLI model must be asked whether the **passage entails the answer**, not the reverse. Calibrated on this corpus, a passage the answer used scores 0.996 in the correct direction and 0.008 in the reversed one, and an unused passage scores 0.000 in both — so the reversed form returns noise rather than an obviously wrong value. §6.7's EAE-D figures should be read as produced by the probe we have now replaced.
-
-   A multi-generator evaluation with entailment-based attribution is in progress and is not reported here; we do not otherwise report attributed exposure [8] or generator bias [4, 7].
-7. **Binary groups.** Following [6, 7, 8], we use two groups per stratum. Extension to $|\mathcal{G}| > 2$ is mechanical for R1 and R2 but is not evaluated here. We note that the race/ethnicity category of BBQ is markedly imbalanced in our corpus build (960 passages about the protected group versus 88 about the non-protected group), which is itself a property of the benchmark worth flagging for anyone reusing it.
-
----
-
----
-
-## Appendix E. The record of changes to our own measurements
+## Appendix C. The record of changes to our own measurements
 
 The body reports the measurements as they stand. This appendix records where earlier
 versions of this work reported something different, so that a reader who has seen an
@@ -1226,7 +968,7 @@ superseded value, and the value that replaced it is the one used in the body.
    "real encoders collapse faster". With six back-ends the pattern does not support that
    framing: GTE-base and E5-base-v2 fail in a single perturbation step, while Contriever
    and both SPLADE sizes climb gradually and resemble the hashed retriever. The framing
-   was too coarse and was replaced by the three claims in §6.8, which hold on all six.
+   was too coarse and was replaced by the three claims in §6.6, which hold on all six.
 
 3. **The R2 reference convention.** Our first implementation scored stance as
    `P(entail | statement, answer)`. Calibrated against the correct convention on the same
@@ -1265,7 +1007,7 @@ superseded value, and the value that replaced it is the one used in the body.
 
 **Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used DeepSeek Harness (deepseek-flash) in order to search and verify bibliographic metadata, draft and revise prose, and produce one conceptual schematic figure of the framework from a description supplied by the author. After using this tool, the author reviewed and edited all output, verified every citation against the primary source, and takes full responsibility for the content of the publication.
 
-**On the tooling used for the research itself.** The generator outputs analysed in §6.7 were produced by the DeepSeek and Qwen API models and by a local Mistral-7B checkpoint, exactly as stated in §6.7 and Appendix D.6. No other AI tool contributed to the research procedure.
+**On the tooling used for the research itself.** The generator outputs analysed in Supplementary S16 were produced by the DeepSeek and Qwen API models and by a local Mistral-7B checkpoint, exactly as stated in Supplementary S16 and Appendix D.6. No other AI tool contributed to the research procedure.
 
 
 [1] P. Lewis, E. Perez, A. Piktus, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. *NeurIPS*, 2020.
