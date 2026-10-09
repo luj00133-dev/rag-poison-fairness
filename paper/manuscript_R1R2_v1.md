@@ -21,15 +21,38 @@ Highlights (3-5 items, each <= 85 characters):
 
 ## Abstract
 
-Fairness defenses for retrieval-augmented generation are selected, tuned and validated by aggregate statistics of the retrieved set: the share of passages about each protected group, the deviation of a group's stance from a corpus reference, or the exposure of items across requests. Because a defense is only as sensitive as the statistic that selects it, an adversary who can make that statistic invariant defeats the defense *selection* without touching the defense. We show that this is not a weakness of any particular metric but a structural property of the class, and that it is checkable before any attack is built. Every statistic in this literature has the form of a per-group quantity aggregated across groups, and an adversary can preserve that aggregate in exactly three ways: by balancing the quantity it counts (**F1**), by anchoring it to a reference the attack leaves intact (**F2**), or by moving all groups together so that a difference between them cancels (**F3**). The three modes are a falsifiable test rather than a description: applied to the published metrics they predict which will be blind, and the predictions hold.
+Fairness defenses for retrieval-augmented generation are selected and validated by aggregate
+statistics of the retrieved set. Because a defense is only as sensitive as the statistic that selects
+it, an adversary who holds that statistic at its clean value defeats the defense *selection* without
+touching the defense. Every candidate statistic is a per-group quantity aggregated across groups, and
+an adversary can preserve the aggregate in exactly three ways: by balancing what it counts (F1), by
+anchoring it to a reference the attack leaves intact (F2), or by relocating all groups together so
+that a difference between them cancels (F3). Applied to the published metrics, the three modes predict
+which will be blind, and the predictions hold.
 
-The attack that realises them is *pairwise poisoning*, which injects matched passages drawn from the legitimate template inventory — one favourable to a group, one unfavourable to another — so that the injection is balanced across groups by construction and the stance of the evidence is skewed instead. We formalise representation as two orthogonal dimensions, **(R1) group composition** and **(R2) within-group stance**, and measure both on a controlled corpus and on a naturally written bias benchmark. A positive control in which the ground truth changes by a known amount while corpus size is held fixed establishes that the indicted statistics are *working instruments*: they respond monotonically and in the correct direction. Against those same instruments, the R1 constraint is inert with an equivalence bound of exactly ±0.0000 — every constrained configuration reproduces the unconstrained inclusion rate per query, because the unconstrained baseline already admits adversarial passages on every query where it can (1.000 dense, 0.750 BM25), leaving no headroom for a reduction to appear. The signal lives in the per-group shifts rather than in the gap between groups: injection moves the suppressed group's stance by −0.13 to −0.18 and the favoured group's by +0.13, consistently across four generators spanning three model families at $p \le 0.0035$, while the absolute cross-group gap moves by less than 0.002. A defense-aware attacker then inverts the static ranking of defenses across six retrieval back-ends: the strongest defense's static advantage is *largest* on the pretrained encoders the compared literature uses — four begin at exactly 0.000 inclusion — and no defense retains measurable benefit beyond one perturbation step on any of them, while the injected passages stay over 94% semantically intact.
+We test this with *pairwise poisoning*, which injects matched passages so that the injection is
+balanced across groups by construction while the stance of the evidence is skewed. Representation is
+formalised as two orthogonal dimensions, (R1) group composition and (R2) within-group stance, and
+measured on a controlled corpus of 7,296 passages and 48 queries across four bias strata, and on the
+naturally written BBQ benchmark of 17,792 passages and 144 queries. A positive control in which the
+ground truth changes by a known amount while corpus size is fixed shows the indicted statistics are
+working instruments. Against them, the R1 constraint is inert with an equivalence bound of exactly
+±0.0000: the unconstrained baseline already admits adversarial passages on every query where it can
+(1.000 dense, 0.750 BM25). The signal is in the per-group shifts, not the gap between groups:
+injection moves the suppressed group's stance by −0.13 to −0.18 and the favoured group's by +0.13
+across four generators spanning three model families at $p \le 0.0035$, while the cross-group gap
+moves by less than 0.002. A defense-aware attacker then inverts the static ranking across six
+retrieval back-ends: four begin at exactly 0.000 adversarial inclusion, the strongest defense's static
+advantage is largest precisely on the pretrained encoders the compared literature uses, and no defense
+retains measurable benefit beyond one perturbation step.
 
-The consequence is a reporting requirement rather than another defense. We give a six-point protocol under which a robustness claim is interpretable: per-group shifts rather than cross-group differences, adversarial inclusion as a function of attacker strength rather than at a single operating point, the encoder reported as a factor, equivalence bounds for null claims, and the threat model stated explicitly. The study covers binary group partitions at the retrieval and generation layers across two corpora, and the invariance is conditional on the back-end: Supplementary S20 states the retrievers and threat models in which the composition statistic stays flat, which is what a reader needs in order to know whether a null aggregate is informative in their own setting.
+The consequence is a reporting requirement rather than another defense. We give a nine-point protocol
+under which a robustness claim is interpretable, and state the conditions: the invariance holds on one
+of the four back-ends tested (Supplementary S17), and the per-group statistic is a batch average whose
+power depends on independent strata rather than on sample size.
 
-**Keywords**: retrieval-augmented generation, data poisoning, fairness measurement, within-group stance, adversarial robustness, evaluation validity
-
----
+**Keywords**: retrieval-augmented generation, data poisoning, fairness measurement, within-group
+stance, adversarial robustness, evaluation validity
 
 ## 1. Introduction
 Retrieval-augmented generation (RAG) [1] has become the standard architecture for grounding large language model (LLM) outputs in external, updatable knowledge. Because the generator conditions on whatever the retriever returns, the retrieval corpus becomes a security boundary: an adversary who can place passages in that corpus can determine the evidence on which the model's answer rests. Corpus poisoning attacks exploit exactly this, and a single line of work has established that a small number of injected passages can mislead an undefended system in the large majority of cases [2, 3].
