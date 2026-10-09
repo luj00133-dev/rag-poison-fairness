@@ -87,3 +87,5 @@ R2*裂变报告.*
 # prose-process scripts used once while revising the manuscript; the regeneration
 # entry points the paper names are kept
 analysis/rw_*.py
+# failed LaTeX regeneration attempts; the working tex is the source of record
+paper/latex/*.pre-rebuild
