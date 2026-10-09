@@ -1,0 +1,5 @@
+Aggregate fairness statistics cannot see a balanced poisoning attack, because the attacker preserves the very quantity those statistics aggregate.
+Three invariance modes are checkable before any attack is built, so a paper can predict whether its own metric is blind.
+A positive control shows the indicted statistics are working instruments: they respond correctly when ground-truth composition changes.
+Per-group stance moves by 0.13 under injection while the cross-group gap stays flat, so the diagnostic is the per-group shift.
+Across six retrieval back-ends no defense survives an informed attacker beyond one perturbation step, though four look robust statically.
