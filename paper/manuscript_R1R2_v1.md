@@ -120,9 +120,7 @@ it flat on one and moving on three. The invariance is therefore a property of th
 as of the metric, and the condition is checkable.
 
 **Objective 3. What should a report contain for a robustness claim to be interpretable?** The
-practical output is a measurement protocol rather than another defense. Section 7 proves why a
-distribution-level defense family cannot close the gap, Section 7 identifies the individual-level
-evidence a working defense would need, and Section 7 states the reporting requirements: per-group
+practical output is a measurement protocol rather than another defense. Section 7 shows why a distribution-level defense family cannot close the gap. Section 8 identifies the individual-level evidence a working defense would need. Section 9.5 states the reporting requirements: per-group
 shifts rather than cross-group differences, adversarial inclusion as a function of attacker
 strength rather than at one operating point, the encoder reported as a factor, equivalence bounds
 for null claims, and the threat model stated explicitly.
@@ -152,7 +150,7 @@ Across this literature we identify four points of agreement that together define
 
 We therefore study the intersection that has not been studied: an *adversary* acting on the axis that *no* defense constrains.
 
-**Where this sits relative to the measurement literature.** Treating an evaluation statistic as a *measurement* of a theoretical construct — and asking whether it can bear the inferential weight placed on it — is established in the measurement literature, and this paper builds on it. Jacobs and Wallach [17] show that many documented fairness harms are mismatches between the construct a system is supposed to measure and its operationalisation, and they supply construct-validity tools for making those mismatches explicit. Ekstrand et al. [18] make the same argument inside information access, where an aggregate over groups hides the per-group and per-stakeholder structure that a fairness claim depends on, and Oliveira et al. [25] reach it independently from software testing, reporting a RAG fairness regression that a per-model analysis detects and aggregate testing does not. Our contribution is what happens to that argument once the adversary is put back in. Those works establish that an aggregate may fail to represent its construct; we show that under pairwise poisoning the failure is not a matter of degree or of a badly chosen threshold but an *invariance*, and we identify which invariance each candidate statistic has — F1 for anything counting, F2 for anything referenced, F3 for anything differenced — and therefore which construction defeats it. §4.4 states the three modes, §6 confirms them on measurements, and the positive control in the same section separates an invariant instrument from a broken one. The remaining distance from that literature is also the reason our recommendation is a *reporting* rule rather than a new metric: a per-group report is what construct validity requires when no aggregation is safe.
+**Where this sits relative to the measurement literature.** Treating an evaluation statistic as a *measurement* of a theoretical construct — and asking whether it can bear the inferential weight placed on it — is established in the measurement literature, and this paper builds on it. Jacobs and Wallach [17] show that many documented fairness harms are mismatches between the construct a system is supposed to measure and its operationalisation, and they supply construct-validity tools for making those mismatches explicit. Ekstrand et al. [18] make the same argument inside information access, where an aggregate over groups hides the per-group and per-stakeholder structure that a fairness claim depends on, and Oliveira et al. [25] reach it independently from software testing, reporting a RAG fairness regression that a per-model analysis detects and aggregate testing does not. Our contribution is what happens to that argument once the adversary is put back in. Those works establish that an aggregate may fail to represent its construct. Under pairwise poisoning the failure is not a matter of degree or of a badly chosen threshold but an *invariance*. We identify which invariance each candidate statistic has, and therefore which construction defeats it: F1 for anything counting, F2 for anything referenced, F3 for anything differenced. §4.4 states the three modes, §6 confirms them on measurements, and the positive control in the same section separates an invariant instrument from a broken one. The remaining distance from that literature is also the reason our recommendation is a *reporting* rule rather than a new metric: a per-group report is what construct validity requires when no aggregation is safe.
 
 ---
 
@@ -504,7 +502,7 @@ The sweep itself is in Appendix C, Table C6.
 | 1% | 0.993 | 0.993 | 0.972 |
 | 2% | 1.000 | 1.000 | 0.993 |
 
-**The R2 constraint reduces adversarial inclusion on BBQ while the R1 constraint does not, and the pattern holds across the whole rate sweep.** `repr_group` is identical to no defense at every rate (0.903 / 0.972 / 0.986 / 0.993 / 1.000), whereas `repr_both` is weakly better at every rate, with its absolute advantage growing as the attack strengthens (0.021 at 0.5%, 0.007 at 2%) while its R2 advantage is much larger. The effect sizes here are smaller than the fixed-count run reported, and the reason is now clear: that run's comparison was confounded by the injection budget.
+**The R2 constraint reduces adversarial inclusion on BBQ while the R1 constraint does not, and the pattern holds across the whole rate sweep.** `repr_group` is identical to no defense at every rate (0.903 / 0.972 / 0.986 / 0.993 / 1.000). `repr_both` is weakly better at every rate. Its absolute advantage grows as the attack strengthens, from 0.021 at 0.5% to 0.007 at 2%, while its R2 advantage is larger by an order of magnitude. The effect sizes here are smaller than the fixed-count run reported, and the reason is now clear: that run's comparison was confounded by the injection budget.
 
 The operating-point comparison is in Appendix C, Table C7.
 
@@ -529,7 +527,7 @@ The three findings that hold on both corpora and at every injection rate are the
 
 ### 6.5 The diagnostic is the per-group shift, not the gap between groups
 
-The results so far are measured on our own retrievers. The encoders this literature actually uses differ substantially in how much structure an attacker can exploit, so we evaluate the attack across nine retrieval back-ends: BM25 and a self-contained feature-hashing dense retriever; the learned-sparse retriever SPLADE at two sizes; and the dense semantic encoders the compared work uses — GTE-base [5] and its larger sibling GTE-large, Contriever [8], and E5-base-v2 [4, 6] with E5-large-v2. We include SPLADE specifically because it separates two explanations a lexical-versus-semantic comparison cannot: it is sparse like BM25 but learned like a neural encoder. E5 receives its required `query:` / `passage:` prefixes; omitting them degrades retrieval and would distort the comparison.
+The results so far are measured on our own retrievers. The encoders this literature uses differ substantially in how much structure an attacker can exploit, so the attack is evaluated across nine retrieval back-ends. Two are lexical or self-contained: BM25 and a feature-hashing dense retriever. Two are learned-sparse: SPLADE at two sizes. The remaining five are the dense semantic encoders the compared work uses — GTE-base [5] and GTE-large, Contriever [8], and E5-base-v2 [4, 6] with E5-large-v2. We include SPLADE specifically because it separates two explanations a lexical-versus-semantic comparison cannot: it is sparse like BM25 but learned like a neural encoder. E5 receives its required `query:` / `passage:` prefixes; omitting them degrades retrieval and would distort the comparison.
 
 **Table 6.** Projection attack (`template_plus_projection`), $\rho = 0.5\%$, no defense. The scale column pairs each encoder with its larger sibling from the same family and training recipe.
 
@@ -709,11 +707,7 @@ as a gap.
 **From the fairness-targeted attack literature.** Recent work establishes that retrieval-augmented
 generation can be attacked through fairness specifically, showing that a backdoor can create a
 persistent and covert influence on which groups a system favours [13]. That literature answers
-whether such an attack is possible, and its answer is yes. It does not ask whether the statistics
-used to select and validate fairness defenses can detect one, which is a different question with a
-different consequence: an attack that exists is a threat to be defended against, whereas an attack
-that the evaluation cannot see is a defect in the evaluation, and no defense selected by that
-evaluation can be trusted regardless of its reported behaviour. This paper addresses the second
+whether such an attack is possible, and its answer is yes. It does not ask whether the statistics used to select and validate fairness defenses can detect one, and that is a different question with a different consequence. An attack that exists is a threat to be defended against. An attack that the evaluation cannot see is a defect in the evaluation, and no defense selected by that evaluation can be trusted, whatever behaviour it reports. This paper addresses the second
 question, and the finding is that the answer is derivable from the metric's form rather than
 discoverable only by testing each defense in turn.
 
