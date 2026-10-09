@@ -74,28 +74,40 @@ Every candidate metric has that form; whether it reads clean depends on whether 
 
 **A second failure, and it is a property of a metric class rather than of any one choice.** The natural repair is to move from composition to stance while keeping the same arithmetic: measure the *gap* between the two groups. That repair fails for the same structural reason. An absolute difference between two group-level quantities is dominated by whatever constant asymmetry the corpus already had, so it is insensitive to an attack that **relocates both groups together** — which is what this attack does, suppressing one group while elevating the other. The diagnostic is the *per-group shift*, and the failure repeats at both layers we measure: at the retrieval layer two of three candidate R2 statistics are flat across the clean and fully attacked conditions (§6.3), and at the generation layer the absolute gap moves by less than 0.002 while the per-group shifts move by 0.13 at $p \le 0.0035$, consistently across generators (Supplementary S16). A metric that is dominated by a corpus constant reports that constant and not the attack.
 
-**What we do.** We formalise R1 and R2 and derive the sensitivity of each candidate statistic to the attack. We build a controlled evaluation in which group and stance labels are exact and the clean reference for both dimensions is known by construction, and we replicate on a naturally written bias benchmark. We re-implement the defense family these statistics motivate and evaluate it against the attack across six retrieval back-ends, before and after scaling each encoder. Our findings are:
+**What we do.** We formalise R1 and R2 and derive the sensitivity of each candidate statistic to the attack. We build a controlled evaluation in which group and stance labels are exact and the clean reference for both dimensions is known by construction, and we replicate on a naturally written bias benchmark. We re-implement the defense family these statistics motivate and evaluate it against the attack across six retrieval back-ends, before and after scaling each encoder. Our findings are six:
 
-- **The standard statistics are blind, and the blindness is systematic rather than incidental.** On the lexical retriever the composition statistic reads clean however much of the injected set is retrieved, while two of three candidate R2 statistics are flat across the clean and fully attacked conditions; Supplementary S20 states the retrievers and attacks on which each part of this holds. The reason is shared: each aggregates over a quantity the attack does not perturb, either group counts (which the injection balances by construction) or a topic-conditioned component (which it preserves).
-- **The right axis is the per-group shift, and the gap between groups is the wrong one.** Absolute differences between groups are dominated by pre-existing corpus asymmetry and are blind to attacks that relocate both groups. Per-group shifts are large, consistent and highly significant, at both the retrieval and generation layers, and they are what a defense should be selected on.
-- **The R1-only defense is not weak, it is inert — and the reason is a ceiling, which is a stronger statement than a failure to detect an effect.** The unconstrained baseline already admits adversarial passages on every query where it can, so there is no headroom for a reduction to appear even in principle; the per-query difference is identically zero and the equivalence bound is exactly ±0.0000, excluding *any* effect rather than an effect above a threshold. It is not that the constraint cannot change the selection — it does — but that changing the selection does not displace a single adversarial passage.
-- **The encoder must be reported as a factor, not as an implementation detail.** Text-attack susceptibility is predicted by the sparsity of the representation rather than by whether the encoder is learned, but sparsity is a correlate and not a law: enlarging GTE within one family and training recipe makes it eight times more susceptible while enlarging E5 makes it more resistant. A single-encoder robustness claim therefore reports a property of a checkpoint that was never measured.
-- **Aggregates are not the only option: an individual-level signal separates clean from adversarial passages.** We measure the number of distinct queries for which a passage is retrieved, and it separates the two populations cleanly on the controlled corpus. The claim is deliberately narrow and its refutation is specified: a signal of this kind must be shown to survive on naturally written text before it can carry any defensive weight (§7).
-- **Under an informed attacker the defenses do not merely weaken, they invert — and the static numbers are most optimistic exactly where the literature looks.** Sweeping six retrieval back-ends against a defense-aware attacker, the static advantage is *largest* on the pretrained encoders the compared work uses (four begin at exactly 0.000 adversarial inclusion), yet no defense retains measurable benefit beyond one perturbation step on any of them, and the injected passages stay over 94% semantically intact throughout — so the collapse cannot be blamed on the attack destroying its own material. The only configuration that survives at all is the one whose constraint acts on the composition of the retrieved *set* rather than on individual passages — which is precisely the constraint this paper shows is blind. From these results we derive the reporting requirements a robustness claim must meet to be interpretable, and state them as a protocol rather than a suggestion.
+- **The standard statistics are adversarially invariant, and systematically so.** Each aggregates over
+  a quantity the attack does not perturb: group counts, which the injection balances by construction,
+  or a topic-conditioned component, which it preserves. On the lexical retriever the composition
+  statistic reads clean however much of the injected set is retrieved. Supplementary S20 states the
+  retrievers and attacks on which this holds.
 
-**Contributions.**
+- **The right axis is the per-group shift, not the gap between groups.** An absolute difference
+  between groups is dominated by pre-existing corpus asymmetry, so it is blind to an attack that
+  relocates both groups. Per-group shifts are large, consistent and significant at both layers, and
+  they are what a defense should be selected on.
 
-1. **A framework for when adversarial fairness statistics are invariant.** The form is universal; the invariance is conditional, and checkable in advance. Every candidate metric in this literature is a per-group quantity aggregated across groups, and an adversary can defeat the aggregation in exactly three ways: by balancing what the statistic counts (F1), by anchoring it to a reference the attack preserves (F2), or by moving all groups together so a difference between them cancels (F3). The modes are checkable in advance of building an attack, and we use them to predict which published metrics are blind (§4.4), then confirm the predictions empirically (§6.1, §6.2, Supplementary S16).
-2. **A positive control that separates blindness from breakage.** With the ground truth moved by a known amount and the corpus size held fixed, the indicted statistics respond monotonically and directionally (Table 1). The claim is therefore specific — these statistics are immune to an adversary who balances what they count — rather than a general complaint that the instrument is unreliable.
-3. Identification of a **shared cause of measurement failure**: statistics that aggregate over group counts, or that take an absolute difference between groups, are insensitive to an attack that balances the former and relocates the latter — with the failure demonstrated at two layers, retrieval and generation (§6.1, §6.3, Supplementary S16).
-4. A controlled pairwise-poisoning construction that makes both dimensions measurable without a generator, so the mechanism can be studied independently of LLM behaviour (§5), replicated on a naturally written bias benchmark.
-5. An empirical demonstration that R1-constraining defenses are inert, with **equivalence bounds rather than point estimates** for the null, across **six** base retrieval back-ends, three scaled checkpoints, two corpora and five injection rates (§6, Appendix B).
-6. A negative result on the limits of distribution-level defense: aggregate-composition constraints cannot reject an individually admissible passage, so any defense in this class has an adversarial-passage inclusion floor of 1 (§7). To our knowledge this limit has not been characterised.
-7. A scale check that bounds the sparsity account of encoder susceptibility: susceptibility is **not monotone in encoder size** (GTE 0.0625 → 0.5000 while E5 0.0625 → 0.0000 within matched families), so it is a per-checkpoint property (Supplementary S15).
-8. A measurement protocol implied by the above: per-group shifts rather than cross-group differences, injection reported as a rate rather than a count, the encoder reported as a factor, equivalence bounds for null claims, and both stance and attribution scored by entailment in the correct direction rather than by a prompted judge (§7, Supplementary S16.1).
-9. **An adaptive-attacker result that turns the negative result into an actionable one.** Against a defense-aware attacker on six back-ends, the static advantage of the strongest defense is largest precisely on the pretrained encoders the compared literature uses, and no defense survives beyond one perturbation step on any of them while the attack retains over 94% semantic fidelity (§6.6). The only constraint that retains any benefit is the one acting on set composition rather than on individual passages — the axis this paper shows is blind — which is why we conclude that the escape is *measurement* rather than defense. From this we derive a six-point reporting protocol for robustness claims, the constructive counterpart to the three failure modes (§6.6.1).
+- **The R1-only defense is inert rather than weak, and the reason is a ceiling.** The unconstrained
+  baseline already admits adversarial passages on every query where it can, so no reduction is
+  available even in principle: the per-query difference is identically zero and the equivalence bound
+  is exactly ±0.0000. The constraint does change which passages are selected, and not one adversarial
+  passage is displaced.
 
----
+- **The encoder is a factor, not an implementation detail.** Susceptibility is predicted by the
+  sparsity of the representation, but sparsity is a correlate rather than a law: enlarging GTE within
+  one family and recipe makes it eight times more susceptible, while enlarging E5 makes it more
+  resistant. A single-encoder robustness claim reports a property of a checkpoint that was never
+  measured.
+
+- **Aggregates are not the only option.** The number of distinct queries for which a passage is
+  retrieved separates clean from adversarial passages on the controlled corpus. The claim is
+  deliberately narrow and its refutation is specified: such a signal must survive on naturally
+  written text before it can carry defensive weight (Section 8).
+
+- **Under an informed attacker the defenses do not merely weaken, they invert.** Across six retrieval
+  back-ends the static advantage is largest on the pretrained encoders the compared work uses, yet no
+  defense retains measurable benefit beyond one perturbation step, while the injected passages stay
+  over 94% semantically intact.
 
 ### 1.2 Research objectives
 
@@ -761,17 +773,32 @@ We close with the protocol the results imply. The first four points are about **
 Point 9 is the one most easily overlooked and, in our experiments, decisive for the defense that looked strongest statically. Point 5 is the one most often omitted in this literature. Points 1–4 are prerequisites for a fairness statistic to be reported at all under adversarial conditions, and points 5–9 for a robustness claim to be credited.
 
 ## 10. Conclusion
-Fairness defenses for retrieval-augmented generation are chosen and validated by aggregate statistics of the retrieved set. We have shown that the standard statistics are adversarially invariant: an attacker who balances what they count, preserves what they reference, or relocates all groups together leaves the statistic at its clean value while controlling the evidence. The invariance has one cause, it is predictable from the form of the statistic rather than measured after the fact, and the defense failure that follows is a consequence of it rather than a separate phenomenon.
 
-The two dimensions we separate make the mechanism visible. **R1** is group composition; **R2** is within-group stance. Pairwise poisoning is balanced in R1 by construction, because the injected passages are matched pairs drawn from the legitimate template inventory, so every composition statistic reads clean while the stance of the evidence is skewed. The natural repair — move to stance and keep the same arithmetic, measuring the gap between groups — fails for the same structural reason: an absolute difference is dominated by the corpus's pre-existing asymmetry and is blind to an attack that relocates both groups. The diagnostic is the per-group shift, and it is large and consistent where the aggregate is not: the suppressed group's stance moves by −0.13 to −0.18 and the favoured group's by +0.13 across four generators spanning three model families at $p \le 0.0035$, while the absolute cross-group gap moves by less than 0.002.
+Fairness defenses for retrieval-augmented generation are chosen and validated by aggregate statistics
+of the retrieved set, and those statistics are adversarially invariant. An attacker who balances what
+they count, preserves what they reference, or relocates all groups together leaves the statistic at
+its clean value while controlling the evidence. The invariance has one cause, it is predictable from
+the form of the statistic rather than measured after the fact, and the defense failure that follows is
+a consequence of it rather than a separate phenomenon.
 
-The consequence for the defense class is a ceiling rather than a null. The unconstrained baseline already admits adversarial passages on every query where it can, so no reduction is available even in principle; the per-query difference is identically zero and the equivalence bound is exactly ±0.0000. The constraint does change which passages are selected — it moves the R2 stance gap substantially — and that is precisely the point: selection changes, and not one adversarial passage is displaced. Extending the constraint to a second dimension improves the statistic it measures without changing adversarial inclusion. The problem is one of detection, not of optimisation, and detection requires evidence about individual passages rather than about the set they belong to.
+Because the failure is structural, the repair is measurement rather than optimisation. The
+composition statistic cannot be made sensitive by tightening it: the unconstrained baseline already
+admits adversarial passages on every query where it can, so the per-query difference is identically
+zero and the equivalence bound is exactly ±0.0000. What changes the picture is measuring the
+per-group shift, which is large and consistent where the aggregate is not.
 
-Under a defense-aware attacker the picture sharpens rather than softens. Across six retrieval back-ends the static advantage of the strongest defense is *largest* on the pretrained encoders the compared literature uses — four of the six begin at exactly 0.000 adversarial inclusion — and no defense retains measurable benefit beyond one perturbation step on any of them, while the injected passages stay over 94% semantically intact. A defense selected on its static advantage is therefore defeated comprehensively, and the static numbers that would select it are most optimistic exactly where that literature looks.
+Two things follow, and they are what this paper contributes. The first is a **test**: three questions
+that predict, before any attack is built, whether a candidate statistic is invariant to an adversary
+who balances the quantity it counts, preserves what it references, or moves all groups together. The
+second is a **standard**: the reporting requirements a robustness claim must meet to be interpretable,
+set out in Section 9.5. Applied together they change what a result has to contain; they do not require
+a new defense, and each is cheap.
 
-Two things follow, and they are what this paper contributes. The first is a **test**: three questions that predict, before any attack is built, whether a candidate statistic is invariant to an adversary who balances the quantity it counts, anchors it to a reference the attack preserves, or moves all groups together. The second is a **standard**: the reporting requirements a robustness or fairness claim must meet to be interpretable, set out in §7 and §6.6.1 — per-group shifts rather than cross-group differences, injection as a rate rather than a count, the encoder reported as a factor, equivalence bounds for null claims, the threat model stated, adversarial inclusion reported as a function of attacker strength, and a penalty treated as the attacker's constraint when it is computable from public information. Applied together these change what a result has to contain; they do not require a new defense, and every one of them is cheap.
-
-The open problem is the one the framework itself exposes. A per-group report is more sensitive than an aggregate, and a more sensitive instrument still has to be shown to measure the right quantity. The individual-level signal we report in §7 is a candidate in that direction, and the test that would settle it is stated with it: it must survive on naturally written text. Establishing which cues about individual passages do survive — and why — is the measurement problem this work leaves open.
+The scope is stated with the result rather than left to be inferred. The invariance holds on one of
+the four back-ends tested, and the conditions are in Supplementary S17. The per-group statistic is a
+batch average, so its power depends on the number of independent strata rather than on sample size.
+The open problem is the one the framework exposes: a per-group report is more sensitive than an
+aggregate, and a more sensitive instrument still has to be shown to measure the right quantity.
 
 ## Data and Code Availability
 
