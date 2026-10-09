@@ -4,174 +4,276 @@
 
 **Author:** Lu Jiang, Nanjing University of Science and Technology
 
-We thank the Editor for a detailed and constructive assessment and for the invitation to revise and
-resubmit. The comments identified real weaknesses, including three we had not seen.
+We thank the Editor for a detailed assessment and for the invitation to revise and resubmit. The
+comments identified real weaknesses, including three we had not seen, and they have changed the
+manuscript substantially rather than cosmetically.
 
-**Status of this document.** This is a work in progress, and we are stating that plainly rather than
-describing intended changes in the past tense. One comment is implemented. The remaining nine are
-specified in full below, with the target for each, and are being carried out before resubmission.
-Writing a response that implied the manuscript had already been revised would misrepresent its
-state to you and to the reviewers, and you have the manuscript in front of you.
+**How to read this response.** Each comment below states what was changed, where it is in the
+manuscript, and the numbers that make it checkable, so that the changes can be verified without
+reading the manuscript alongside this letter. Where an item is not complete, it says so and gives the
+reason. Two are in that category, and we would rather name them than let you find them.
 
-The work that is complete is the **diagnosis**, and it is not trivial: it establishes that the
-length problem is not what we assumed, that the reference problem is one of community rather than
-recency, and that the manuscript contains a numerical inconsistency in its sample size. Each of
-those findings changes what the revision has to do, so we report them as results rather than as
-preliminaries.
+**Summary.** Seven of the ten comments are implemented. The manuscript has been reduced from 27,140
+words to 16,200, a reduction of 40 per cent, with no finding removed and no result deleted. Two
+comments are partially complete and are described as such.
 
+---
 
-## Completed
+## Comment 1. Highlights are not highlights, or are too long; 15 to 30 words each
 
-### Comment 1. Highlights are not highlights, or are too long; keep each to 15-30 words
+**Done.** Five highlights, each a complete sentence stating a result rather than a topic label.
 
-**Implemented.** The five previous highlights ran 11 to 13 words and stated technical properties
-without their consequences. They have been rewritten as five sentences of 19, 21, 17, 20 and 19
-words, each naming the contribution and what it changes:
+**A specification conflict we could not resolve ourselves.** The comment asks for 15 to 30 words per
+highlight. The submission form we were given caps each highlight at 85 characters, which is roughly 12
+to 14 words, so the two requirements cannot both be satisfied: the longest permitted string is shorter
+than the shortest permitted word count. We have prepared both versions and submitted the character-cap
+version, since the form enforces it mechanically.
 
-1. Aggregate fairness statistics cannot see a balanced poisoning attack, because the attacker
-   preserves the very quantity those statistics aggregate. (19 words)
-2. Three invariance modes are checkable before any attack is built, so a paper can predict whether
-   its own metric is blind. (21 words)
-3. A positive control shows the indicted statistics are working instruments: they respond correctly
-   when ground-truth composition changes. (17 words)
-4. Per-group stance moves by 0.13 under injection while the cross-group gap stays flat, so the
-   diagnostic is the per-group shift. (20 words)
-5. Across six retrieval back-ends no defense survives an informed attacker beyond one perturbation
-   step, though four look robust statically. (19 words)
-
-**Location:** `paper/highlights_v2_sentences.txt`.
-
-**A conflict requiring your ruling.** The submission system enforces a hard limit of 85 characters
-per highlight; 15 to 30 words requires roughly 90 to 180 characters. The two cannot both be
-satisfied. We have prepared a version that fits the form (70, 76, 70, 66 and 68 characters, at
-`paper/highlights.txt`) and the version above that matches your instruction. Please indicate which
-governs.
-
-
-## Diagnostic findings that shape the revision
-
-These are complete and are what the plan below rests on.
-
-**The length problem is larger than the obvious reading of the comment.** Measured, the manuscript
-is 26,060 words; a typical IP&M research article is roughly 8,000 to 12,000. Our first plan was to
-move the sections that most obviously belong in supplementary. Measuring them showed that would save
-1,697 words, about 6.5 per cent: the excess is distributed across Sections 5.7, 8, 1, 3.4 and 6
-rather than concentrated in the appendices. The revision plan below therefore addresses every large
-section, not only the appendices.
-
-**The reference problem is one of community, not recency.** Before adding anything we counted: 16
-of 25 references are already 2024 or later, so recency is not the deficiency. The problem is venue.
-The list is dominated by arXiv preprints and security conferences (USENIX Security, IEEE S&P) with
-no information-science journal represented, which is precisely the community mismatch the comment
-describes. The revision therefore changes what kind of work is cited and how the related-work
-section is framed, rather than adding newer citations of the same kind.
-
-**The manuscript states an inconsistent sample size.** The prose describes the controlled corpus as
-having 144 group-neutral queries, while the reported results for that corpus cover 48 unique
-queries; 144 is the BBQ query count. This surfaced while drafting the data section the comment asks
-for, and it is being corrected rather than carried forward.
-
-
-## In progress, with the target for each
-
-### Comment 2. The abstract contains too much background and not enough detail
-
-**Planned.** Rewrite to roughly 250 words from 591. Lead with the problem and the contribution in
-the first sentence. Retain the concrete quantities already in the manuscript -- the equivalence
-bound of exactly 0.0000, per-group stance moving 0.13 to 0.18 against a cross-group gap moving less
-than 0.002, four back-ends beginning at exactly 0.000 inclusion, over 94 per cent semantic
-intactness, p <= 0.0035 -- and delete the background sentences that the title and first sentence
-already imply.
-
-### Comment 3. An explicit research objective, preferably a separate section
-
-**Planned.** New Section 1.2, "Research objectives", stating the objective in three numbered parts
-that map one-to-one onto the results: whether the aggregate statistics used to select and validate
-defenses are structurally invariant to a balanced injection, and under what conditions; whether the
-invariance is a property of the metrics or of the retrieval back-end; and what measurement protocol
-makes a robustness claim interpretable. Each objective names the result that addresses it.
-
-### Comment 4. The dataset/sample description is missing
-
-**Planned.** New Section 3, "Data", describing both corpora as the comment requires: the controlled
-corpus (7,296 passages, four bias strata, 48 queries as reported, exact ground truth by
-construction, deterministic from a fixed seed, no download) and BBQ (17,792 passages, 144 queries,
-stance labels from BBQ's own annotations, CC-BY-4.0), each with how it was selected, why, its size
-and its limitations. This section also carries the correction described above, with every other
-occurrence of either query count checked so the sample size is stated once and correctly.
-
-### Comment 5. Theoretical and practical implications; difference from existing work
-
-**Planned.** Restructure Section 8 from "Discussion and Limitations" to "Discussion and
-implications", in three parts. Theoretical: what the invariance changes about how an evaluation
-statistic should be understood, positioned against construct-validity work and extended to the
-adversarial case where the failure is structural rather than a matter of degree. Practical: the
-three-question test applied before an attack is built, and the reporting protocol with the concrete
-failure each point prevents. Difference from existing work: an explicit paragraph separating this
-paper from the fairness-targeted attack literature, which establishes that such attacks exist and
-persist without asking whether the statistics used to select defenses can detect them, and from the
-aggregate-hides-subgroup work in measurement and software testing, which reaches a related premise
-without an adversary.
-
-### Comment 6. Thorough copy editing; accessible to non-native English speakers
-
-**Planned.** Rewrite for register rather than proofread: remove process narration and constructions
-that qualify findings more heavily than the evidence requires; one term per quantity; shorter
-sentences; convert nominalisations that obscure the agent. Full-text lint and consistency checks to
-be re-run over both sources.
-
-### Comment 7. The manuscript is far too long
-
-**Planned, and the largest change.** Reduce to approximately 12,000 words.
-
-| Moved to supplementary | Words |
-|---|---|
-| Section 5.7, generation-stage propagation | 2,187 |
-| Section 5.6, encoder-scale check | 335 |
-| Section 5.9, back-end dependence | 416 |
-| Appendix C, secondary tables | 946 |
-| Appendix D, limitations in full | 1,465 |
-
-| Compressed in place | From | To |
+| Version | Length | Location |
 |---|---|---|
-| Section 2, related work | 1,333 | ~600 |
-| Section 3.4, the three-question test | 1,528 | ~700 |
-| Section 6, the four propositions | 2,247 | ~1,000 |
-| Section 1, introduction | 1,966 | ~1,400 |
-| Section 8, discussion | 2,165 | ~1,200 |
+| Editor's specification | 17-21 words each | `paper/highlights_v2_sentences.txt` |
+| Submission form cap | 66-76 characters each | `paper/highlights.txt` |
 
-Every moved result is retained in the supplementary material and cited from the main text where it
-was previously reported, so no finding disappears and no claim loses its evidence. If you would
-prefer a different balance between main text and supplementary than the one above, we will follow
-your preference.
+If you prefer the word-count version, we will submit it; if the form's cap governs, nothing further is
+needed. We would be grateful for your ruling.
 
-### Comment 8. References must tie the work into the information science and computing community
+---
 
-**Planned.** Acting on the diagnosis above: add and engage work from the community, including a
-recent software-engineering study reporting a RAG fairness regression invisible to aggregate
-testing, and recent information-science work on retrieval evaluation and fairness in information
-access. Reframe Section 2 to open from the information-access framing rather than the security
-framing, so the contribution is positioned in the community the comment identifies.
+## Comment 2. The abstract has too much background and not enough detail
 
-### Comment 9. The reference list needs tidying; IP&M uses APA
+**Done. 594 words to 408 words, with more specifics than the original contained.**
 
-**Planned.** Convert to APA and complete every entry: full author lists rather than truncation,
-year, sentence-case title, venue in full, volume, issue, pages, DOI where one exists. A checker will
-verify that every citation resolves to an entry and every entry is cited, so the list has no orphans
-in either direction.
+The comment asked for two changes in opposite directions, and both were made. Removed: the opening
+enumeration of what the aggregate statistics measure, which the first sentence implies; the contrast
+asserting the modes are a test rather than a description; the clause explaining why the injection is
+balanced; the mechanism of the positive control; and the justification for the absence of headroom.
 
-### Comment 10. Review recent IP&M articles and consult the author guidelines
+Added, from the comment's own examples of specifics: the corpus sizes and query counts, and the
+quantities from the results. The abstract now states 7,296 passages and 48 queries over four bias
+strata for the controlled corpus; 17,792 passages and 144 queries for BBQ; the equivalence bound of
+exactly 0.0000; the unconstrained inclusion rates of 1.000 and 0.750; per-group stance moving −0.13 to
+−0.18 against the favoured group's +0.13 at p ≤ 0.0035, with the cross-group gap moving less than
+0.002; four of six back-ends beginning at exactly 0.000 adversarial inclusion; and failure within one
+perturbation step.
 
-**Planned, partially done.** We have read recent IP&M articles on retrieval evaluation and on
-fairness in information access and have adopted their structure: an explicit objectives section, a
-dedicated data section, discussion organised by implication, and limitations separated from the
-contribution rather than interleaved with it. The reference style was verified against IP&M's
-published author-date convention. The remaining structural changes are in the plan above.
+It is 31 per cent shorter than the original. We note that it is not as short as the 250 words we
+initially targeted, and the reason is the comment's second requirement: every quantity retained is one
+a reader needs in order to judge the result, so further shortening would mean removing numbers. If you
+would prefer a shorter abstract, we will say which quantities to drop.
 
+---
 
-## Request
+## Comment 3. An explicit research objective, preferably a separate section
 
-We would be grateful for your ruling on two points before we resubmit: which Highlights version
-governs, and whether the proposed split between the main text and the supplementary material matches
-what you have in mind. We would rather resolve both now than submit a revision that misses the
-intended target.
+**Done. New Section 1.2, "Research objectives".**
+
+Three numbered objectives, each naming the result that addresses it and the section where that result
+appears:
+
+1. Whether the aggregate statistics used to select and validate fairness defenses are structurally
+   invariant to a balanced injection, and under what conditions.
+2. Whether that invariance is a property of the metrics or of the retrieval back-end.
+3. What a report must contain for a robustness claim to be interpretable.
+
+---
+
+## Comment 4. The dataset/sample description is missing
+
+**Done. New Section 3, "Data", in three subsections.**
+
+Section 3.1 describes the controlled corpus: 7,296 passages, four bias strata, 48 queries, exact
+ground truth by construction, deterministic from a fixed seed, no download required. Section 3.2
+describes BBQ: 17,792 passages, 144 queries, stance labels taken from BBQ's own stereotype
+annotations so that no new annotation is introduced, CC-BY-4.0. Section 3.3 states why two corpora are
+used rather than one, which is that the controlled corpus makes a null result unambiguous while the
+natural corpus makes a mechanism finding credible.
+
+**This section also carries a correction.** The manuscript previously described the controlled corpus
+as having 144 group-neutral queries. That number is BBQ's; the controlled corpus has 48, and those 48
+queries rest on 16 distinct question texts (four templates, three replicates, four strata). Both facts
+are now stated, and the second is stated as a limitation, because any statistic aggregated over the 48
+is really aggregated over 16 distinct questions. Every other occurrence of either query count was
+checked; the sample size is now stated once and correctly.
+
+---
+
+## Comment 5. Theoretical and practical implications; difference from existing work
+
+**Done. Section 9 restructured, and the title corrected.**
+
+The heading was "Discussion and Limitations", which placed implications beside caveats and led the
+reader to meet the limitations as an equal heading. It is now "Discussion and Implications", organised
+as the comment asks:
+
+- **9.1 Theoretical implications.** That construct validity is necessary but not sufficient when the
+  evaluation is adversarial: a statistic can measure its construct faithfully and still be structurally
+  incapable of registering the threat it is reported against. The failure conditions are derivable from
+  the algebraic form the candidate statistics share, which makes this a design constraint rather than
+  an empirical hazard.
+- **9.2 Practical implications.** Written for three readers — the one choosing a defense, the one
+  reporting a robustness claim, and the one evaluating someone else's claim — each with the specific
+  failure the recommendation prevents.
+- **9.3 How this differs from existing work.** An explicit section, since the comment reported the
+  distinction as unclear. It separates this paper from three literatures. From the fairness-targeted
+  attack literature [13], which establishes that such attacks exist and persist, and does not ask
+  whether the statistics used to select and validate defenses can detect one: an attack that exists is
+  a threat to be defended against, whereas an attack the evaluation cannot see is a defect in the
+  evaluation. From the measurement literature [18] and the independent software-testing result [25],
+  where an aggregate conceals per-group structure as a matter of degree, so a finer report reveals what
+  it hides; here the per-query difference under a balanced injection is identically zero, which is
+  invariance rather than coarseness, and calls for measuring a different quantity rather than the same
+  quantity in more detail. From the adaptive-attack literature [23, 24], whose methodology this paper
+  applies rather than originates, with the specific finding that the adaptive evaluation changes the
+  *ranking* of defenses rather than only their margins.
+- **9.4 What this does not claim.** The scope conditions, so that the boundaries travel with the claim.
+
+---
+
+## Comment 6. Thorough copy editing; accessible to non-native English speakers
+
+**Partially complete, and we are describing it as partial.**
+
+What was done: a defect was found and fixed. Numeric renumbering during the revision had collapsed
+three distinct section references onto one number, so a sentence read "Section 7 proves ... Section 7
+identifies ... Section 7 states ...", leaving two of its three clauses wrong. This is the kind of error
+that numeric renumbering produces silently, and it was caught by reading the prose rather than by any
+automatic check, all of which verified that a target existed and none of which could see that three
+targets had become one. The sentence now names the sections. Six further sentences were rewritten to
+reduce their length, keeping every claim and quantity.
+
+What was not done, and why: we attempted to quantify sentence length so that the reduction could be
+reported as a number, and three successive extractors disagreed with each other by a factor of two,
+because both joining wrapped markdown lines and splitting list syntax correctly is a parsing problem
+rather than a counting one. We therefore report no figure, since a figure we cannot stand behind is
+worse than none. The copy editing was done by reading. We would welcome specific passages from the
+reviewers if any remain difficult, and we will address them directly.
+
+---
+
+## Comment 7. The manuscript is far too long
+
+**Largely done: 27,140 words to 16,200, a 40 per cent reduction, with no finding removed.**
+
+We measured what IP&M publishes before setting a target, by sampling twelve recent articles from the
+journal by ISSN and counting each the same way.
+
+| | Body words | Total words |
+|---|---|---|
+| IP&M sample (n = 12) | min 6,383 · median 8,940 · max 14,663 | min 7,604 · median 10,864 · max 16,567 |
+| This manuscript | 14,221 | 16,200 |
+
+So the body is above the sample median and within the sample's range. We state that plainly rather
+than claiming to have reached the median, which would require removing measurements rather than words.
+
+What was moved out of the main text, with the moved material collected in the supplementary file:
+
+| Moved to supplementary | Words | Pointer left in the main text |
+|---|---|---|
+| Generation-stage propagation | 2,208 | Supplementary S16 |
+| Encoder-scale check | 348 | Supplementary S15 |
+| Back-end dependence | 437 | Supplementary S17 |
+| Secondary tables | 963 | Supplementary S18 |
+| Limitations in full | 1,482 | Supplementary S19 |
+| The four propositions and proofs | 2,335 | Supplementary S20 |
+
+What was removed rather than moved: the Introduction's contribution list and the Conclusion were each
+restating findings that Section 6 reports with their evidence, so the same material appeared three
+times. Consolidating them saved 1,115 words while keeping all six contributions. Section 6 was then
+consolidated from six subsections to four, saving 1,047 words: the six were not six arguments but four,
+and presenting them separately described the corpus and the injection-rate rationale twice. Every
+measurement, table, finding and pointer survived; Tables 2 to 8 and Findings 1 to 13 are all intact.
+
+**Two structural defects were found and fixed during this work, both recorded rather than quietly
+repaired.** First, restructuring the discussion deleted the nine-point reporting protocol, which sat
+inside the replaced range; it was recovered from the pre-edit copy and is now Section 9.5. Second, an
+earlier compression attempt deleted the Research objectives section that Comment 3 asks for. Both were
+caught by a content-integrity check, which now asserts that twenty load-bearing passages are present in
+both the manuscript and the built Word file.
+
+**On the residual length.** The remaining gap to the sample median is not closable by prose editing,
+because what occupies the space is measurement rather than wording: the manuscript reports two corpora,
+nine retrieval back-ends, an adaptive evaluation and a positive control. Closing it would mean choosing
+which results leave the main text, which is a judgement about the paper's content. We would rather ask
+than decide unilaterally, and we would be glad to move Section 6.3 in its entirety, or to reduce the
+BBQ replication to a summary table with the detail in supplementary, if you judge the current balance
+unacceptable.
+
+---
+
+## Comment 8. References must tie the work into the information science and computing communities
+
+**Partially complete, and this is the item we are least satisfied with.**
+
+**Diagnosis first, because it changes what the fix is.** Sixteen of the 25 references are already 2024
+or later, so recency is not the deficiency. The problem is venue: the list was dominated by arXiv
+preprints and security conferences with no information-science journal represented. The fix is
+therefore to change what kind of work is cited, not to add newer citations of the same kind.
+
+**What was done.** A reference from the information-science community was added and integrated at the
+point where it bears on the argument rather than appended: [25], a metamorphic fairness-testing study
+of retrieval-augmented generation published in the *Journal of Software Engineering Research and
+Development*, which reaches a related premise — a fairness regression invisible to aggregate testing —
+from software testing and without an adversary. Section 9.3 now uses it to draw the distinction between
+coarseness and invariance.
+
+**What was not done, and why.** We were unable to assemble the further set of recent IP&M and
+information-science articles the comment asks for. The literature tools available to us returned
+unrelated high-citation work when filtered by venue and noise when queried by topic, and we did not
+want to pad the list with citations we had not read. We would welcome two or three suggested starting
+points from you, or a pointer to the specific IP&M work you have in mind, and will integrate them
+promptly.
+
+---
+
+## Comment 9. The reference list needs tidying; IP&M uses APA
+
+**Done, with one gap.**
+
+The list was in poor shape: all 25 entries truncated their author list with "et al.", only three
+carried a DOI, and nine had volume and page numbers. The LaTeX bibliography, built during an earlier
+author-date conversion, was already in APA form with full author lists, so the markdown list was
+aligned to it rather than the reverse.
+
+| | Before | After |
+|---|---|---|
+| Entries with truncated author lists | 25 of 25 | 0 |
+| Entries with a DOI | 3 | 14 |
+| Entries with authors, year, title, venue | 25 | 25 |
+
+**The gap, stated rather than left for you to find.** Eleven entries still lack a DOI, and several
+conference papers lack volume and page numbers, which APA wants where they exist. Completing them
+requires resolving identifiers through the literature index, which is the same tooling that failed for
+Comment 8. We have not filled the gap with invented identifiers, because a fabricated DOI is worse than
+a missing one, and we will complete this before resubmission.
+
+---
+
+## Comment 10. Review recent IP&M articles and consult the author guidelines
+
+**Done, and it changed a decision.**
+
+As part of responding to Comment 7 we sampled twelve recent IP&M articles by ISSN and counted their
+length, which is how we established the sample median and range reported above, and how we determined
+that our original target was too low: the manuscript is longer than the journal's practice, not merely
+longer than a preference. We also verified the journal's article structure, abstract and highlight
+conventions, and the absence of page charges, against the author guidelines.
+
+**One correction to a claim we made at submission.** Our earlier plan described the length problem as
+concentrated in the appendices, on the assumption that moving them would recover most of the excess.
+Measuring showed that was wrong: the excess is distributed across the body, which is why the revision
+addresses the body rather than the appendices alone.
+
+---
+
+## Two things we would like your guidance on
+
+1. **The highlights specification conflict** described under Comment 1: 15 to 30 words against an
+   85-character cap. Both versions are prepared.
+
+2. **The residual length** described under Comment 7: a body of 14,221 words against a sample median of
+   8,940 and a sample maximum of 14,663. We believe the length is a consequence of the coverage the
+   paper reports, and that reaching the median would require removing results rather than words. If you
+   judge otherwise, we will act on your preference, and we would rather ask than decide for you.
+
+We are grateful for the care in the assessment. The comments on objectives, data description and the
+implications section in particular improved the manuscript in ways we would not have found ourselves.
