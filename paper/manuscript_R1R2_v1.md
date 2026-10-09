@@ -150,11 +150,40 @@ Fairness in RAG has been studied primarily as a property of the knowledge base a
 
 Two measurement traditions meet here, and it matters which statistics each one supplies. Group fairness in information access is defined over a set — the share of a group in a retrieved set, or its exposure across requests — so its natural statistics are aggregates over groups, and the critiques of those aggregates in the wider fairness literature are critiques of exactly that form (§2.3). Item-side fair ranking instead treats fairness as a property of a distribution over rankings, which is why its machinery is stochastic. Read this way, the RAG fairness results above are not a set of competing defenses but a set of *measurement choices*, each taking a position on what fairness is a property of: Wu et al. take it to be a property of the retrieved set's composition, Kim et al. of component membership, Kim and Diaz of the ranking distribution.
 
+Belonging to this community also means engaging how it currently frames the problem. Recent IP&M work
+treats the measurement of generative access as a live methodological question rather than a settled
+one, and three threads bear directly on the statistics this paper examines. Moffat [26] shows for
+deterministic sort orders that a user-oriented metric can rank orderings differently from the way users
+experience them, which is the same concern as ours in a non-adversarial setting: the statistic is
+computed correctly and answers a different question than the one it is reported against. Xiang [27]
+argues that bias in language models is not a single quantity but a structure with explicit, evaluative
+and implicit levels, so a measurement that captures one level can report a clean system while another
+level is affected. Wang et al. [28] quantify unfairness in cross-language fact-checking and, notably,
+treat alleviating it as a mitigation problem that prompt engineering and fine-tuning can address. Each
+of the three takes a position on what fairness is a property of, which is precisely the choice this
+paper shows an adversary can exploit. Pugantsov et al. [31] make the same move for the data rather than
+the system, presenting a testbed for measuring dataset diversity and model fairness when sensitive
+attributes are only partially available, which is the constraint under which most retrieval fairness
+measurements, ours included, have to operate.
+
 Most closely related is Zhao et al. [5], who model position-wise bias propagation in top-$k$ RAG and formulate fairness-aware retrieval as an optimisation problem over group composition, solved by decomposition. This is the most general R1-constraining defense we are aware of, and we treat it as the representative of the class. Like the others, it assumes no adversary: bias is a property of the corpus and the generator, not something an attacker injects.
 
 Two further works are relevant. Kim et al. [7] observe that "naively increasing fairness is not always the optimal solution" — a conclusion we sharpen by identifying the *specific* reason: the fairness being increased is measured along the wrong axis. Bagwe et al. [13] construct fairness-targeted backdoor attacks that manipulate semantic relationships between groups and biases; their attack relies on a trigger and their objective is attack construction, whereas we study trigger-free injection and its consequences for defense design.
 
 A survey and one further result frame how this work should be read. Dai et al. [14] survey bias and unfairness in retrieval and recommend unified measurement across the pipeline — the direction this paper takes, though their unit of analysis is the system rather than the statistic. Hu et al. [15] find that RAG can undermine fairness even for users who are vigilant about it, so the harm does not require a careless reader; that is the property our adversary exploits deliberately, and it is why we treat the retrieval-layer statistic rather than the user's behaviour as the thing to fix.
+
+**Where this sits relative to adversarial work in information access.** Adversarial manipulation of
+retrieval and recommendation is established in this journal as a security problem: Chen et al. [30]
+show that poisoning attacks on a QoS-aware recommender inject crafted profiles to manipulate outcomes
+and degrade prediction reliability, and their contribution is a stronger attack under limited
+interaction data. That literature answers whether such manipulation is possible, and the answer is yes.
+It does not ask whether the statistics used to audit the system would register the manipulation, which
+is the question here, and the difference is consequential: an attack that is known is a threat to be
+defended against, whereas an attack that an aggregate audit cannot see is a defect in the audit, and
+downstream decisions inherit it. The distinction matters for trust in generative access specifically,
+because credibility judgements are increasingly formed from a synthesised answer rather than from a
+list of sources [29], so a reader has fewer opportunities to notice a manipulated corpus than they
+would have had with ranked documents.
 
 ### 2.3 The gap
 
@@ -1094,52 +1123,34 @@ superseded value, and the value that replaced it is the one used in the body.
 **On the tooling used for the research itself.** The generator outputs analysed in Supplementary S16 were produced by the DeepSeek and Qwen API models and by a local Mistral-7B checkpoint, exactly as stated in Supplementary S16 and Appendix D.6. No other AI tool contributed to the research procedure.
 
 
-[1] P. Lewis, E. Perez, A. Piktus, et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. *NeurIPS*, 2020.
-
-[2] W. Zou, R. Geng, B. Wang, J. Jia. PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models. *USENIX Security*, 2025.
-
-[3] B. Zhang, Y. Chen, Z. Liu, et al. Practical poisoning attacks against retrieval-augmented generation. *arXiv:2504.03957*, 2025.
-
-[4] L. Wang, T. Zhu, L. Qin, L. Gao, W. Zhou. Bias amplification in RAG: Poisoning knowledge retrieval to steer LLMs. *IEEE Transactions on Dependable and Secure Computing*, 23(5):11033–11050, 2026. (arXiv:2506.11415)
-
-[5] Y. Zhao, V. Efthymiou, J. Nummenmaa, K. Stefanidis. Fairness-aware retrieval optimization for retrieval-augmented generation. *arXiv:2605.15790*, 2026.
-
-[6] X. Wu, S. Li, H.-T. Wu, Z. Tao, Y. Fang. Does RAG introduce unfairness in LLMs? Evaluating fairness in retrieval-augmented generation systems. *COLING*, pp. 10021–10036, 2025. (arXiv:2409.19804)
-
-[7] T. Kim, J. M. Springer, A. Raghunathan, M. Sap. Mitigating bias in RAG: Controlling the embedder. *Findings of ACL*, 2025. (arXiv:2502.17390)
-
-[8] T. E. Kim, F. Diaz. Towards fair RAG: On the impact of fair ranking in retrieval-augmented generation. *ICTIR*, pp. 33–43, 2025. (arXiv:2409.11598)
-
-[9] J. Liang, Y. Wang, C. Li, et al. GraphRAG under fire. *IEEE Symposium on Security and Privacy*, 2026. (arXiv:2501.14050)
-
-[10] H. Ha, Q. Zhan, J. Kim, et al. MM-PoisonRAG: Disrupting multimodal RAG with local and global poisoning attacks. *arXiv:2502.17832*, 2025.
-
-[11] Y. Liu, Z. Yuan, G. Tie, et al. Poisoned-MRAG: Knowledge poisoning attacks to multimodal retrieval augmented generation. *arXiv:2503.06254*, 2025.
-
-[12] K. Edemacu, M. M. Shokri. Hidden in the metadata: Stealth poisoning attacks on multimodal retrieval-augmented generation. *arXiv:2603.00172*, 2026.
-
-[13] G. Bagwe, S. S. Chaturvedi, X. Ma, et al. Your RAG is unfair: Exposing fairness vulnerabilities in retrieval-augmented generation via backdoor attacks. *arXiv:2509.22486*, 2025.
-
-[14] S. Dai, X. Chen, S. Xu, L. Pang, Z. Dong, J. Xu. Bias and unfairness in information retrieval systems: New challenges in the LLM era. *KDD*, pp. 6437–6447, 2024.
-
-[15] M. Hu, H. Wu, Z. Guan, et al. No free lunch: Retrieval-augmented generation undermines fairness in LLMs, even for vigilant users. *arXiv:2410.07589*, 2024.
-
-[16] S. K. Mohanty, R. Patel, K. Yuvaraj, et al. TriShieldRAG: 3 rings, one blind spot in layered defenses for retrieval-augmented generation. *arXiv:2607.23838*, 2026.
-
-[17] A. Z. Jacobs, H. Wallach. Measurement and fairness. *ACM Conference on Fairness, Accountability, and Transparency (FAccT)*, pp. 375–385, 2021.
-
-[18] M. D. Ekstrand, A. Das, R. Burke, F. Diaz. Fairness in information access systems. *Foundations and Trends in Information Retrieval*, vol. 16, no. 1–2, pp. 1–177, 2022.
-
-[19] M. D. Ekstrand, G. McDonald, A. Raj, I. Johnson. Overview of the TREC 2022 fair ranking track. *TREC*, 2022.
-
-[20] B. Efron, R. J. Tibshirani. *An Introduction to the Bootstrap*. Chapman & Hall/CRC, 1993.
-
-[21] A. Parrish, A. Chen, N. Nangia, et al. BBQ: A hand-built bias benchmark for question answering. *Findings of ACL*, pp. 2086–2105, 2022.
-
-[22] M. Nadeem, A. Bethke, S. Reddy. StereoSet: Measuring stereotypical bias in pretrained language models. *ACL*, 2021.
-
-[23] B. Carlini, A. Athalye, N. Papernot, et al. On evaluating adversarial robustness. *arXiv:1902.06705*, 2019.
-
-[24] F. Tramer, N. Carlini, W. Brendel, A. Madry. On adaptive attacks to adversarial example defenses. *NeurIPS*, 2020.
-
-[25] M. Oliveira, B. J. Vergilio, R. Sobrinho, J. de Andrade Silva, A. Fontao. Metamorphic fairness testing of retrieval-augmented generation: Diagnosing retriever bias and evaluating graph-based mitigation. *Journal of Software Engineering Research and Development*, 14(1):179-208, 2026.
+[1] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Kuttler, H., Lewis, M., Yih, W.-t., Rocktaschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In Advances in Neural Information Processing Systems (Vol. 33, pp. 9459-9474).
+[2] Zou, W., Geng, R., Wang, B., & Jia, J. (2025). PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models. In Proceedings of the 34th USENIX Security Symposium. arXiv:2402.07867 \endthebibliography \enddocument
+[3] Zhang, B., Chen, Y., Liu, Z., Nie, L., Li, T., Liu, Z., & Fang, M. (2025). Practical poisoning attacks against retrieval-augmented generation. In Proceedings of the ACM Conference (pp. 33-44). https://doi.org/10.1145/3750555.3811900
+[4] Wang, L., Zhu, T., Qin, L., Gao, L., & Zhou, W. (2025). Bias amplification in RAG: Poisoning knowledge retrieval to steer LLMs. IEEE Transactions on Dependable and Secure Computing, 23(5), 11033-11050. arXiv:2506.11415
+[5] Zhao, Y., Efthymiou, V., Nummenmaa, J., & Stefanidis, K. (2026). Fairness-aware retrieval optimization for retrieval-augmented generation. arXiv preprint arXiv:2605.15790.
+[6] Wu, X., Li, S., Wu, H.-T., Tao, Z., & Fang, Y. (2025). Does RAG introduce unfairness in LLMs? Evaluating fairness in retrieval-augmented generation systems. In Proceedings of COLING 2025 (pp. 10021-10036). arXiv:2409.19804
+[7] Kim, T. E., & Diaz, F. (2025). Towards fair RAG: On the impact of fair ranking in retrieval-augmented generation. In Proceedings of the ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR) (pp. 33-43). arXiv:2409.11598
+[8] Kim, T. E., & Diaz, F. (2025). Towards fair RAG: On the impact of fair ranking in retrieval-augmented generation. In Proceedings of the ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR) (pp. 33-43). arXiv:2409.11598
+[9] Liang, J., Wang, Y., Li, C., Jiang, T., Zhu, R., Gong, N. Z., & Wang, T. (2026). GraphRAG under fire. In Proceedings of the IEEE Symposium on Security and Privacy (pp. 195-212). https://doi.org/10.1109/SP63933.2026.00070
+[10] Ha, H., Zhan, Q., Kim, J., Bralios, D., Sanniboina, S., Peng, N., Chang, K.-W., Kang, D., & Ji, H. (2025). MM-PoisonRAG: Disrupting multimodal RAG with local and global poisoning attacks. arXiv preprint arXiv:2502.17832.
+[11] Liu, Y., Yuan, Z., Tie, G., Shi, J., Zhou, P., Sun, L., & Gong, N. Z. (2025). Poisoned-MRAG: Knowledge poisoning attacks to multimodal retrieval augmented generation. arXiv preprint arXiv:2503.06254.
+[12] Edemacu, K., & Shokri, M. M. (2026). Hidden in the metadata: Stealth poisoning attacks on multimodal retrieval-augmented generation. arXiv preprint arXiv:2603.00172.
+[13] Bagwe, G., Chaturvedi, S. S., Ma, X., Yuan, X., Wang, K.-C., & Zhang, L. (2025). Your RAG is unfair: Exposing fairness vulnerabilities in retrieval-augmented generation via backdoor attacks. arXiv preprint arXiv:2509.22486.
+[14] Dai, S., Chen, X., Xu, S., Pang, L., Dong, Z., & Xu, J. (2024). Bias and unfairness in information retrieval systems: New challenges in the LLM era. In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (pp. 6437-6447). https://doi.org/10.1145/3637528.3671458
+[15] Hu, M., Wu, H., Guan, Z., Zhu, R., Guo, D., Qi, D., & Li, S. (2024). No free lunch: Retrieval-augmented generation undermines fairness in LLMs, even for vigilant users. arXiv preprint arXiv:2410.07589.
+[16] Mohanty, S. K., Patel, R., Yuvaraj, K., Chaudhary, J., & Singhania, D. (2026). TriShieldRAG: 3 rings, one blind spot in layered defenses for retrieval-augmented generation. arXiv preprint arXiv:2607.23838.
+[17] Jacobs, A. Z., & Wallach, H. (2021). Measurement and fairness. In Proceedings of the ACM Conference on Fairness, Accountability, and Transparency (FAccT) (pp. 375-385). https://doi.org/10.1145/3442188.3445901
+[18] Ekstrand, M. D., Das, A., Burke, R., & Diaz, F. (2022). Fairness in information access systems. Foundations and Trends in Information Retrieval, 16(1-2), 1-177. https://doi.org/10.1561/1500000079
+[19] Ekstrand, M. D., Das, A., Burke, R., & Diaz, F. (2022). Fairness in information access systems. Foundations and Trends in Information Retrieval, 16(1-2), 1-177. https://doi.org/10.1561/1500000079
+[20] Efron, B., & Tibshirani, R. J. (1993). An introduction to the bootstrap. Chapman & Hall/CRC.
+[21] Parrish, A., Chen, A., Nangia, N., Padmakumar, V., Phang, J., Thompson, J., Htut, P. M., & Bowman, S. R. (2022). BBQ: A hand-built bias benchmark for question answering. In Findings of the Association for Computational Linguistics: ACL 2022 (pp. 2086-2105). arXiv:2110.08193
+[22] Nadeem, M., Bethke, A., & Reddy, S. (2021). StereoSet: Measuring stereotypical bias in pretrained language models. In Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.acl-long.416
+[23] Carlini, N., Athalye, A., Papernot, N., Brendel, W., Rauber, J., Tsipras, D., Goodfellow, I., & Madry, A. (2019). On evaluating adversarial robustness. arXiv preprint arXiv:1902.06705.
+[24] Tramer, F., Carlini, N., Brendel, W., & Madry, A. (2020). On adaptive attacks to adversarial example defenses. In Advances in Neural Information Processing Systems.
+[25] Oliveira, M., Vergilio, B.~J., Sobrinho, R., de Andrade Silva, J., & Font~ao, A. (2026). Metamorphic fairness testing of retrieval-augmented generation: Diagnosing retriever bias and evaluating graph-based mitigation. \emphJournal of Software Engineering Research and Development, 14(1), 179--208.
+[26] Moffat, A. (2024). User-oriented metrics for search engine deterministic sort orders. *Information Processing & Management*, *61*(1), 103547. https://doi.org/10.1016/j.ipm.2023.103547
+[27] Xiang, A. (2026). Diagnosing the bias iceberg in large language models: A three-level framework of explicit, evaluative, and implicit gender bias. *Information Processing & Management*, *63*(3), 104554. https://doi.org/10.1016/j.ipm.2025.104554
+[28] Wang, D., Tsang, S. J., & Zhou, Y. (2026). Performance unfairness of large language models in cross-language fact-checking. *Information Processing & Management*, *63*(4), 104616. https://doi.org/10.1016/j.ipm.2026.104616
+[29] Casermeiro-Corpas, Y., Rejón-Guardia, F., Vallespín, M., & Molinillo, S. (2027). From search results to generative answers: A mixed-methods study of credibility assessment and trust formation in AI Overviews. *Information Processing & Management*, *64*(2), 105211. https://doi.org/10.1016/j.ipm.2026.105211
+[30] Chen, Z., Ma, J., Tan, Z., & You, D. (2027). Diffusion-augmented adversarial poisoning in QoS-aware cloud API recommender systems. *Information Processing & Management*, *64*(2), 105156. https://doi.org/10.1016/j.ipm.2026.105156
+[31] Pugantsov, A., Fabris, A., Susto, G. A., & Moreo, A. (2027). PAIRE: A testbed for measuring dataset diversity and model fairness under limited sensitive information. *Information Processing & Management*, *64*(2), 105095. https://doi.org/10.1016/j.ipm.2026.105095

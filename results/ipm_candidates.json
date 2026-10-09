@@ -1,0 +1,48 @@
+[
+ {
+  "paperId": "8836096482f333b8e75bf97dd80d2581f076b86e",
+  "externalIds": {
+   "DBLP": "journals/corr/abs-2506-03355",
+   "ArXiv": "2506.03355",
+   "DOI": "10.48550/arXiv.2506.03355",
+   "CorpusId": 279154815
+  },
+  "title": "Robustness in Both Domains: CLIP Needs a Robust Text Encoder",
+  "venue": "Neural Information Processing Systems",
+  "year": 2025,
+  "citationCount": 4,
+  "openAccessPdf": {
+   "url": "",
+   "status": null,
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2506.03355, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2184031536",
+    "name": "Elías Abad-Rocamora"
+   },
+   {
+    "authorId": "2232781936",
+    "name": "Christian Schlarmann"
+   },
+   {
+    "authorId": "51231332",
+    "name": "N. Singh"
+   },
+   {
+    "authorId": "2171087824",
+    "name": "Yongtao Wu"
+   },
+   {
+    "authorId": "2268308768",
+    "name": "Matthias Hein"
+   },
+   {
+    "authorId": "1678641",
+    "name": "V. Cevher"
+   }
+  ],
+  "abstract": "Adversarial input attacks can cause a significant shift of CLIP embeddings. This can affect the downstream robustness of models incorporating CLIP in the pipeline, such as text-to-image generative models or large vision language models. While some efforts have been done towards making the CLIP image encoders robust, the robustness of text encoders remains unexplored. In this work, we cover this gap in the literature. We propose LEAF: an efficient adversarial finetuning method for the text domain, with the ability to scale to large CLIP models. Our models significantly improve the zero-shot adversarial accuracy in the text domain, while maintaining the vision performance provided by robust image encoders. When combined with text-to-image diffusion models, we can improve the generation quality under adversarial noise. In multimodal retrieval tasks, LEAF improves the recall under adversarial noise over standard CLIP models. Finally, we show that robust text encoders facilitate better reconstruction of input text from its embedding via direct optimization. We open-source our code ( https://github.com/LIONS-EPFL/LEAF ) and models ( https://huggingface.co/LEAF-CLIP )."
+ }
+]

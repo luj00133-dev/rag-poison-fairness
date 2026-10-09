@@ -1,0 +1,246 @@
+[
+ {
+  "doi": "10.1016/j.ipm.2026.105205",
+  "title": "PeFG-MARA: Personalized feedback generation via multi-agent retrieval-augmented large language models",
+  "year": 2027,
+  "authors": [
+   "Wu, Xiaoyu",
+   "Li, Shuo",
+   "Liu, Shuang",
+   "Guo, Zixuan"
+  ],
+  "n_authors": 4,
+  "journal": "Information Processing &amp; Management",
+  "volume": "64",
+  "issue": "2",
+  "page": "105205",
+  "abstract": "",
+  "score": 11
+ },
+ {
+  "doi": "10.1016/j.ipm.2025.104235",
+  "title": "STrajRAG: Supervised trajectory retrieval augmented generation for next POI recommendation with travel semantics",
+  "year": 2025,
+  "authors": [
+   "Lin, Zhongtan",
+   "Zhang, Xiaowen",
+   "Zhao, Kaiqi",
+   "Lu, Xiaoling",
+   "Zhang, Yuanyuan"
+  ],
+  "n_authors": 5,
+  "journal": "Information Processing &amp; Management",
+  "volume": "62",
+  "issue": "6",
+  "page": "104235",
+  "abstract": "",
+  "score": 11
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.105212",
+  "title": "ReDynToT: a reflexive dynamic tree-of-thought framework for question decomposition and retrieval-augmented reasoning",
+  "year": 2027,
+  "authors": [
+   "Yan, Han",
+   "Ma, Xiaoping",
+   "Chen, Yingting",
+   "Yao, Shunyu",
+   "Xiang, Peng"
+  ],
+  "n_authors": 5,
+  "journal": "Information Processing &amp; Management",
+  "volume": "64",
+  "issue": "2",
+  "page": "105212",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.105186",
+  "title": "U-RAG: Utility-aware Retrieval-Augmented Generation via marginal gain modeling",
+  "year": 2027,
+  "authors": [
+   "Yao, Guohui",
+   "Tang, Ying",
+   "Wu, Haiming",
+   "Cao, Jingxu",
+   "Sui, Yi",
+   "Song, Dawei",
+   "Ji, Songkun"
+  ],
+  "n_authors": 7,
+  "journal": "Information Processing &amp; Management",
+  "volume": "64",
+  "issue": "2",
+  "page": "105186",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2025.104368",
+  "title": "Defining the problem: The impact of OCR quality on retrieval-augmented generation performance and strategies for improvement",
+  "year": 2026,
+  "authors": [
+   "Song, Minchae"
+  ],
+  "n_authors": 1,
+  "journal": "Information Processing &amp; Management",
+  "volume": "63",
+  "issue": "1",
+  "page": "104368",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.104837",
+  "title": "Generative AI and cloud deployment for intelligent systems: a retrieval-augmented generation framework using amazon bedrock",
+  "year": 2026,
+  "authors": [
+   "Guettala, Manel",
+   "Bourekkache, Samir",
+   "Kazar, Okba",
+   "Harous, Saad"
+  ],
+  "n_authors": 4,
+  "journal": "Information Processing &amp; Management",
+  "volume": "63",
+  "issue": "7",
+  "page": "104837",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.104861",
+  "title": "H-ProtoRAG: A hierarchical prototype-based retrieval-augmented framework for multilingual CPC patent classification and prior-art retrieval",
+  "year": 2026,
+  "first_author": "Zahra Elmi",
+  "n_authors": 1,
+  "volume": "63",
+  "issue": "7",
+  "page": "104861",
+  "journal": "Information Processing &amp; Management",
+  "topic": "evaluation measurement retrieval"
+ },
+ {
+  "doi": "10.1016/j.ipm.2025.104534",
+  "title": "INKER: Adaptive dynamic retrieval augmented generation with internal-external knowledge integration",
+  "year": 2026,
+  "first_author": "Mingjun Zhou",
+  "n_authors": 4,
+  "volume": "63",
+  "issue": "3",
+  "page": "104534",
+  "journal": "Information Processing &amp; Management",
+  "topic": "evaluation measurement retrieval"
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.104701",
+  "title": "S2CR: A self-supervised self-consistency reasoning framework coupled to retrieval-augmented generation",
+  "year": 2026,
+  "authors": [
+   "Shao, Huihui",
+   "Wang, Fanyu",
+   "Zhang, Shuaiyu",
+   "Xie, Zhenping"
+  ],
+  "n_authors": 4,
+  "journal": "Information Processing &amp; Management",
+  "volume": "63",
+  "issue": "6",
+  "page": "104701",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2025.104369",
+  "title": "Towards evidence-aware retrieval-augmented generation via self-corrective chain-of-thought",
+  "year": 2026,
+  "authors": [
+   "Li, Yining",
+   "Ke, Wenjun",
+   "Liu, Jiajun",
+   "Wang, Peng",
+   "Liu, Jianghan",
+   "He, Yao"
+  ],
+  "n_authors": 6,
+  "journal": "Information Processing &amp; Management",
+  "volume": "63",
+  "issue": "2",
+  "page": "104369",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2025.104150",
+  "title": "Mitigating privacy risks in Retrieval-Augmented Generation via locally private entity perturbation",
+  "year": 2025,
+  "authors": [
+   "He, Longzhu",
+   "Tang, Peng",
+   "Zhang, Yuanhe",
+   "Zhou, Pengpeng",
+   "Su, Sen"
+  ],
+  "n_authors": 5,
+  "journal": "Information Processing &amp; Management",
+  "volume": "62",
+  "issue": "4",
+  "page": "104150",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2024.103978",
+  "title": "Multi-pattern retrieval-augmented framework for Text-to-SQL with Poincaré-Skeleton retrieval and meta-instruction reasoning",
+  "year": 2025,
+  "authors": [
+   "Guo, Chunxi",
+   "Tian, Zhiliang",
+   "Tang, Jintao",
+   "Li, Shasha",
+   "Wang, Ting"
+  ],
+  "n_authors": 5,
+  "journal": "Information Processing &amp; Management",
+  "volume": "62",
+  "issue": "3",
+  "page": "103978",
+  "abstract": "",
+  "score": 10
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.105225",
+  "title": "Accuracy is not reliability: abstention-aware evaluation of large language models on bio-bibliographic claim verification in classical Islamic scholarship",
+  "year": 2027,
+  "authors": [
+   "Çetinkaya, Ali"
+  ],
+  "n_authors": 1,
+  "journal": "Information Processing &amp; Management",
+  "volume": "64",
+  "issue": "2",
+  "page": "105225",
+  "abstract": "",
+  "score": 9
+ },
+ {
+  "doi": "10.1016/j.ipm.2025.104288",
+  "title": "Human-guided collective LLM intelligence for strategic planning via two-stage information retrieval",
+  "year": 2026,
+  "authors": [
+   "Kim, Sangyeop",
+   "Ha, Junguk",
+   "Lee, Hangyeul",
+   "Park, Sohhyung",
+   "Cho, Sungzoon"
+  ],
+  "n_authors": 5,
+  "journal": "Information Processing &amp; Management",
+  "volume": "63",
+  "issue": "1",
+  "page": "104288",
+  "abstract": "",
+  "score": 9
+ }
+]

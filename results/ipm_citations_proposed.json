@@ -1,0 +1,97 @@
+[
+ {
+  "doi": "10.1016/j.ipm.2023.103547",
+  "title": "User-oriented metrics for search engine deterministic sort orders",
+  "year": 2024,
+  "authors": [
+   "Moffat, Alistair"
+  ],
+  "n_authors": 1,
+  "journal": "Information Processing & Management",
+  "volume": "61",
+  "issue": "1",
+  "page": "103547",
+  "abstract": ""
+ },
+ {
+  "doi": "10.1016/j.ipm.2025.104554",
+  "title": "Diagnosing the bias iceberg in large language models: A three-level framework of explicit, evaluative, and implicit gender bias",
+  "year": 2026,
+  "authors": [
+   "Xiang, Anling"
+  ],
+  "n_authors": 1,
+  "journal": "Information Processing & Management",
+  "volume": "63",
+  "issue": "3",
+  "page": "104554",
+  "abstract": ""
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.104616",
+  "title": "Performance unfairness of large language models in cross-language fact-checking",
+  "year": 2026,
+  "authors": [
+   "Wang, Dandan",
+   "Tsang, Stephanie Jean",
+   "Zhou, Yadong"
+  ],
+  "n_authors": 3,
+  "journal": "Information Processing & Management",
+  "volume": "63",
+  "issue": "4",
+  "page": "104616",
+  "abstract": ""
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.105211",
+  "title": "From search results to generative answers: A mixed-methods study of credibility assessment and trust formation in AI Overviews",
+  "year": 2027,
+  "authors": [
+   "Casermeiro-Corpas, Yolanda",
+   "Rejón-Guardia, Francisco",
+   "Vallespín, María",
+   "Molinillo, Sebastián"
+  ],
+  "n_authors": 4,
+  "journal": "Information Processing & Management",
+  "volume": "64",
+  "issue": "2",
+  "page": "105211",
+  "abstract": ""
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.105156",
+  "title": "Diffusion-augmented adversarial poisoning in QoS-aware cloud API recommender systems",
+  "year": 2027,
+  "authors": [
+   "Chen, Zhen",
+   "Ma, Jiajie",
+   "Tan, Zeyu",
+   "You, Dianlong"
+  ],
+  "n_authors": 4,
+  "journal": "Information Processing & Management",
+  "volume": "64",
+  "issue": "2",
+  "page": "105156",
+  "abstract": ""
+ },
+ {
+  "doi": "10.1016/j.ipm.2026.105095",
+  "title": "PAIRE: A testbed for measuring dataset diversity and model fairness under limited sensitive information",
+  "year": 2027,
+  "authors": [
+   "Pugantsov, Alexander",
+   "Fabris, Alessandro",
+   "Susto, Gian Antonio",
+   "Moreo, Alejandro"
+  ],
+  "n_authors": 4,
+  "journal": "Information Processing & Management",
+  "volume": "64",
+  "issue": "2",
+  "page": "105095",
+  "abstract": ""
+ }
+]
