@@ -24,6 +24,10 @@ from docx.shared import Pt, Inches
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PAPER = os.path.join(ROOT, 'paper')
+# The reference document carries the IP&M template formatting: Times New Roman 10 point, double
+# spaced, the heading spacing, and the bordered Table style. Without it the anonymized file loses all
+# of those, which is how it came to have fifteen tables with no borders while the main file had them.
+REFERENCE = os.path.join(PAPER, '_ipm_reference.docx')
 OUTDIR = os.path.join(PAPER, 'anonymized')
 sys.path.insert(0, PAPER)
 
@@ -104,7 +108,8 @@ def main():
     if os.path.isdir(figs):
         shutil.copytree(figs, os.path.join(stage, 'figures'))
     proc = subprocess.run(['pandoc', os.path.join(stage, 'ms.md'), '-o', out,
-                           '--resource-path', stage],
+                           '--resource-path', stage,
+                           '--reference-doc', REFERENCE],
                           capture_output=True, text=True, encoding='utf-8', errors='replace')
     if proc.returncode != 0 or not os.path.exists(out):
         print('pandoc failed: %s' % (proc.stderr or 'no output')[:300])
