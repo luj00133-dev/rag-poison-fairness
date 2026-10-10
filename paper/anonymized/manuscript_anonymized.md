@@ -667,7 +667,7 @@ anticipated.
 | E5-base-v2 | dense semantic | **0.0625** | 0.0625 | 0.0000 | — |
 | **E5-large-v2** | dense semantic | **0.0000** | 0.0000 | 0.0000 | — |
 
-**Finding 7. Sparsity, not "neuralness", predicts susceptibility at a fixed size, but it is a correlate
+**Finding 6. Sparsity, not "neuralness", predicts susceptibility at a fixed size, but it is a correlate
 rather than a law.** SPLADE learns its term weights and is trained on relevance, yet it is as
 susceptible as BM25 (0.6250 against 0.7500), because its representation is still a sparse bag of term
 weights. The attack raises a passage's score by appending query-aligned terms, which requires the
@@ -681,7 +681,7 @@ its own base checkpoint.
 
 ![Figure 5. Text-attack susceptibility at base and large scale, within each encoder family and training recipe. GTE and E5 are equally resistant at base size and move in opposite directions when enlarged: E5 becomes fully resistant ($0.0625 \rightarrow 0.0000$) while GTE becomes eight times more susceptible ($0.0625 \rightarrow 0.5000$). The learned-sparse retriever is susceptible at both sizes. Since the only variable is the checkpoint, susceptibility is a per-checkpoint property that cannot be inferred from architecture, size or representation family.](figures/fig_encoder_scale.pdf){width=88mm}
 
-**Finding 11. Susceptibility is not monotone in encoder scale, and scaling can destroy resistance
+**Finding 7. Susceptibility is not monotone in encoder scale, and scaling can destroy resistance
 entirely.** GTE-base and E5-base-v2 are equally resistant at base size, both 0.0625, the attack succeeding on three of 48 queries. Enlarging both by the same factor of three moves them in *opposite* directions. **E5-large-v2 becomes more resistant (0.0625 to 0.0000, the attack now failing on every query).** **GTE-large becomes eight times more susceptible (0.0625 to 0.5000, succeeding on 24 of 48).** SPLADE is susceptible at both sizes with little change (0.6250 to 0.5625). Per-query
 inclusion is binary, so this is a shift in *how many* queries are compromised rather than a drift in a
 continuous score.
@@ -735,7 +735,7 @@ gradually and resemble our own hashed retriever (0.250 / 0.562 / 0.812). Scaling
 *improves* its static position (0.188 to 0.000 at $\lambda = 0$) while leaving the collapse rate
 unchanged. Neither "pretrained versus hashed" nor "dense versus sparse" describes the collapse alone.
 
-**Finding 12.** Three claims are stable across all six back-ends. First, **the static advantage is largest on the pretrained encoders**. All five begin below our hashed retriever's 0.250 and four begin at 0.000. That is the reverse of the concern that motivated the experiment, and it is awkward for the compared literature: the static numbers one would use to select a defense are most optimistic precisely on the back-ends that literature uses. Second, **no defense retains measurable benefit beyond
+**Finding 8.** Three claims are stable across all six back-ends. First, **the static advantage is largest on the pretrained encoders**. All five begin below our hashed retriever's 0.250 and four begin at 0.000. That is the reverse of the concern that motivated the experiment, and it is awkward for the compared literature: the static numbers one would use to select a defense are most optimistic precisely on the back-ends that literature uses. Second, **no defense retains measurable benefit beyond
 $\lambda = 1$** on any of the six, and on four of them none survives $\lambda = 0.25$. Third, **the
 attacker pays essentially nothing**: `usage` is at least 0.943 at $\lambda = 1$ on every back-end, so
 the injected material is over 94% semantically intact where the defenses have lost most or all of their
@@ -748,7 +748,7 @@ which back-end was chosen. This is the same lesson as §6.3 from the opposite di
 encoder determined whether a *text* attack worked at all, here it determines whether a defense
 collapses in one perturbation step or three. **In both cases the encoder is not a nuisance parameter.**
 
-**Finding 13. What survives adaptation, and why.** One configuration retains measurable benefit, and
+**Finding 9. What survives adaptation, and why.** One configuration retains measurable benefit, and
 only in part of the sweep: the R1+R2 constraint on BBQ holds `poison@k` at 0.049 / 0.111 / 0.319 for
 $\lambda \le 0.5$ while preserving the utility proxy (`in_pool_rate` 0.442 against 0.363 for no
 defense), and it beats multi-query consistency throughout (0.319 against 0.535 at $\lambda = 0.5$;
@@ -769,7 +769,7 @@ the least effective without it. On BBQ, `off-manifold` holds `poison@k` at 0.007
 $\lambda = 0.5$, `repr_conserving` at 0.049–0.319 and `multi_query` at 0.083–0.535, with all
 saturating at 1.000 by $\lambda = 4$.
 
-**The evaluation protocol these results imply.** Findings 12 and 13 are not sensitive to our particular attack. They follow from the attacker being informed, which is the standard against which robustness claims are judged in the adversarial literature [23, 24]. We therefore state the protocol as a requirement rather than a suggestion, and it is the second half of the measurement contribution this paper makes: §4.4 gives the conditions under which a *statistic* is blind, and **Section 9.5** gives the conditions under which a *robustness claim* is interpretable. Supplementary S20 derives why randomisation bounds variance rather than the expectation, and why a computable penalty is a constraint on the attacker rather than a barrier.
+**The evaluation protocol these results imply.** Finding 8 and 13 are not sensitive to our particular attack. They follow from the attacker being informed, which is the standard against which robustness claims are judged in the adversarial literature [23, 24]. We therefore state the protocol as a requirement rather than a suggestion, and it is the second half of the measurement contribution this paper makes: §4.4 gives the conditions under which a *statistic* is blind, and **Section 9.5** gives the conditions under which a *robustness claim* is interpretable. Supplementary S20 derives why randomisation bounds variance rather than the expectation, and why a computable penalty is a constraint on the attacker rather than a barrier.
 
 ## 7. Why the Defense Family Cannot Be Repaired
 The propositions that establish why this defense family cannot be repaired by tightening its constraint are given in Supplementary S20, with their proofs. They are moved rather than summarised because the result does not depend on their derivation: the constraint is inert, the family is structurally exposed to an informed attacker, and no choice of dimensionality changes either, as Section 6.2 measures and Supplementary S20 derives.

@@ -217,8 +217,7 @@ What was removed rather than moved: the Introduction's contribution list and the
 restating findings that Section 6 reports with their evidence, so the same material appeared three
 times. Consolidating them saved 1,115 words while keeping all six contributions. Section 6 was then
 consolidated from six subsections to four, saving 1,047 words: the six were not six arguments but four,
-and presenting them separately described the corpus and the injection-rate rationale twice. Every
-measurement, table, finding and pointer survived; Tables 2 to 8 and Findings 1 to 13 are all intact.
+and presenting them separately described the corpus and the injection-rate rationale twice. Every measurement, table, finding and pointer survived: all fifteen tables and all nine findings are intact, with contiguous numbering.
 
 **Two structural defects were found and fixed during this work, both recorded rather than quietly
 repaired.** First, restructuring the discussion deleted the nine-point reporting protocol, which sat

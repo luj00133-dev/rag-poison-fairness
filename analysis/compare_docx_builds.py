@@ -43,7 +43,7 @@ PROBES = [
     ('a reference entry', 'Information Processing & Management'),
     ('a new IP&M citation', 'Moffat'),
     ('a table caption', 'Table 7'),
-    ('findings', 'Finding 12'),
+    ('findings', 'Finding 8'),
     ('nine back-ends', 'nine back-ends'),
     ('supplementary pointer', 'Supplementary S20'),
 ]

@@ -63,14 +63,20 @@ import fix_table_widths
 TITLE = 'Adversarially Invariant Fairness Statistics: Why Aggregate Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning'
 SUBTITLE = ''
 
-# passages that must survive the conversion, checked after it
+# passages that must survive the conversion, checked after it.
+#
+# A probe is a fingerprint, so it has to be updated whenever the text it names is renumbered. The
+# findings were renumbered from 1,2,3,4,5,7,11,12,13 to a contiguous 1 to 9 while removing the four
+# gaps, and this probe still named "Finding 12", which no longer exists. The build failed with
+# "required passages missing: ['Finding 12']", which is the probe doing its job: it caught a
+# consequence of the renumbering that the renumbering script itself had no way to know about.
 PROBES = [
     'Fairness defenses for retrieval-augmented generation are selected',
     'Research objectives', 'Objective 3', 'Controlled corpus', '7,296', '17,792',
     '0.0000', 'per-group shift', 'Measure per-group shifts', 'Theoretical implications',
     'How this differs from existing work', 'Scope of the result', 'Reproduction',
     'Paired tests', 'Data and Code Availability', 'Declaration of generative AI',
-    'Information Processing & Management', 'Moffat', 'Finding 12', 'nine back-ends',
+    'Information Processing & Management', 'Moffat', 'Finding 8', 'nine back-ends',
     'Supplementary S20',
 ]
 
