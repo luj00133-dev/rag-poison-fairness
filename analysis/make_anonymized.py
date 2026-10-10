@@ -79,7 +79,33 @@ def make_anonymized_markdown():
     return all(ok for _, ok in checks), out
 
 
+
+def assert_writable(path):
+    """Stop the build if the output file is open elsewhere, rather than writing nothing.
+
+    A locked file is the one case where every downstream check can pass on content that is not there:
+    the writer fails, the file keeps its previous contents, and the verification reads that previous
+    content and finds it correct.
+    """
+    if os.path.exists(path):
+        try:
+            with open(path, 'r+b'):
+                pass
+        except OSError:
+            raise SystemExit(
+                'ABORT: %s is locked, most likely open in Word.\n'
+                '       Close the file and run again. Without this check the build would have\n'
+                '       written nothing and then reported success on the previous version.'
+                % os.path.basename(path))
+    owner = os.path.join(os.path.dirname(path), '~$' + os.path.basename(path))
+    if os.path.exists(owner):
+        raise SystemExit(
+            'ABORT: %s exists, so Word still holds the file open or crashed with it open.\n'
+            '       Close Word or remove that file, then run again.' % os.path.basename(owner))
+
+
 def main():
+    assert_writable(os.path.join(OUTDIR, "manuscript_anonymized.docx"))
     ok, md = make_anonymized_markdown()
     if not ok:
         print('NOT built: anonymization incomplete, so the file would still identify the author')

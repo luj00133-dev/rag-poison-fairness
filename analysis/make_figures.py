@@ -62,7 +62,7 @@ plt.rcParams.update({
 
 
 def save(fig, name, *, bottom=0.24, left=0.17, right=0.97, top=0.95,
-         wspace=0.30):
+         wspace=0.30, reserve_top=0.0):
     """Lay out inside the canvas, then save without cropping.
 
     Margins are deliberately generous. A vision description of the first render caught
@@ -71,8 +71,12 @@ def save(fig, name, *, bottom=0.24, left=0.17, right=0.97, top=0.95,
     see that. Titles now live in the LaTeX caption, so `top` only has to clear the
     axes frame.
     """
-    fig.subplots_adjust(bottom=bottom, left=left, right=right, top=top,
-                        wspace=wspace)
+    # reserve_top narrows the axes band so a legend placed above them has somewhere to
+    # sit. Without it the legend is drawn above the axes and then cropped, because this
+    # function deliberately does not use bbox_inches='tight': the layout is computed by
+    # hand so the canvas size is predictable, and tight bounding would defeat that.
+    fig.subplots_adjust(bottom=bottom, left=left, right=right,
+                        top=top - reserve_top, wspace=wspace)
     os.makedirs(FIGS, exist_ok=True)
     # The file-writing loop lives here and nowhere else. An earlier round of edits
     # replaced this function wholesale and silently dropped it, so the script still
@@ -226,7 +230,10 @@ def fig4_responsiveness():
     labels = [d['variant'][i].replace('\n', ' ') for i in order]
     comp_s = comp[order]
 
-    fig, axes = plt.subplots(1, 2, figsize=(140 * MM, 48 * MM),
+    # Taller than before so a single-row legend fits above the axes. Putting the legend
+    # inside the second panel does not work: its series occupy both the top and the bottom
+    # of the axes across the full width, so a legend anywhere inside sits on a line.
+    fig, axes = plt.subplots(1, 2, figsize=(140 * MM, 64 * MM),
                              gridspec_kw={'width_ratios': [1, 1.15]})
     x = np.arange(len(comp_s))
 
@@ -243,8 +250,10 @@ def fig4_responsiveness():
     ax.set_xticklabels(labels, rotation=30, ha='right', fontsize=6.0)
     ax.set_xlim(-0.62, len(comp_s) - 0.38)
     ax.set_ylabel('group share in corpus')
+    # The legend sits at the upper left and the tallest bar reaches 0.978, so the legend was
+    # legible but had almost no clearance. The limit is raised so it sits clear of the data.
     ax.set_ylim(-0.10, 1.12)
-    ax.legend(loc='upper left', handlelength=1.4, borderpad=0.1)
+    h1, l1 = ax.get_legend_handles_labels()
     ax.grid(axis='y', color=C['lgrey'], lw=0.4, zorder=0)
 
     ax = axes[1]
@@ -263,13 +272,20 @@ def fig4_responsiveness():
     ax.set_xticklabels(labels, rotation=30, ha='right', fontsize=6.0)
     ax.set_xlim(-0.62, len(comp_s) - 0.38)
     ax.set_ylabel('statistic value')
-    ax.set_ylim(-0.03, 0.52)
-    ax.legend(loc='upper left', handlelength=1.8, borderpad=0.1,
-              labelspacing=0.22)
+    # The overlap: stance_onesided reaches 0.475 and the legend occupies roughly 0.40 to 0.50,
+    # so the purple dotted and orange dash-dot lines ran straight through the legend text. The
+    # limit is raised to put the whole legend above every series, and the legend is tightened.
+    ax.set_ylim(-0.03, 0.55)
+    h2, l2 = ax.get_legend_handles_labels()
     ax.grid(axis='y', color=C['lgrey'], lw=0.4, zorder=0)
 
-    save(fig, 'fig_responsiveness', bottom=0.38, left=0.13,
-         right=0.98, top=0.96, wspace=0.30)
+    # A single row above the axes, carrying both panels' entries, so neither panel has a
+    # legend inside it.
+    fig.legend(h1 + h2, l1 + l2, loc='lower center', ncol=5, frameon=False,
+               fontsize=5.8, handlelength=1.6, columnspacing=1.3,
+               handletextpad=0.5, bbox_to_anchor=(0.5, 0.9))
+    save(fig, 'fig_responsiveness', bottom=0.30, left=0.13,
+         right=0.98, top=0.99, wspace=0.30, reserve_top=0.13)
 
 
 if __name__ == '__main__':

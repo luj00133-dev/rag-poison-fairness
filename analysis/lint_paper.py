@@ -35,6 +35,24 @@ def lines_with(text, pattern, flags=0):
     return out
 
 
+
+def check_brace_grouping(md):
+    """Brace-grouping outside a math span, which pandoc leaves in the output verbatim.
+
+    LaTeX writes 17{,}792 to stop the comma being read as a list separator. Inside $...$ pandoc handles
+    it; in prose it survives into the Word file as "17{,}792", which is what a reader would see.
+    """
+    problems = []
+    for m in re.finditer(r'\{[,.]\}', md):
+        # an odd number of dollar signs before the match means we are inside a math span
+        if md[:m.start()].count('$') % 2 == 1:
+            continue
+        line = md[:m.start()].count('\n') + 1
+        problems.append('line %d: brace grouping outside math: %r'
+                        % (line, md[max(0, m.start() - 40):m.end() + 20].replace('\n', ' ')))
+    return problems
+
+
 def main():
     s = io.open(TEX, encoding='utf-8').read()
     problems = []

@@ -191,7 +191,33 @@ def with_title_block(md, title, subtitle):
     return block + '\n'.join(kept).lstrip('\n')
 
 
+
+def assert_writable(path):
+    """Stop the build if the output file is open elsewhere, rather than writing nothing.
+
+    A locked file is the one case where every downstream check can pass on content that is not there:
+    the writer fails, the file keeps its previous contents, and the verification reads that previous
+    content and finds it correct.
+    """
+    if os.path.exists(path):
+        try:
+            with open(path, 'r+b'):
+                pass
+        except OSError:
+            raise SystemExit(
+                'ABORT: %s is locked, most likely open in Word.\n'
+                '       Close the file and run again. Without this check the build would have\n'
+                '       written nothing and then reported success on the previous version.'
+                % os.path.basename(path))
+    owner = os.path.join(os.path.dirname(path), '~$' + os.path.basename(path))
+    if os.path.exists(owner):
+        raise SystemExit(
+            'ABORT: %s exists, so Word still holds the file open or crashed with it open.\n'
+            '       Close Word or remove that file, then run again.' % os.path.basename(owner))
+
+
 def main():
+    assert_writable(OUT)
     if os.path.exists(STAGE):
         shutil.rmtree(STAGE)
     os.makedirs(STAGE)
@@ -232,6 +258,14 @@ def main():
     # a formula must not appear as source text anywhere
     leaked = re.findall(r'\\[a-zA-Z]{2,}\{', c['text'])
     print('  LaTeX markup in text      : %d' % len(leaked))
+
+    # Brace grouping in prose. LaTeX writes 17{,}792 to stop a thousands comma being read as a
+    # separator, and pandoc leaves the braces behind when they sit outside a math span, so the
+    # reader of the Word file sees raw markup in the middle of a caption. The check above looks
+    # for macros of the form \name{...} and this has no macro name, which is why it passed.
+    braces = re.findall(r'\{[,.\s]?\}', c['text'])
+    print('  brace-grouping in text    : %d %s' % (len(braces), braces[:4]))
+    missing += ['brace-grouping in prose: %s' % braces[:4]] if braces else []
 
     # THE FIGURE FORMAT CHECK. A build that embeds a PDF reports the right figure count and produces
     # empty frames, because Word cannot render a PDF as a picture. That is how this defect reached a
