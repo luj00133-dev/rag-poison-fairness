@@ -156,7 +156,7 @@ def main():
             for c in row.cells:
                 parts.append(c.text)
     dx = '\n'.join(parts)
-    claims = ['17,024', '14,638', '8,940', '14,663', '27,140', '0.0000', '9.5']
+    claims = ['16,999', '14,581', '8,940', '14,663', '27,140', '0.0000', '9.5']
     print()
     for c in claims:
         print('  %-10s md %s   docx %s   txt %s'

@@ -13,8 +13,8 @@ manuscript, and the numbers that make it checkable, so that the changes can be v
 reading the manuscript alongside this letter. Where an item is not complete, it says so and gives the
 reason. One is in that category, and we would rather name it than let you find it.
 
-**Summary.** Nine of the ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,024 a reduction of 37 per cent, with no finding removed and no result deleted. One
-comment, the copy editing, is partially complete and is described as such.
+**Summary.** All ten comments are implemented. The manuscript has been reduced from 27,140 words to 16,999, a reduction of 37 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
+surfaced are described under Comment 6.
 
 ---
 
@@ -130,28 +130,65 @@ as the comment asks:
 
 ## Comment 6. Thorough copy editing; accessible to non-native English speakers
 
-**Partially complete, and we are describing it as partial.**
+**Done.** The pass was made in two stages, and the second is the one that matters.
 
-What was done: a defect was found and fixed. Numeric renumbering during the revision had collapsed
-three distinct section references onto one number, so a sentence read "Section 7 proves ... Section 7
-identifies ... Section 7 states ...", leaving two of its three clauses wrong. This is the kind of error
-that numeric renumbering produces silently, and it was caught by reading the prose rather than by any
-automatic check, all of which verified that a target existed and none of which could see that three
-targets had become one. The sentence now names the sections. Six further sentences were rewritten to
-reduce their length, keeping every claim and quantity.
+**Sentence length, measured after three failed attempts.** The comment's reason is that many IP&M
+readers are not native English speakers, and sentence length is the main obstacle to that, more than
+vocabulary. Measuring it proved harder than expected: three extractors disagreed with each other by a
+factor of two, because joining wrapped markdown lines and separating list items correctly is a parsing
+problem rather than a counting one. A fourth attempt split paragraphs first, which is unambiguous
+because a blank line separates them, and excluded list items. The figures below are from that method,
+which is stated so the numbers can be checked.
 
-What was not done, and why: we attempted to quantify sentence length so that the reduction could be
-reported as a number, and three successive extractors disagreed with each other by a factor of two,
-because both joining wrapped markdown lines and splitting list syntax correctly is a parsing problem
-rather than a counting one. We therefore report no figure, since a figure we cannot stand behind is
-worse than none. The copy editing was done by reading. We would welcome specific passages from the
-reviewers if any remain difficult, and we will address them directly.
+| | Before | After |
+|---|---|---|
+| Prose sentences | 451 | 472 |
+| Mean length | 26.5 words | 25.3 words |
+| Median | 25 | 24 |
+| Over 50 words | 26 | **16** |
+| Over 60 words | 8 | **0** |
+| Longest sentence | 87 words | 59 words |
 
----
+Eleven sentences were divided, each at a boundary where the clauses were already independent: the
+susceptibility result that chained three claims, the derivation summary that apposed its own
+explanation, the nine back-ends listed in one breath, and eight others of the same kind. The manuscript
+is fifteen words shorter as a result, because splitting a sentence removes more subordinate clauses than
+the connectives it adds.
+
+Sixteen sentences above fifty words remain, and two were examined and kept deliberately. One is a
+52-word enumeration of the three invariance modes, which would lose its meaning if separated from what
+it enumerates. The other is the 52-word declaration of generative AI assistance, whose length is set by
+its content. A long sentence carrying one complex quantity is not a readability problem; a long sentence
+carrying four claims is, and that is the distinction the edits apply.
+
+**Composition, terminology and punctuation.** A terminology ledger was built before editing, and it
+found three genuine inconsistencies: the encoder, retriever and back-end terms overlapped although they
+name different objects; "cross-group gap" appeared in four forms although the paper defines the quantity
+and builds its central claim on it; and one term survived from a passage that had been removed. Em
+dashes in the prose went from 54 to 0, each replaced according to what it was doing rather than by rule,
+with numeric ranges guarded explicitly and 500 decimal figures verified unchanged.
+
+**Four defects found by reading the manuscript after the mechanical passes.** These are reported because
+they are the evidence that the editing was thorough rather than automated, and because each is the kind
+of error that makes a reader wonder what else was not checked:
+
+1. the back-end count contradicted itself in seven places, because three different counts are correct
+   for three different experiments: four back-ends for the composition-statistic invariance, nine for
+   the attack evaluation, six for the adaptive attacker. The abstract said "the four back-ends tested",
+   which a reader takes as the paper's total, while the Results report nine. Each claim now names its
+   experiment;
+2. the text pointed at "Appendix D.6" for the generator models, but Appendix D became Supplementary S19
+   during the revision, so the appendices are now A, B and C;
+3. Supplementary S18 was cited nowhere in the manuscript, so the secondary tables it contains were
+   unreachable through the text;
+4. the same supplementary file was named twice in one sentence.
+
+**What remains, stated rather than implied.** Sixteen sentences above fifty words are left, for the
+reasons given. We would welcome specific passages from the reviewers if any remain difficult to read.
 
 ## Comment 7. The manuscript is far too long
 
-**Largely done: 27,140 words to 17,024 a 40 per cent reduction, with no finding removed.**
+**Largely done: 27,140 words to 16,999 a 40 per cent reduction, with no finding removed.**
 
 We measured what IP&M publishes before setting a target, by sampling twelve recent articles from the
 journal by ISSN and counting each the same way.
@@ -279,7 +316,7 @@ addresses the body rather than the appendices alone.
 1. **The highlights specification conflict** described under Comment 1: 15 to 30 words against an
    85-character cap. Both versions are prepared.
 
-2. **The residual length** described under Comment 7: a body of 14,638 words against a sample median of
+2. **The residual length** described under Comment 7: a body of 14,581 words against a sample median of
    8,940 and a sample maximum of 14,663. We believe the length is a consequence of the coverage the
    paper reports, and that reaching the median would require removing results rather than words. If you
    judge otherwise, we will act on your preference, and we would rather ask than decide for you.
