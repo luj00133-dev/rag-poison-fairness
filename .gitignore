@@ -89,3 +89,4 @@ R2*裂变报告.*
 analysis/rw_*.py
 # failed LaTeX regeneration attempts; the working tex is the source of record
 paper/latex/*.pre-rebuild
+paper/_preview/

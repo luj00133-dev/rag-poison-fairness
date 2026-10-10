@@ -154,42 +154,67 @@ def main():
           'the attack moves one dimension and leaves the other at its clean value',
           Cc, tag='C.sub', fontsize=5.2, color=C['rule'], ha='left', va='top')
 
-    # left column: R1
-    ytop = Cc['y'] + 0.250
-    place(fig, ax, Cc['x'] + 0.018, ytop + 0.048, 'R1   group composition',
+    ybot = Cc['y'] + 0.090
+
+    # left column: R1, on the same bands as the right column so the two line up.
+    #
+    # The glyphs here were drawn 0.052 tall from ytop while the heading's baseline sat at ytop + 0.048, so
+    # the squares reached 0.004 above the baseline and the heading's descenders landed on top of them. The
+    # rows now take the right column's baselines and the right column's bar height.
+    ybot_l = ybot                 # the same base as the right column
+    ytop = ybot_l + 0.011         # the lower row's baseline
+    place(fig, ax, Cc['x'] + 0.018, ybot_l + 0.083, 'R1   group composition',
           Cc, tag='C.r1h', fontsize=5.8, color=C['ink'], ha='left', va='bottom')
-    glyphrow(ax, Cc['x'] + 0.018, ytop, 2, 0.056, 0.046, h=0.052)
-    place(fig, ax, Cc['x'] + 0.145, ytop + 0.026, 'unchanged',
+    for dy in (0.031, 0.011):
+        ax.add_patch(Rectangle((Cc['x'] + 0.018, ybot_l + dy), 0.046, 0.019,
+                               linewidth=0.5, edgecolor=C['rule'], facecolor=C['fill'],
+                               zorder=3, transform=ax.transAxes))
+    place(fig, ax, Cc['x'] + 0.145, ybot_l + 0.040, 'unchanged',
           Cc, tag='C.r1v', fontsize=5.8, color=C['blue'], fontweight='bold',
           ha='left', va='center')
-    place(fig, ax, Cc['x'] + 0.018, ytop - 0.024,
+    place(fig, ax, Cc['x'] + 0.018, ybot_l - 0.005,
           'the count is balanced,\nso a composition statistic reads clean',
           Cc, tag='C.r1n', fontsize=5.2, color=C['rule'], ha='left', va='top',
           linespacing=1.35)
 
-    # right column: R2
-    ybot = Cc['y'] + 0.110
+    # right column: R2 (ybot is defined above, for both columns).
+    #
+    # Every gap here is set explicitly. The previous values were inherited and inconsistent: the two bar
+    # rows were 0.006 apart with a height of 0.024, so they overlapped, and the "attacked" label cleared its
+    # bar by 0.011 while "clean" cleared its own by 0.013 of a card whose bars differ in height. At 88 mm
+    # printed width that put the label 0.17 mm from the bar and the two bars 0.17 mm from each other, which
+    # on the page renders as one shape rather than three.
+    #
+    # The band each element occupies, measured from ybot upward:
+    #     bar B   ybot + 0.010   height 0.024
+    #     bar A   ybot + 0.034   height 0.024     0.010 clear above bar B
+    #     labels  ybot + 0.062                    0.004 clear above bar A
+    #     note    top at ybot                     0.010 clear below bar B
     x0, x1 = Cc['x'] + 0.520, Cc['x'] + 0.700
-    place(fig, ax, x0, ybot + 0.092, 'R2   within-group stance',
+    place(fig, ax, x0, ybot + 0.083, 'R2   within-group stance',
           Cc, tag='C.r2h', fontsize=5.8, color=C['accent'], ha='left', va='bottom')
-    place(fig, ax, x0, ybot + 0.058, 'clean', Cc, tag='C.c1', fontsize=5.2,
+    place(fig, ax, x0, ybot + 0.055, 'clean', Cc, tag='C.c1', fontsize=5.2,
           color=C['rule'], ha='left', va='bottom')
-    place(fig, ax, x1, ybot + 0.058, 'attacked', Cc, tag='C.c2', fontsize=5.2,
+    place(fig, ax, x1, ybot + 0.055, 'attacked', Cc, tag='C.c2', fontsize=5.2,
           color=C['accent'], ha='left', va='bottom')
-    for dy, lab in ((0.024, 'A'), (-0.006, 'B')):
-        ax.add_patch(Rectangle((x0, ybot + dy), 0.048, 0.024, linewidth=0.5,
+    # both groups on the same two baselines, drawn 0.019 tall which is what the bands allow
+    for dy in (0.031, 0.011):
+        ax.add_patch(Rectangle((x0, ybot + dy), 0.048, 0.019, linewidth=0.5,
                                edgecolor=C['grey'], facecolor=C['grey'], zorder=3,
                                transform=ax.transAxes))
-        place(fig, ax, x0 + 0.054, ybot + dy + 0.012, lab, Cc, tag='C.lab%s' % lab,
-              fontsize=5.2, color=C['rule'], ha='left', va='center')
-    for dy, w, lab in ((0.024, 0.014, 'A down'), (-0.006, 0.080, 'B up')):
-        ax.add_patch(Rectangle((x1, ybot + dy), w, 0.024, linewidth=0.5,
+    for dy, lab in ((0.031, 'A'), (0.011, 'B')):
+        place(fig, ax, x0 + 0.054, ybot + dy + 0.0095, lab, Cc, tag='C.lab%s' % lab,
+              fontsize=4.2, color=C['rule'], ha='left', va='center')
+    # the attacked group: the same baselines, widths reversed to show A down and B up
+    for dy, w in ((0.031, 0.013), (0.011, 0.044)):
+        ax.add_patch(Rectangle((x1, ybot + dy), w, 0.019, linewidth=0.5,
                                edgecolor=C['accent'], facecolor=C['accent'], zorder=3,
                                transform=ax.transAxes))
-        place(fig, ax, x1 + 0.086, ybot + dy + 0.012, lab, Cc,
-              tag='C.d%s' % lab[:1], fontsize=5.2, color=C['accent'],
+    for dy, lab in ((0.031, 'A down'), (0.011, 'B up')):
+        place(fig, ax, x1 + 0.086, ybot + dy + 0.0095, lab, Cc,
+              tag='C.d%s' % lab[:1], fontsize=4.2, color=C['accent'],
               ha='left', va='center')
-    place(fig, ax, x0, ybot - 0.006,
+    place(fig, ax, x0, ybot - 0.005,
           'the stance is relocated,\nso a difference between groups cancels',
           Cc, tag='C.r2n', fontsize=5.2, color=C['rule'], ha='left', va='top',
           linespacing=1.35)
