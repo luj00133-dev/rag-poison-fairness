@@ -1,0 +1,62 @@
+[
+ {
+  "n": "1",
+  "doi": null,
+  "why": "no arXiv identifier"
+ },
+ {
+  "n": "2",
+  "doi": "10.48550/arXiv.2402.07867",
+  "why": "derived from arXiv:2402.07867"
+ },
+ {
+  "n": "5",
+  "doi": "10.48550/arXiv.2605.15790",
+  "why": "derived from arXiv:2605.15790"
+ },
+ {
+  "n": "6",
+  "doi": "10.48550/arXiv.2409.19804",
+  "why": "derived from arXiv:2409.19804"
+ },
+ {
+  "n": "7",
+  "doi": "10.48550/arXiv.2502.17390",
+  "why": "derived from arXiv:2502.17390"
+ },
+ {
+  "n": "11",
+  "doi": "10.48550/arXiv.2503.06254",
+  "why": "derived from arXiv:2503.06254"
+ },
+ {
+  "n": "12",
+  "doi": "10.48550/arXiv.2603.00172",
+  "why": "derived from arXiv:2603.00172"
+ },
+ {
+  "n": "16",
+  "doi": "10.48550/arXiv.2607.23838",
+  "why": "derived from arXiv:2607.23838"
+ },
+ {
+  "n": "19",
+  "doi": null,
+  "why": "no arXiv identifier"
+ },
+ {
+  "n": "20",
+  "doi": null,
+  "why": "no arXiv identifier"
+ },
+ {
+  "n": "23",
+  "doi": "10.48550/arXiv.1902.06705",
+  "why": "derived from arXiv:1902.06705"
+ },
+ {
+  "n": "24",
+  "doi": null,
+  "why": "no arXiv identifier"
+ }
+]

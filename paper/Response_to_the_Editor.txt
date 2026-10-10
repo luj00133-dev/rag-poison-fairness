@@ -13,8 +13,7 @@ manuscript, and the numbers that make it checkable, so that the changes can be v
 reading the manuscript alongside this letter. Where an item is not complete, it says so and gives the
 reason. One is in that category, and we would rather name it than let you find it.
 
-Summary. Nine of the ten comments are implemented. The manuscript has been reduced from 27,140
-words to 17,004, a reduction of 37 per cent, with no finding removed and no result deleted. One
+Summary. Nine of the ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,024 a reduction of 37 per cent, with no finding removed and no result deleted. One
 comment, the copy editing, is partially complete and is described as such.
 
 ---
@@ -152,7 +151,7 @@ reviewers if any remain difficult, and we will address them directly.
 
 COMMENT 7. THE MANUSCRIPT IS FAR TOO LONG
 
-Largely done: 27,140 words to 16,200, a 40 per cent reduction, with no finding removed.
+Largely done: 27,140 words to 17,024 a 40 per cent reduction, with no finding removed.
 
 We measured what IP&M publishes before setting a target, by sampling twelve recent articles from the
 journal by ISSN and counting each the same way.
@@ -241,7 +240,7 @@ Done. All 31 entries are in APA author-year form, with no truncated author lists
                                                        Before    After
     -------------------------------------------------  --------  ------
     Entries with truncated author lists                25 of 25  **0**
-    Entries carrying a DOI                             3         **13**
+    Entries carrying a DOI                             3         **27**
     Entries in author-year form with full author list  25        **31**
 
 A correction to what we reported earlier. An intermediate attempt at this conversion reported and
@@ -253,7 +252,7 @@ A. Piktus, et al." with no year in APA position. They have now been converted fr
 bibliography, which held the complete author lists, and every figure above is measured from the file
 rather than from the script that wrote it.
 
-The remaining gap, stated rather than left for you to find. Eighteen entries still lack a DOI, and
+The remaining gap, stated rather than left for you to find. Four entries still lack a DOI, and
 several conference papers lack volume and page numbers, which APA wants where they exist. We have not
 filled the gap with invented identifiers, because a fabricated DOI is worse than a missing one. We will
 complete this before resubmission.
@@ -280,7 +279,7 @@ TWO THINGS WE WOULD LIKE YOUR GUIDANCE ON
   1. **The highlights specification conflict** described under Comment 1: 15 to 30 words against an
 85-character cap. Both versions are prepared.
 
-  2. **The residual length** described under Comment 7: a body of 14,625 words against a sample median of
+  2. **The residual length** described under Comment 7: a body of 14,638 words against a sample median of
 8,940 and a sample maximum of 14,663. We believe the length is a consequence of the coverage the
 paper reports, and that reaching the median would require removing results rather than words. If you
 judge otherwise, we will act on your preference, and we would rather ask than decide for you.

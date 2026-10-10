@@ -1,0 +1,68 @@
+[
+ {
+  "n": "1",
+  "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "2",
+  "title": "PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "5",
+  "title": "Fairness-aware retrieval optimization for retrieval-augmented generation",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "6",
+  "title": "Does RAG introduce unfairness in LLMs? Evaluating fairness in retrieval-augmented generation systems",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "7",
+  "title": "Mitigating bias in RAG: Controlling the embedder",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "11",
+  "title": "Poisoned-MRAG: Knowledge poisoning attacks to multimodal retrieval augmented generation",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "12",
+  "title": "Hidden in the metadata: Stealth poisoning attacks on multimodal retrieval-augmented generation",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "16",
+  "title": "TriShieldRAG: 3 rings, one blind spot in layered defenses for retrieval-augmented generation",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "20",
+  "title": "An introduction to the bootstrap",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "23",
+  "title": "On evaluating adversarial robustness",
+  "doi": null,
+  "why": "no anthology match"
+ },
+ {
+  "n": "24",
+  "title": "On adaptive attacks to adversarial example defenses",
+  "doi": null,
+  "why": "no anthology match"
+ }
+]

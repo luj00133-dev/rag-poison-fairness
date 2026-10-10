@@ -1,0 +1,110 @@
+[
+ {
+  "n": "1",
+  "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 1.00 by '?' (2026, other)"
+ },
+ {
+  "n": "2",
+  "title": "PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 1.00 by '?' (2026, other)"
+ },
+ {
+  "n": "4",
+  "title": "Bias amplification in RAG: Poisoning knowledge retrieval to steer LLMs",
+  "doi": "10.1109/tdsc.2026.3709319",
+  "why": "matched author 'wang', title 1.00, 2026 journal-article"
+ },
+ {
+  "n": "5",
+  "title": "Fairness-aware retrieval optimization for retrieval-augmented generation",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 1.00 by '?' (2026, other)"
+ },
+ {
+  "n": "6",
+  "title": "Does RAG introduce unfairness in LLMs? Evaluating fairness in retrieval-augmented generation systems",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 0.55 by 'ramdurai' (2025, book-chapter)"
+ },
+ {
+  "n": "7",
+  "title": "Towards fair RAG: On the impact of fair ranking in retrieval-augmented generation",
+  "doi": "10.1145/3731120.3744599",
+  "why": "matched author 'kim', title 1.00, 2025 proceedings-article"
+ },
+ {
+  "n": "8",
+  "title": "Towards fair RAG: On the impact of fair ranking in retrieval-augmented generation",
+  "doi": "10.1145/3731120.3744599",
+  "why": "matched author 'kim', title 1.00, 2025 proceedings-article"
+ },
+ {
+  "n": "10",
+  "title": "MM-PoisonRAG: Disrupting multimodal RAG with local and global poisoning attacks",
+  "doi": "10.18653/v1/2026.acl-long.1558",
+  "why": "matched author 'ha', title 1.00, 2026 proceedings-article"
+ },
+ {
+  "n": "11",
+  "title": "Poisoned-MRAG: Knowledge poisoning attacks to multimodal retrieval augmented generation",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 0.71 by 'zhao' (2026, journal-article)"
+ },
+ {
+  "n": "12",
+  "title": "Hidden in the metadata: Stealth poisoning attacks on multimodal retrieval-augmented generation",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 1.00 by 'rathore' (None, dissertation)"
+ },
+ {
+  "n": "13",
+  "title": "Your RAG is unfair: Exposing fairness vulnerabilities in retrieval-augmented generation via backdoor attacks",
+  "doi": "10.18653/v1/2025.emnlp-main.804",
+  "why": "matched author 'bagwe', title 1.00, 2025 proceedings-article"
+ },
+ {
+  "n": "15",
+  "title": "No free lunch: Retrieval-augmented generation undermines fairness in LLMs, even for vigilant users",
+  "doi": "10.18653/v1/2025.findings-emnlp.984",
+  "why": "matched author 'hu', title 1.00, 2025 proceedings-article"
+ },
+ {
+  "n": "16",
+  "title": "TriShieldRAG: 3 rings, one blind spot in layered defenses for retrieval-augmented generation",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 1.00 by '?' (2026, other)"
+ },
+ {
+  "n": "20",
+  "title": "An introduction to the bootstrap",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 1.00 by 'krause' (2020, book-chapter)"
+ },
+ {
+  "n": "21",
+  "title": "BBQ: A hand-built bias benchmark for question answering",
+  "doi": "10.18653/v1/2022.findings-acl.165",
+  "why": "matched author 'parrish', title 1.00, 2022 proceedings-article"
+ },
+ {
+  "n": "23",
+  "title": "On evaluating adversarial robustness",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 0.75 by 'heydari' (2025, proceedings-article)"
+ },
+ {
+  "n": "24",
+  "title": "On adaptive attacks to adversarial example defenses",
+  "doi": null,
+  "why": "no candidate matched author+title; best was 0.50 by 'dawson' (2022, posted-content)"
+ },
+ {
+  "n": "25",
+  "title": "Metamorphic fairness testing of retrieval-augmented generation: Diagnosing retriever bias and evaluating graph-based mitigation",
+  "doi": "10.5753/jserd.2026.7713",
+  "why": "matched author 'oliveira', title 1.00, 2026 journal-article"
+ }
+]
