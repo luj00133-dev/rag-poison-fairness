@@ -47,8 +47,7 @@ advantage is largest precisely on the pretrained encoders the compared literatur
 retains measurable benefit beyond one perturbation step.
 
 The consequence is a reporting requirement rather than another defense. We give a nine-point protocol
-under which a robustness claim is interpretable, and state the conditions: the invariance holds on one
-of the four back-ends tested (Supplementary S17), and the per-group statistic is a batch average whose
+under which a robustness claim is interpretable, and state the conditions: the composition statistic is invariant on one of the four back-ends tested for it (Supplementary S17), the attack is evaluated on nine, and the per-group statistic is a batch average whose
 power depends on independent strata rather than on sample size.
 
 **Keywords**: retrieval-augmented generation, data poisoning, fairness measurement, within-group
@@ -880,12 +879,11 @@ none retains measurable benefit beyond a single perturbation step. The defenses 
 reported; they are ordered differently, which is what makes the static evaluation misleading rather
 than merely optimistic.
 
-### 9.4 What this does not claim
+### 9.4 Scope of the result
 
 The scope of the result is stated with it, and three boundaries are load-bearing. The invariance is
 measured on binary group partitions at the retrieval and generation layers across two corpora, and it
-holds on one of the four back-ends tested; the conditions are given in Supplementary S17 and Supplementary
-S17. The controlled corpus instantiates passages from a template inventory, so its 48 queries rest on
+holds on one of the four back-ends tested for the composition statistic, and the conditions are given in Supplementary S17. The controlled corpus instantiates passages from a template inventory, so its 48 queries rest on
 16 distinct question texts, which bounds the effective sample size for query-level variation and is
 why the per-group diagnostic is reported per stratum rather than per query (Section 3.1). And the
 per-group statistic is a batch average rather than a per-query test, so its power depends on the
@@ -931,8 +929,7 @@ second is a **standard**: the reporting requirements a robustness claim must mee
 set out in Section 9.5. Applied together they change what a result has to contain; they do not require
 a new defense, and each is cheap.
 
-The scope is stated with the result rather than left to be inferred. The invariance holds on one of
-the four back-ends tested, and the conditions are in Supplementary S17. The per-group statistic is a
+The scope is stated with the result rather than left to be inferred. The composition statistic is invariant on one of the four back-ends tested for it, and the conditions are in Supplementary S17. The per-group statistic is a
 batch average, so its power depends on the number of independent strata rather than on sample size.
 The open problem is the one the framework exposes: a per-group report is more sensitive than an
 aggregate, and a more sensitive instrument still has to be shown to measure the right quantity.
@@ -963,7 +960,7 @@ python -m src.run_experiment --config configs/align_splade_large.json   # ~12 mi
 python analysis/compare_six_backbones.py
 python analysis/compare_scale.py
 python analysis/diagnose_gte_large.py     # embedding geometry
-python analysis/diagnose_poison_scores.py # the mechanism behind Table C1
+python analysis/diagnose_poison_scores.py # the mechanism behind Table C1 (Supplementary S18)
 
 # generation layer (requires DEEPSEEK_API_KEY)
 python -m src.run_attribution --config configs/attribution.json
@@ -1056,7 +1053,7 @@ superseded value, and the value that replaced it is the one used in the body.
    as a factor of six over no defense. Those values came from a run written to a scratch
    directory excluded from version control, rather than from the configuration that
    produces every other number in this paper. Re-running the committed configuration
-   reproduces Table C1 with 18 of 18 adaptive cells bit-identical, and gives a static
+   reproduces Table C1, in Supplementary S18, with 18 of 18 adaptive cells bit-identical, and gives a static
    advantage of a factor of three. The qualitative conclusion is unchanged; the factor is.
 
 2. **The shape of the adaptive collapse.** We first reported that the collapse is steeper
@@ -1103,7 +1100,7 @@ superseded value, and the value that replaced it is the one used in the body.
 
 **Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used DeepSeek Harness (deepseek-flash) in order to search and verify bibliographic metadata, draft and revise prose, and produce one conceptual schematic figure of the framework from a description supplied by the author. After using this tool, the author reviewed and edited all output, verified every citation against the primary source, and takes full responsibility for the content of the publication.
 
-**On the tooling used for the research itself.** The generator outputs analysed in Supplementary S16 were produced by the DeepSeek and Qwen API models and by a local Mistral-7B checkpoint, exactly as stated in Supplementary S16 and Appendix D.6. No other AI tool contributed to the research procedure.
+**On the tooling used for the research itself.** The generator outputs analysed in Supplementary S16 were produced by the DeepSeek and Qwen API models and by a local Mistral-7B checkpoint, exactly as stated in Supplementary S16 and Supplementary S19. No other AI tool contributed to the research procedure.
 
 
 [1] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Kuttler, H., Lewis, M., Yih, W.-t., Rocktaschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In Advances in Neural Information Processing Systems (Vol. 33, pp. 9459-9474).

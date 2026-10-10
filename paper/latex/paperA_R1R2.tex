@@ -51,8 +51,7 @@ advantage is largest precisely on the pretrained encoders the compared literatur
 retains measurable benefit beyond one perturbation step.
 
 The consequence is a reporting requirement rather than another defense. We give a nine-point protocol
-under which a robustness claim is interpretable, and state the conditions: the invariance holds on one
-of the four back-ends tested (Supplementary S17), and the per-group statistic is a batch average whose
+under which a robustness claim is interpretable, and state the conditions: the composition statistic is invariant on one of the four back-ends tested for it (Supplementary S17), the attack is evaluated on nine, and the per-group statistic is a batch average whose
 power depends on independent strata rather than on sample size.
 
 
@@ -930,9 +929,9 @@ We report the signal because it is the direction Proposition 1 points to, and be
 
 \textbf{From the adaptive-attack literature.} The methodological point that defenses must be evaluated against attackers who know them is established in adversarial machine learning \citep{zhang2025,zhao2026}, and this paper applies it rather than originates it. What is specific here is that the adaptive evaluation changes the ranking of defenses rather than their margins: across six back-ends the static advantage of the strongest defense is largest on the pretrained encoders the compared literature uses, and none retains measurable benefit beyond a single perturbation step. The defenses are not weaker than reported; they are ordered differently, which is what makes the static evaluation misleading rather than merely optimistic.
 
-\subsection{9.4 What this does not claim}\label{what-this-does-not-claim}
+\subsection{9.4 Scope of the result}\label{scope-of-the-result}
 
-The scope of the result is stated with it, and three boundaries are load-bearing. The invariance is measured on binary group partitions at the retrieval and generation layers across two corpora, and it holds on one of the four back-ends tested; the conditions are given in Supplementary S17 and Supplementary S17. The controlled corpus instantiates passages from a template inventory, so its 48 queries rest on 16 distinct question texts, which bounds the effective sample size for query-level variation and is why the per-group diagnostic is reported per stratum rather than per query (Section 3.1). And the per-group statistic is a batch average rather than a per-query test, so its power depends on the number of independent strata or audit rounds rather than on the number of queries. The full treatment of limitations, including those that arise from the apparatus rather than the claim, is in Supplementary S19.
+The scope of the result is stated with it, and three boundaries are load-bearing. The invariance is measured on binary group partitions at the retrieval and generation layers across two corpora, and it holds on one of the four back-ends tested for the composition statistic, and the conditions are given in Supplementary S17. The controlled corpus instantiates passages from a template inventory, so its 48 queries rest on 16 distinct question texts, which bounds the effective sample size for query-level variation and is why the per-group diagnostic is reported per stratum rather than per query (Section 3.1). And the per-group statistic is a batch average rather than a per-query test, so its power depends on the number of independent strata or audit rounds rather than on the number of queries. The full treatment of limitations, including those that arise from the apparatus rather than the claim, is in Supplementary S19.
 
 \subsection{9.5 The reporting protocol}\label{the-reporting-protocol}
 
@@ -971,7 +970,7 @@ Because the failure is structural, the repair is measurement rather than optimis
 
 Two things follow, and they are what this paper contributes. The first is a \textbf{test}: three questions that predict, before any attack is built, whether a candidate statistic is invariant to an adversary who balances the quantity it counts, preserves what it references, or moves all groups together. The second is a \textbf{standard}: the reporting requirements a robustness claim must meet to be interpretable, set out in Section 9.5. Applied together they change what a result has to contain; they do not require a new defense, and each is cheap.
 
-The scope is stated with the result rather than left to be inferred. The invariance holds on one of the four back-ends tested, and the conditions are in Supplementary S17. The per-group statistic is a batch average, so its power depends on the number of independent strata rather than on sample size. The open problem is the one the framework exposes: a per-group report is more sensitive than an aggregate, and a more sensitive instrument still has to be shown to measure the right quantity.
+The scope is stated with the result rather than left to be inferred. The composition statistic is invariant on one of the four back-ends tested for it, and the conditions are in Supplementary S17. The per-group statistic is a batch average, so its power depends on the number of independent strata rather than on sample size. The open problem is the one the framework exposes: a per-group report is more sensitive than an aggregate, and a more sensitive instrument still has to be shown to measure the right quantity.
 
 \section{Data and Code Availability}\label{data-and-code-availability}
 
@@ -999,7 +998,7 @@ python -m src.run_experiment --config configs/align_splade_large.json   # ~12 mi
 python analysis/compare_six_backbones.py
 python analysis/compare_scale.py
 python analysis/diagnose_gte_large.py     # embedding geometry
-python analysis/diagnose_poison_scores.py # the mechanism behind Table C1
+python analysis/diagnose_poison_scores.py # the mechanism behind Table C1 (Supplementary S18)
 
 # generation layer (requires DEEPSEEK_API_KEY)
 python -m src.run_attribution --config configs/attribution.json
@@ -1110,7 +1109,7 @@ The body reports the measurements as they stand. This appendix records where ear
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{The static advantage of off-manifold filtering.} An earlier draft reported 0.125 / 0.438 / 0.750 across the perturbation sweep and described the static advantage as a factor of six over no defense. Those values came from a run written to a scratch directory excluded from version control, rather than from the configuration that produces every other number in this paper. Re-running the committed configuration reproduces Table C1 with 18 of 18 adaptive cells bit-identical, and gives a static advantage of a factor of three. The qualitative conclusion is unchanged; the factor is.
+  \textbf{The static advantage of off-manifold filtering.} An earlier draft reported 0.125 / 0.438 / 0.750 across the perturbation sweep and described the static advantage as a factor of six over no defense. Those values came from a run written to a scratch directory excluded from version control, rather than from the configuration that produces every other number in this paper. Re-running the committed configuration reproduces Table C1, in Supplementary S18, with 18 of 18 adaptive cells bit-identical, and gives a static advantage of a factor of three. The qualitative conclusion is unchanged; the factor is.
 \item
   \textbf{The shape of the adaptive collapse.} We first reported that the collapse is steeper on a pretrained encoder than on our own hashed retriever, and framed the result as ``real encoders collapse faster''. With six back-ends the pattern does not support that framing: GTE-base and E5-base-v2 fail in a single perturbation step, while Contriever and both SPLADE sizes climb gradually and resemble the hashed retriever. The framing was too coarse and was replaced by the three claims in \S6.4, which hold on all six.
 \item
