@@ -122,6 +122,45 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
     return st
 
 
+def add_table_style(doc, name='Table'):
+    """Define the table style pandoc names, with borders on every side.
+
+    Pandoc points every table at a table style called "Table". A reference document that does not define
+    that style therefore produces tables with no borders at all, because Word falls back to the
+    borderless default: the built manuscript had fifteen tables, each carrying tblStyle val="Table", and
+    zero tblBorders elements anywhere in the document. The table grid disappeared.
+
+    The borders here are single, half a point, black, inside and out, which is the plain grid the
+    template's own example table uses.
+    """
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn as _qn
+    try:
+        st = doc.styles[name]
+    except KeyError:
+        st = doc.styles.add_style(name, WD_STYLE_TYPE.TABLE)
+    st.font.name = BODY_FONT
+    st.font.size = BODY_SIZE
+    # remove any inherited borders first, so the ones set below are the only ones
+    tblpr = st.element.find(_qn('w:tblPr'))
+    if tblpr is None:
+        tblpr = OxmlElement('w:tblPr')
+        st.element.insert(0, tblpr)
+    for old in tblpr.findall(_qn('w:tblBorders')):
+        tblpr.remove(old)
+    borders = OxmlElement('w:tblBorders')
+    for edge in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+        el = OxmlElement('w:%s' % edge)
+        el.set(_qn('w:val'), 'single')
+        el.set(_qn('w:sz'), '4')
+        el.set(_qn('w:space'), '0')
+        el.set(_qn('w:color'), '000000')
+        borders.append(el)
+    tblpr.append(borders)
+    return st
+
+
 def main():
     doc = docx.Document()
 
@@ -176,9 +215,20 @@ def main():
         except Exception:
             pass
 
+    # pandoc names every table "Table", so that style must exist or the borders vanish
+    add_table_style(doc, 'Table')
+    add_table_style(doc, 'Table Grid')
+
     # an empty body: pandoc only reads the styles
     doc.save(OUT)
     print('wrote %s (%d bytes)' % (OUT, os.path.getsize(OUT)))
+
+    # confirm the table style carries borders, since its absence is invisible in the built file
+    with __import__('zipfile').ZipFile(OUT) as z:
+        sx = z.read('word/styles.xml').decode('utf-8', 'replace')
+    m = __import__('re').search(r'<w:style [^>]*w:styleId="Table".*?</w:style>', sx, __import__('re').S)
+    has = '<w:tblBorders>' in (m.group(0) if m else '')
+    print('  Table style defined with borders: %s' % has)
 
     # verify the styles landed
     check = docx.Document(OUT)
