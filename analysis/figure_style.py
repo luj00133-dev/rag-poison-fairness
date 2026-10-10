@@ -51,6 +51,7 @@ class Canvas:
         self.ax = self.fig.add_axes([0, 0, 1, 1])
         self.ax.set_axis_off()
         self.placed = []
+        self.containers = set()
 
     # -- primitives ------------------------------------------------------- #
 
@@ -67,9 +68,19 @@ class Canvas:
             linewidth=lw, edgecolor=(ec or C['rule']), facecolor=fc, zorder=z,
             transform=self.ax.transAxes))
 
-    def rect(self, x, y, w, h, ec, fc, lw=0.5, z=3):
+    def axis_frame(self, x, y, w, h, ec=None, fc='white', lw=0.5, card=None, tag=None):
+        """A plot frame: a rectangle that other shapes are meant to sit inside."""
+        self.rect(x, y, w, h, ec or C['rule'], fc, lw=lw, z=2, card=card, tag=tag)
+        self.containers.add(tag or 'rect')
+
+    def rect(self, x, y, w, h, ec, fc, lw=0.5, z=3, card=None, tag=None):
         self.ax.add_patch(Rectangle((x, y), w, h, linewidth=lw, edgecolor=ec,
                                     facecolor=fc, zorder=z, transform=self.ax.transAxes))
+        # Rectangles are registered with the guard as well as text. They were not, and that is how two
+        # plot frames came to extend past the panel that contains them: the guard checked only the
+        # strings, so it saw a clean layout while a box crossed the card border and ran under the next
+        # panel. A guard that measures one kind of object and not another cannot report on the page.
+        self.placed.append((tag or 'rect', (x, y, x + w, y + h), card))
 
     def arrow(self, p0, p1, color=None, lw=0.6, ms=6.0, z=5):
         self.ax.add_patch(FancyArrowPatch(
@@ -120,11 +131,20 @@ class Canvas:
         for i in range(len(self.placed)):
             for j in range(i + 1, len(self.placed)):
                 a, b = self.placed[i][1], self.placed[j][1]
+                na, nb = self.placed[i][0], self.placed[j][0]
                 ox = min(a[2], b[2]) - max(a[0], b[0])
                 oy = min(a[3], b[3]) - max(a[1], b[1])
                 if ox > 0.004 and oy > 0.004:
+                    # A shape inside a declared container is deliberate: the bars of a chart sit within
+                    # its plot frame. Only a collision is a defect, so containment is excluded once the
+                    # frame registers itself as a container.
+                    if na in self.containers or nb in self.containers:
+                        outer, inner = (a, b) if na in self.containers else (b, a)
+                        if (inner[0] >= outer[0] - 0.004 and inner[1] >= outer[1] - 0.004
+                                and inner[2] <= outer[2] + 0.004 and inner[3] <= outer[3] + 0.004):
+                            continue
                     problems.append('OVERLAP (%.3f x %.3f): %-24s <-> %-24s'
-                                    % (ox, oy, self.placed[i][0], self.placed[j][0]))
+                                    % (ox, oy, na, nb))
         if not quiet:
             print('layout audit: %d problem(s)' % len(problems))
             for p in problems:

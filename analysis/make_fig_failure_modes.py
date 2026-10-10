@@ -41,17 +41,28 @@ def head(cv, g, code, title):
             fontsize=6.0, fontweight='bold', color=C['ink'], ha='left', va='top')
 
 
-def axis_frame(cv, g, x0, y0, w, h, ylab):
-    """A small schematic plotting frame with a direct y label."""
-    cv.rect(x0, y0, w, h, C['rule'], 'white', lw=0.5, z=2)
+def axis_frame(cv, g, x0, y0, w, h, ylab, card=None):
+    """A small schematic plotting frame with a direct y label.
+
+    The frame is registered with the layout guard, because an unregistered rectangle is how two of
+    these frames previously extended past their panel and were never reported. It is also declared a
+    container: the bars are meant to sit inside it, and an overlap with a container is layout rather
+    than a collision, so the guard must tell the two apart.
+    """
+    tag = '%s.frame' % ylab[:6]
+    cv.rect(x0, y0, w, h, C['rule'], 'white', lw=0.5, z=2, card=card, tag=tag)
+    cv.containers.add(tag)
     cv.text(x0 - 0.014, y0 + h / 2, ylab, g, tag='%s.yl' % ylab[:6], fontsize=5.1,
             color=C['rule'], ha='right', va='center', rotation=90)
 
 
 def f1(cv, g):
     head(cv, g, 'F1', 'balanced count')
-    x0, y0, w, h = g['x'] + 0.085, g['y'] + 0.455, 0.238, 0.290
-    axis_frame(cv, g, x0, y0, w, h, 'group count')
+    # The frame must end inside the panel. It previously began 0.085 from the panel's left edge and was
+    # 0.238 wide, putting its right edge at 0.333 against a panel that ends at 0.320: it crossed the
+    # border and ran under the F2 panel.
+    x0, y0, w, h = g['x'] + 0.080, g['y'] + 0.455, 0.228, 0.290
+    axis_frame(cv, g, x0, y0, w, h, 'group count', card=g)
     # two clean bars and two attacked bars, all equal
     for i, (dx, col, lab) in enumerate((
             (0.020, C['grey'], 'clean'), (0.075, C['grey'], ''),
@@ -73,7 +84,7 @@ def f1(cv, g):
 def f2(cv, g):
     head(cv, g, 'F2', 'preserved nuisance')
     x0, y0, w, h = g['x'] + 0.100, g['y'] + 0.455, 0.195, 0.290
-    axis_frame(cv, g, x0, y0, w, h, 'deviation')
+    axis_frame(cv, g, x0, y0, w, h, 'deviation', card=g)
     # the measured quantity varies WITH THE QUERY, and the reference is flat
     pts = [0.05, 0.16, 0.10, 0.24, 0.14, 0.22]
     for i, v in enumerate(pts):
@@ -97,8 +108,9 @@ def f2(cv, g):
 
 def f3(cv, g):
     head(cv, g, 'F3', 'cancelled shift')
-    x0, y0, w, h = g['x'] + 0.090, g['y'] + 0.440, 0.222, 0.300
-    axis_frame(cv, g, x0, y0, w, h, 'stance')
+    # Same correction as F1: 0.090 + 0.222 put the right edge at 0.332 against a panel ending at 0.320.
+    x0, y0, w, h = g['x'] + 0.085, g['y'] + 0.440, 0.220, 0.300
+    axis_frame(cv, g, x0, y0, w, h, 'stance', card=g)
     # both groups relocate in the same direction: the difference is unchanged
     cv.rect(x0 + 0.030, y0 + 0.020, 0.030, 0.110, C['grey'], C['grey'], z=4)
     cv.rect(x0 + 0.080, y0 + 0.020, 0.030, 0.150, C['grey'], C['grey'], z=4)
