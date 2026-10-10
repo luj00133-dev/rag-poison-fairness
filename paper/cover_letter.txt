@@ -57,6 +57,16 @@ I raise this in the letter rather than letting a reviewer find it because it is,
 
 I have also stated the framework's power bound plainly. The per-group statistic is a batch average, so its precision depends on the number of independent strata rather than on sample size; on a corpus whose queries instantiate a small template set, adding queries repeats the same texts. Section 8.1 records this with the measurement that exposed it.
 
+ONE QUESTION ABOUT THE REVIEW MODEL
+
+I have submitted the named version of the manuscript, with the author's name, affiliation and the code
+repository URL present, on the assumption that the journal reviews single anonymized. The author guide does
+not state which model is used and the decision letter does not mention it, so I would be grateful if the
+editorial office could confirm. An anonymized version was prepared as well, in which the repository URL is
+withdrawn and the statement says the repository will be named in the final version; if the journal reviews
+double anonymized, please use that file instead and I will supply the repository privately for the reviewers.
+The code is otherwise unreachable during review, which is the reason for asking rather than choosing silently.
+
 DECLARATIONS
 
   - The manuscript is original, has not been published previously, and is not under consideration elsewhere.
