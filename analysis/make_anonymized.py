@@ -13,7 +13,10 @@ uncheckable.
 import io
 import os
 import re
+import shutil
+import subprocess
 import sys
+import zipfile
 
 from docx import Document
 from docx.shared import Pt, Inches
@@ -79,15 +82,37 @@ def main():
         return 1
 
     out = os.path.join(OUTDIR, 'manuscript_anonymized.docx')
-    make_docx.render_markdown(
-        md, out,
-        'Adversarially Invariant Fairness Statistics',
-        'Why Aggregate Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning')
+
+    # Pandoc, not the project's own renderer, so that the mathematics renders as equations. The
+    # hand-written renderer has no maths support and emitted every formula as its own source text:
+    # 274 literal dollar signs and zero equation objects in the file that would have been submitted.
+    # Rendering both documents the same way also means the anonymized copy cannot differ from the
+    # main one in anything except the identifying details.
+    stage = os.path.join(OUTDIR, '_anon_stage')
+    if os.path.isdir(stage):
+        shutil.rmtree(stage)
+    os.makedirs(stage)
+    shutil.copy2(md, os.path.join(stage, 'ms.md'))
+    figs = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'paper', 'figures')
+    if os.path.isdir(figs):
+        shutil.copytree(figs, os.path.join(stage, 'figures'))
+    proc = subprocess.run(['pandoc', os.path.join(stage, 'ms.md'), '-o', out,
+                           '--resource-path', stage],
+                          capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if proc.returncode != 0 or not os.path.exists(out):
+        print('pandoc failed: %s' % (proc.stderr or 'no output')[:300])
+        return 1
+    shutil.rmtree(stage)
     print('wrote %s (%d bytes)' % (out, os.path.getsize(out)))
 
     # confirm the DOCX itself is clean, not just the markdown it came from
     d = Document(out)
     joined = '\n'.join(p.text for p in d.paragraphs)
+    for t in d.tables:
+        for row in t.rows:
+            for c in row.cells:
+                joined += '\n' + c.text
     for label, bad in (('github URL', 'github.com'), ('username', 'luj00133'),
                        ('email', 'lujiang12'), ('ORCID', '0009-0001-0717-2732'),
                        ('author name', 'Lu Jiang')):
@@ -95,6 +120,12 @@ def main():
         print('   docx contains %-14s %s' % (label, 'STILL PRESENT' if present else 'no'))
         if present:
             return 1
+
+    # and that the mathematics survived the same pipeline as the main document
+    with zipfile.ZipFile(out) as z:
+        xml = z.read('word/document.xml').decode('utf-8', 'replace')
+    print('   equations %d   literal dollars %d   figures %d   tables %d'
+          % (xml.count('<m:oMath'), joined.count('$'), len(d.inline_shapes), len(d.tables)))
     print('anonymized DOCX verified clean')
     return 0
 

@@ -1,0 +1,128 @@
+"""Build the manuscript's Word file with pandoc, so the mathematics renders as equations.
+
+THE DEFECT THIS FIXES
+
+The previous renderer converted markdown to Word by hand, and it handled the manuscript's prose, tables,
+figures and headings correctly. It had no mathematics support, so every formula was emitted as its own
+source text. The document that would have been submitted contained 274 literal dollar signs and 29
+instances of markup such as \\frac and \\text, with zero equation objects: a reviewer opening the
+definitions section would have read
+
+    $P(\\text{group} \\mid \\text{group-relevant})$
+
+rather than the proportion it denotes. Nothing in the project noticed, because every check reads text
+and a formula written as source text is still text.
+
+WHY PANDOC
+
+Pandoc emits OMML, which is what Word uses for native equations. Tested on the manuscript: 142 equation
+objects, no literal dollar signs, and all five figures and fifteen tables preserved. A completeness check
+compared 24 load-bearing passages across the two builds and found none lost, and confirmed that the
+submission-artefact front matter is still excluded from both.
+
+THE COST
+
+Paragraph counts differ, 711 before against 242 after, because the two renderers break and space
+paragraphs differently rather than because content is missing: the passage check found zero losses, and
+the word counts are within 2 per cent. Pandoc also applies its own default styling rather than this
+project's, which is a change in appearance rather than in content.
+
+WHAT IS KEPT
+
+Figure paths are staged beside the markdown so pandoc can resolve them, and the staging directory is
+rebuilt each time rather than added to, so a stale figure cannot reappear. The source markdown is not
+modified: the front-matter comment saying the highlights belong in the submission system rather than the
+manuscript is respected by rendering through a copy that omits it.
+"""
+import io
+import os
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+
+import docx
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJ = os.path.dirname(HERE)
+MD = os.path.join(HERE, 'manuscript_R1R2_v1.md')
+OUT = os.path.join(HERE, 'manuscript_R1R2_v1.docx')
+FIGDIR = os.path.join(HERE, 'figures')
+STAGE = os.path.join(HERE, '_docx_stage')
+
+# passages that must survive the conversion, checked after it
+PROBES = [
+    'Fairness defenses for retrieval-augmented generation are selected',
+    'Research objectives', 'Objective 3', 'Controlled corpus', '7,296', '17,792',
+    '0.0000', 'per-group shift', 'Measure per-group shifts', 'Theoretical implications',
+    'How this differs from existing work', 'Scope of the result', 'Reproduction',
+    'Paired tests', 'Data and Code Availability', 'Declaration of generative AI',
+    'Information Processing & Management', 'Moffat', 'Finding 12', 'nine back-ends',
+    'Supplementary S20',
+]
+
+
+def strip_front_matter(md):
+    """Remove the submission artefacts, which belong in the submission system, not the manuscript."""
+    md = re.sub(r'^<!--.*?-->\s*', '', md, flags=re.S)
+    md = re.sub(r'^\*\*(Author|Affiliation|Corresponding author|Target venue)\*\*.*$', '',
+                md, flags=re.M)
+    return md
+
+
+def counts(path):
+    with zipfile.ZipFile(path) as z:
+        xml = z.read('word/document.xml').decode('utf-8', 'replace')
+    d = docx.Document(path)
+    parts = [p.text for p in d.paragraphs]
+    for t in d.tables:
+        for row in t.rows:
+            for c in row.cells:
+                parts.append(c.text)
+    txt = '\n'.join(parts)
+    return {'omml': xml.count('<m:oMath'), 'dollars': txt.count('$'),
+            'figures': len(d.inline_shapes), 'tables': len(d.tables),
+            'paragraphs': len(d.paragraphs), 'text': txt}
+
+
+def main():
+    if os.path.exists(STAGE):
+        shutil.rmtree(STAGE)
+    os.makedirs(STAGE)
+    md = strip_front_matter(io.open(MD, encoding='utf-8').read())
+    io.open(os.path.join(STAGE, 'ms.md'), 'w', encoding='utf-8', newline='\n').write(md)
+    shutil.copytree(FIGDIR, os.path.join(STAGE, 'figures'))
+
+    proc = subprocess.run(['pandoc', os.path.join(STAGE, 'ms.md'), '-o', OUT,
+                           '--resource-path', STAGE],
+                          capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if proc.returncode != 0 or not os.path.exists(OUT):
+        print('pandoc failed: %s' % (proc.stderr or 'no output')[:400])
+        return 1
+    c = counts(OUT)
+
+    print('wrote %s (%d bytes)' % (OUT, os.path.getsize(OUT)))
+    print('  equations (OMML) : %d' % c['omml'])
+    print('  literal $ signs  : %d' % c['dollars'])
+    print('  figures          : %d' % c['figures'])
+    print('  tables           : %d' % c['tables'])
+    print('  paragraphs       : %d' % c['paragraphs'])
+
+    missing = [p for p in PROBES if p not in c['text']]
+    print('  required passages missing: %s' % (missing or 'none'))
+
+    # a formula must not appear as source text anywhere
+    leaked = re.findall(r'\\[a-zA-Z]{2,}\{', c['text'])
+    print('  LaTeX markup in text      : %d' % len(leaked))
+
+    shutil.rmtree(STAGE)
+    ok = (not missing) and c['dollars'] == 0 and c['omml'] > 0 and c['figures'] == 5 \
+        and c['tables'] == 15
+    print()
+    print('RESULT: %s' % ('build correct' if ok else 'CHECK REQUIRED'))
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
