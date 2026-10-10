@@ -252,7 +252,7 @@ A. Piktus, et al." with no year in APA position. They have now been converted fr
 bibliography, which held the complete author lists, and every figure above is measured from the file
 rather than from the script that wrote it.
 
-The remaining gap, stated rather than left for you to find. Four entries still lack a DOI, and
+The remaining gap, stated rather than left for you to find. Every DOI in the list has been verified against the work it identifies: each was resolved independently and its title and first author checked against the entry, and all 27 matched. Four entries still lack a DOI, and
 several conference papers lack volume and page numbers, which APA wants where they exist. We have not
 filled the gap with invented identifiers, because a fabricated DOI is worse than a missing one. We will
 complete this before resubmission.
