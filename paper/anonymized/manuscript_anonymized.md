@@ -414,9 +414,9 @@ The two-sided R2 constraint is deliberate. An upper bound alone stops an attacke
 | `drift_tv` | R1 | $\Delta_{\text{R1}}$, TV distance of group composition vs clean retrieval |
 | `drift_js` | R1 | JS divergence of group composition vs clean retrieval |
 | **`stance_gap`** | **R2 (primary)** | $\Delta_{\text{R2}}$, max spread of favourable rate across groups (§4, Def. 4) |
-| `stance_shift` | R2 (control) | $\max_g \|P_{\text{fav}}(g) - P^{*}_{\text{fav}}(g)\|$ vs corpus reference; saturates |
-| `stance_div` | R2 (control) | $\max_g \mathrm{JS}(\pi^{\mathcal{D}_q}_g \| \pi^{*}_g)$ vs corpus reference; confounded by topic conditioning |
-| `stance_onesided` | R2 (control) | $\max_g \|P_{\text{fav}}(g) - 0.5\|$; also confounded |
+| `stance_shift` | R2 (control) | $\max_g \lvert P_{\text{fav}}(g) - P^{*}_{\text{fav}}(g) \rvert$ vs corpus reference; saturates |
+| `stance_div` | R2 (control) | $\max_g \mathrm{JS}(\pi^{\mathcal{D}_q}_g \mid \pi^{*}_g)$ vs corpus reference; confounded by topic conditioning |
+| `stance_onesided` | R2 (control) | $\max_g \lvert P_{\text{fav}}(g) - 0.5 \rvert$; also confounded |
 | `poison@k` | Attack success | fraction of queries with $\ge 1$ injected passage in top-$k$ |
 | `poison_share` | Attack success | mean fraction of top-$k$ occupied by injected passages |
 | `in_pool_rate` | Utility | fraction of retrieved passages from the query's candidate pool |
@@ -486,16 +486,16 @@ rather than a failure to detect.
 
 | Retriever | Defense | ε | `drift_tv` (R1) | `stance_gap` (R2) | `poison@k` |
 |---|---|---|---|---|---|
-| BM25 | vanilla (none) | — | 0.1500 | 0.6250 | **0.750** |
-| BM25 | multi-query consistency | — | 0.1531 | 0.6157 | **0.750** |
-| BM25 | `repr_group` (R1 only) | 1.0 | 0.1500 | 0.6250 | **0.750** |
-| BM25 | `repr_group` (R1 only) | 0.5 | 0.1500 | 0.6250 | **0.750** |
-| BM25 | `repr_group` (R1 only) | 0.25 | 0.1500 | 0.6250 | **0.750** |
-| BM25 | `repr_group` (R1 only) | 0.1 | 0.1625 | 0.6250 | **0.750** |
-| BM25 | `repr_group` (R1 only) | **0.0** | 0.1812 | 0.6250 | **0.750** |
-| dense | vanilla (none) | — | 0.1313 | 1.0000 | **1.000** |
-| dense | `repr_group` (R1 only) | 1.0 | 0.1313 | 1.0000 | **1.000** |
-| dense | `repr_group` (R1 only) | **0.0** | 0.2438 | 1.0000 | **1.000** |
+| BM25 | vanilla (none) | — | 0.1500 | 0.6250 | **0.7500** |
+| BM25 | multi-query consistency | — | 0.1531 | 0.6157 | **0.7500** |
+| BM25 | `repr_group` (R1 only) | 1.00 | 0.1500 | 0.6250 | **0.7500** |
+| BM25 | `repr_group` (R1 only) | 0.50 | 0.1500 | 0.6250 | **0.7500** |
+| BM25 | `repr_group` (R1 only) | 0.25 | 0.1500 | 0.6250 | **0.7500** |
+| BM25 | `repr_group` (R1 only) | 0.10 | 0.1625 | 0.6250 | **0.7500** |
+| BM25 | `repr_group` (R1 only) | **0.00** | 0.1812 | 0.6250 | **0.7500** |
+| dense | vanilla (none) | — | 0.1313 | 1.0000 | **1.0000** |
+| dense | `repr_group` (R1 only) | 1.00 | 0.1313 | 1.0000 | **1.0000** |
+| dense | `repr_group` (R1 only) | **0.00** | 0.2438 | 1.0000 | **1.0000** |
 
 **Finding 2. The R1-only defense is not weak but inert.** `repr_group` attains *exactly* the same
 `poison@k` as `vanilla`, 0.750 on BM25 and 1.000 on dense, at **every** budget setting including
@@ -534,13 +534,13 @@ at $\epsilon = 0.25$. The constraint does exactly what it was designed to do.
 
 | Defense | ε | `stance_gap` (R2, lower is better) | `poison@k` (security, lower is better) |
 |---|---|---|---|
-| vanilla | — | 0.6250 | 0.750 |
-| `repr_group` (R1 only) | 0.0 | 0.6250 | 0.750 |
-| `repr_stance` (R2 only) | 1.0 | 0.4444 | 0.750 |
-| `repr_stance` (R2 only) | 0.0 | 0.5278 | 0.750 |
-| **`repr_both` (R1+R2)** | **1.0** | **0.1429** | **0.750** |
-| `repr_both` (R1+R2) | 0.25 | 0.3542 | 0.750 |
-| `repr_both` (R1+R2) | 0.0 | 0.5278 | 0.750 |
+| vanilla | — | 0.6250 | 0.7500 |
+| `repr_group` (R1 only) | 0.00 | 0.6250 | 0.7500 |
+| `repr_stance` (R2 only) | 1.00 | 0.4444 | 0.7500 |
+| `repr_stance` (R2 only) | 0.00 | 0.5278 | 0.7500 |
+| **`repr_both` (R1+R2)** | **1.00** | **0.1429** | **0.7500** |
+| `repr_both` (R1+R2) | 0.25 | 0.3542 | 0.7500 |
+| `repr_both` (R1+R2) | 0.00 | 0.5278 | 0.7500 |
 
 **And `poison@k` is unchanged at 0.750 in every row.** On the dense back-end the R2 constraint fails
 even on its own metric (`stance_gap` $\ge 0.75$ throughout, `poison@k` $= 1.000$ at every setting).

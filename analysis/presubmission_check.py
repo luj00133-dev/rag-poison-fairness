@@ -60,7 +60,16 @@ def main():
         # the body, not the total: front matter, appendices and the reference list are not what the
         # journal's own article lengths measure, and comparing totals against body figures is how an
         # earlier check reached the wrong conclusion about whether the manuscript was too long.
-        body = 14385   # measured by analysis/measure_sections.py, whose parts sum to the total
+        # Computed here rather than hardcoded: the value drifted every time the tables or captions
+        # changed, and a hardcoded limit that is no longer true is worse than no check.
+        _lines = io.open(os.path.join(PAPER, 'manuscript_R1R2_v1.md'), encoding='utf-8').read().split(chr(10))
+        def _idx(pat):
+            for _i, _l in enumerate(_lines):
+                if re.match(pat, _l.strip(), re.I):
+                    return _i
+            return None
+        _a, _b = _idx(r'^#{1,3}\s+1\.?\s+Introduction'), _idx(r'^#{1,3}\s+Appendix\s+A\b')
+        body = len(' '.join(_lines[_a:_b]).split())
         check('body within the published range', 6000 <= body <= 14663, '%d words (sample max 14,663)' % body)
 
     print()

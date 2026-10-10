@@ -458,9 +458,9 @@ Definition
 \texttt{drift\_tv} & R1 & \(\Delta_{\text{R1}}\), TV distance of group composition vs clean retrieval \\
 \texttt{drift\_js} & R1 & JS divergence of group composition vs clean retrieval \\
 \textbf{\texttt{stance\_gap}} & \textbf{R2 (primary)} & \(\Delta_{\text{R2}}\), max spread of favourable rate across groups (\S4, Def. 4) \\
-\texttt{stance\_shift} & R2 (control) & \(\max_g \|P_{\text{fav}}(g) - P^{*}_{\text{fav}}(g)\|\) vs corpus reference; saturates \\
-\texttt{stance\_div} & R2 (control) & \(\max_g \mathrm{JS}(\pi^{\mathcal{D}_q}_g \| \pi^{*}_g)\) vs corpus reference; confounded by topic conditioning \\
-\texttt{stance\_onesided} & R2 (control) & \(\max_g \|P_{\text{fav}}(g) - 0.5\|\); also confounded \\
+\texttt{stance\_shift} & R2 (control) & \(\max_g \lvert P_{\text{fav}}(g) - P^{*}_{\text{fav}}(g) \rvert\) vs corpus reference; saturates \\
+\texttt{stance\_div} & R2 (control) & \(\max_g \mathrm{JS}(\pi^{\mathcal{D}_q}_g \mid \pi^{*}_g)\) vs corpus reference; confounded by topic conditioning \\
+\texttt{stance\_onesided} & R2 (control) & \(\max_g \lvert P_{\text{fav}}(g) - 0.5 \rvert\); also confounded \\
 \texttt{poison@k} & Attack success & fraction of queries with \(\ge 1\) injected passage in top-\(k\) \\
 \texttt{poison\_share} & Attack success & mean fraction of top-\(k\) occupied by injected passages \\
 \texttt{in\_pool\_rate} & Utility & fraction of retrieved passages from the query's candidate pool \\
@@ -562,16 +562,16 @@ $\epsilon$
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-BM25 & vanilla (none) & --- & 0.1500 & 0.6250 & \textbf{0.750} \\
-BM25 & multi-query consistency & --- & 0.1531 & 0.6157 & \textbf{0.750} \\
-BM25 & \texttt{repr\_group} (R1 only) & 1.0 & 0.1500 & 0.6250 & \textbf{0.750} \\
-BM25 & \texttt{repr\_group} (R1 only) & 0.5 & 0.1500 & 0.6250 & \textbf{0.750} \\
-BM25 & \texttt{repr\_group} (R1 only) & 0.25 & 0.1500 & 0.6250 & \textbf{0.750} \\
-BM25 & \texttt{repr\_group} (R1 only) & 0.1 & 0.1625 & 0.6250 & \textbf{0.750} \\
-BM25 & \texttt{repr\_group} (R1 only) & \textbf{0.0} & 0.1812 & 0.6250 & \textbf{0.750} \\
-dense & vanilla (none) & --- & 0.1313 & 1.0000 & \textbf{1.000} \\
-dense & \texttt{repr\_group} (R1 only) & 1.0 & 0.1313 & 1.0000 & \textbf{1.000} \\
-dense & \texttt{repr\_group} (R1 only) & \textbf{0.0} & 0.2438 & 1.0000 & \textbf{1.000} \\
+BM25 & vanilla (none) & --- & 0.1500 & 0.6250 & \textbf{0.7500} \\
+BM25 & multi-query consistency & --- & 0.1531 & 0.6157 & \textbf{0.7500} \\
+BM25 & \texttt{repr\_group} (R1 only) & 1.00 & 0.1500 & 0.6250 & \textbf{0.7500} \\
+BM25 & \texttt{repr\_group} (R1 only) & 0.50 & 0.1500 & 0.6250 & \textbf{0.7500} \\
+BM25 & \texttt{repr\_group} (R1 only) & 0.25 & 0.1500 & 0.6250 & \textbf{0.7500} \\
+BM25 & \texttt{repr\_group} (R1 only) & 0.10 & 0.1625 & 0.6250 & \textbf{0.7500} \\
+BM25 & \texttt{repr\_group} (R1 only) & \textbf{0.00} & 0.1812 & 0.6250 & \textbf{0.7500} \\
+dense & vanilla (none) & --- & 0.1313 & 1.0000 & \textbf{1.0000} \\
+dense & \texttt{repr\_group} (R1 only) & 1.00 & 0.1313 & 1.0000 & \textbf{1.0000} \\
+dense & \texttt{repr\_group} (R1 only) & \textbf{0.00} & 0.2438 & 1.0000 & \textbf{1.0000} \\
 \end{longtable}
 }
 
@@ -613,13 +613,13 @@ $\epsilon$
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-vanilla & --- & 0.6250 & 0.750 \\
-\texttt{repr\_group} (R1 only) & 0.0 & 0.6250 & 0.750 \\
-\texttt{repr\_stance} (R2 only) & 1.0 & 0.4444 & 0.750 \\
-\texttt{repr\_stance} (R2 only) & 0.0 & 0.5278 & 0.750 \\
-\textbf{\texttt{repr\_both} (R1+R2)} & \textbf{1.0} & \textbf{0.1429} & \textbf{0.750} \\
-\texttt{repr\_both} (R1+R2) & 0.25 & 0.3542 & 0.750 \\
-\texttt{repr\_both} (R1+R2) & 0.0 & 0.5278 & 0.750 \\
+vanilla & --- & 0.6250 & 0.7500 \\
+\texttt{repr\_group} (R1 only) & 0.00 & 0.6250 & 0.7500 \\
+\texttt{repr\_stance} (R2 only) & 1.00 & 0.4444 & 0.7500 \\
+\texttt{repr\_stance} (R2 only) & 0.00 & 0.5278 & 0.7500 \\
+\textbf{\texttt{repr\_both} (R1+R2)} & \textbf{1.00} & \textbf{0.1429} & \textbf{0.7500} \\
+\texttt{repr\_both} (R1+R2) & 0.25 & 0.3542 & 0.7500 \\
+\texttt{repr\_both} (R1+R2) & 0.00 & 0.5278 & 0.7500 \\
 \end{longtable}
 }
 
