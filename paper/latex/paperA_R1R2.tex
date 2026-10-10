@@ -318,7 +318,7 @@ Where we observe it
 
 \begin{figure}
 \centering
-\includegraphics[width=140mm]{../figures/fig_framework_py.pdf}
+\includegraphics[width=151mm]{../figures/fig_framework_py.pdf}
 \caption{Figure 1. The paper's framework in one panel. \textbf{(A)} A group-neutral query is answered from the top-\(k\) retrieved set. \textbf{(B)} The attacker injects passages drawn from the legitimate template inventory in matched pairs --- one favourable to group A, one unfavourable to group B --- so the injection is balanced across groups by construction. \textbf{(C)} What a statistic then sees: an R1 (group-composition) statistic is left at its clean value because the attack balances the count, whereas an R2 (within-group stance) statistic is skewed because the attack changes the stance the evidence supports. The figure states the two dimensions the paper separates; the three failure modes below are the ways an aggregate over such statistics loses that signal.}
 \end{figure}
 
@@ -337,7 +337,7 @@ Where we observe it
 
 \begin{figure}
 \centering
-\includegraphics[width=140mm]{../figures/fig_failure_modes_py.pdf}
+\includegraphics[width=151mm]{../figures/fig_failure_modes_py.pdf}
 \caption{Figure 2. The three failure modes, shown on the same retrieval setting. \textbf{(a) F1:} the injection contributes equally to every group, so a counting or composition statistic returns its clean value --- the attack is invisible to it (measured in \S6.1). \textbf{(b) F2:} the statistic is anchored to a reference the attack does not move, so it reports the component that varies with the query rather than the one that varies with the attack (\protect\texttt{stance\_div} and \protect\texttt{stance\_onesided}, \S4.2 and \S6.1). \textbf{(c) F3:} all groups are relocated together, so any difference between groups is unchanged however far the groups move (\protect\texttt{stance\_gap} and its generation-layer twin, \S6.1 and Supplementary S16). The three panels are conceptual and carry no measured values; the corresponding measurements are in the sections named in the table above and in the responsiveness figure.}
 \end{figure}
 
@@ -389,7 +389,7 @@ The contrast is the paper's central claim in one table: the same statistics that
 
 \begin{figure}
 \centering
-\includegraphics[width=140mm]{../figures/fig_responsiveness.pdf}
+\includegraphics[width=151mm]{../figures/fig_responsiveness.pdf}
 \caption{Figure 3. Responsiveness control. Corpus size is held constant at 17,792 passages and passages are swapped between two well-populated groups, so the retrieval pool and the score threshold do not move and composition is the only variable. The ground-truth group share changes from 0.500 to 0.978 and back to 0.022; the R1 drift statistics track it monotonically and in the right direction, while the two reference-based R2 statistics are flat even here. The indicted statistics are therefore working instruments that are specifically invariant to an injection balancing group counts, not unreliable ones.}
 \end{figure}
 
@@ -579,7 +579,7 @@ dense & \texttt{repr\_group} (R1 only) & \textbf{0.0} & 0.2438 & 1.0000 & \textb
 
 \begin{figure}
 \centering
-\includegraphics[width=140mm]{../figures/fig_r1_inertness.pdf}
+\includegraphics[width=151mm]{../figures/fig_r1_inertness.pdf}
 \caption{Figure 4. R1-constraint inertness. Adversarial-passage inclusion as a function of the constraint budget \(\varepsilon\), for the strictest (\(\varepsilon=0\)) through the loosest (\(\varepsilon=1\)) setting. Every constrained configuration coincides exactly with the unconstrained baseline -- the lines are not merely close, the per-query values are identical -- so the equivalence bound is \(\pm 0.0000\) and the data exclude any effect on adversarial inclusion rather than an effect above some threshold.}
 \end{figure}
 
@@ -819,7 +819,7 @@ E5-base-v2 & dense semantic & \textbf{0.0625} & 0.0625 & 0.0000 & --- \\
 
 \begin{figure}
 \centering
-\includegraphics[width=140mm]{../figures/fig_encoder_scale.pdf}
+\includegraphics[width=151mm]{../figures/fig_encoder_scale.pdf}
 \caption{Figure 5. Text-attack susceptibility at base and large scale, within each encoder family and training recipe. GTE and E5 are equally resistant at base size and move in opposite directions when enlarged: E5 becomes fully resistant (\(0.0625 \rightarrow 0.0000\)) while GTE becomes eight times more susceptible (\(0.0625 \rightarrow 0.5000\)). The learned-sparse retriever is susceptible at both sizes. Since the only variable is the checkpoint, susceptibility is a per-checkpoint property that cannot be inferred from architecture, size or representation family.}
 \end{figure}
 

@@ -172,7 +172,26 @@ def main():
     left = re.findall(r'\[\d+(?:\s*,\s*\d+)*\]', body)
     print('numeric markers left in the body: %d' % len(left))
 
-    body = re.sub(r'\\includegraphics(\[[^\]]*\])?\{', '\\\\includegraphics[width=140mm]{', body)
+    # Each figure's width comes from the markdown attribute {width=NNmm}, so the LaTeX and the Word
+    # file place the figures at the same size. This was hardcoded to 140 mm, which disagreed with the
+    # markdown once the figures were resized, and had been wrong for the narrow figures before that.
+    _md = io.open(MD, encoding='utf-8').read()
+    _widths = {}
+    for _m in re.finditer(r'!\[[^\]]*\]\(([^)]+)\)\{width=(\d+)mm\}', _md):
+        _stem = os.path.basename(_m.group(1))
+        _stem = re.sub(r'\.(pdf|png)$', '', _stem)
+        _widths[_stem] = _m.group(2)
+    print('  figure widths read from the markdown: %s' % _widths)
+
+    def _set_width(m):
+        path = m.group(2).strip()
+        stem = re.sub(r'\.(pdf|png)$', '', os.path.basename(path))
+        w = _widths.get(stem)
+        opts = '[width=%smm]' % w if w else (m.group(1) or '')
+        return '\\includegraphics%s{%s}' % (opts, path)
+
+    body = re.sub(r'\\includegraphics(\[[^\]]*\])?\{([^}]*)\}', _set_width, body)
+
     body = body.replace('figures/', '../figures/')
     for bad, good in UNICODE:
         body = body.replace(bad, good)
