@@ -55,7 +55,15 @@ BODY_SIZE = Pt(10)
 
 def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
               align=None, spacing=None, space_after=Pt(0), keep_next=False):
-    """Configure a paragraph style, creating it if the reference document lacks it."""
+    """Configure a paragraph style, creating it if the reference document lacks it.
+
+    The colour is set explicitly to black, and that is not cosmetic. The first version of this function
+    set the font, size, alignment and spacing but left the colour alone, so every heading inherited the
+    blue that python-docx gives its built-in heading styles: the title rendered as 365F91 and the
+    section headings as 4F81BD. The IP&M template is black throughout, and a manuscript whose headings
+    are the wrong colour looks like a draft rather than a submission.
+    """
+    from docx.shared import RGBColor
     try:
         st = doc.styles[name]
     except KeyError:
@@ -64,6 +72,7 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
     st.font.name = font
     st.font.size = size
     st.font.bold = bold
+    st.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     rpr = st.element.get_or_add_rPr()
     rf = rpr.find(qn('w:rFonts'))
     if rf is None:
@@ -71,6 +80,13 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
         rpr.append(rf)
     for a in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
         rf.set(qn(a), font)
+    # the colour goes into the style XML as well, because the rPr may already carry a colour element
+    # inherited from the built-in style that setting font.color would not overwrite
+    existing = rpr.find(qn('w:color'))
+    if existing is None:
+        existing = rpr.makeelement(qn('w:color'), {})
+        rpr.append(existing)
+    existing.set(qn('w:val'), '000000')
     pf = st.paragraph_format
     if align is not None:
         pf.alignment = align
