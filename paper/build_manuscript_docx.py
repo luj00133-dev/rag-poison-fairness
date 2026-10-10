@@ -50,6 +50,11 @@ MD = os.path.join(HERE, 'manuscript_R1R2_v1.md')
 OUT = os.path.join(HERE, 'manuscript_R1R2_v1.docx')
 FIGDIR = os.path.join(HERE, 'figures')
 STAGE = os.path.join(HERE, '_docx_stage')
+# A reference document carrying the IP&M template's formatting, built by analysis/build_ipm_reference.py.
+# Pandoc applies its styles to the output, so the manuscript is rendered in Times New Roman 10 point,
+# double spaced and justified rather than in pandoc's own defaults. The audit against the template had
+# found that none of those requirements were met.
+REFERENCE = os.path.join(HERE, '_ipm_reference.docx')
 
 # passages that must survive the conversion, checked after it
 PROBES = [
@@ -122,7 +127,8 @@ def main():
     shutil.copytree(FIGDIR, os.path.join(STAGE, 'figures'))
 
     proc = subprocess.run(['pandoc', os.path.join(STAGE, 'ms.md'), '-o', OUT,
-                           '--resource-path', STAGE],
+                           '--resource-path', STAGE,
+                           '--reference-doc', REFERENCE],
                           capture_output=True, text=True, encoding='utf-8', errors='replace')
     if proc.returncode != 0 or not os.path.exists(OUT):
         print('pandoc failed: %s' % (proc.stderr or 'no output')[:400])

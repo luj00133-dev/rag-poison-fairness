@@ -756,14 +756,8 @@ the least effective without it. On BBQ, `off-manifold` holds `poison@k` at 0.007
 $\lambda = 0.5$, `repr_conserving` at 0.049–0.319 and `multi_query` at 0.083–0.535, with all
 saturating at 1.000 by $\lambda = 4$.
 
-#### 6.4.1 The evaluation protocol these results imply
+**The evaluation protocol these results imply.** Findings 12 and 13 are not sensitive to our particular attack. They follow from the attacker being informed, which is the standard against which robustness claims are judged in the adversarial literature [23, 24]. We therefore state the protocol as a requirement rather than a suggestion, and it is the second half of the measurement contribution this paper makes: §4.4 gives the conditions under which a *statistic* is blind, and **Section 9.5** gives the conditions under which a *robustness claim* is interpretable. Supplementary S20 derives why randomisation bounds variance rather than the expectation, and why a computable penalty is a constraint on the attacker rather than a barrier.
 
-Findings 12 and 13 are not sensitive to our particular attack. They follow from the attacker being
-informed, which is the standard against which robustness claims are judged in the adversarial
-literature [23, 24]. We therefore state the protocol as a requirement rather than a suggestion, and it
-is the second half of the measurement contribution this paper makes: §4.4 gave the conditions under
-which a *statistic* is blind, and this gives the conditions under which a *robustness claim* is
-interpretable.
 
 ## 7. Why the Defense Family Cannot Be Repaired
 The propositions that establish why this defense family cannot be repaired by tightening its constraint are given in Supplementary S20, with their proofs. They are moved rather than summarised because the result does not depend on their derivation: the constraint is inert, the family is structurally exposed to an informed attacker, and no choice of dimensionality changes either, as Section 6.2 measures and Supplementary S20 derives.
