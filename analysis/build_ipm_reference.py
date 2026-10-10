@@ -53,8 +53,26 @@ BODY_FONT = 'Times New Roman'
 BODY_SIZE = Pt(10)
 
 
+def set_line_height(style, twips):
+    """Write an explicit line height in twips, bypassing the line_spacing setter.
+
+    python-docx writes WD_LINE_SPACING.SINGLE as line="0" with lineRule="auto", which collapses the
+    line box to zero height. Applied to the heading and title styles that is invisible in the XML as a
+    defect and unmistakable on the page: every heading and the title were squeezed until they could not
+    be read. The spacing element is therefore written directly, with a positive height.
+    """
+    ppr = style.element.get_or_add_pPr()
+    sp = ppr.find(qn('w:spacing'))
+    if sp is None:
+        sp = ppr.makeelement(qn('w:spacing'), {})
+        ppr.append(sp)
+    sp.set(qn('w:line'), str(twips))
+    sp.set(qn('w:lineRule'), 'auto')
+
+
 def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
-              align=None, spacing=None, space_after=Pt(0), keep_next=False):
+              align=None, spacing=None, space_after=Pt(0), keep_next=False,
+              space_before=None, line_twips=None):
     """Configure a paragraph style, creating it if the reference document lacks it.
 
     The colour is set explicitly to black, and that is not cosmetic. The first version of this function
@@ -62,6 +80,10 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
     blue that python-docx gives its built-in heading styles: the title rendered as 365F91 and the
     section headings as 4F81BD. The IP&M template is black throughout, and a manuscript whose headings
     are the wrong colour looks like a draft rather than a submission.
+
+    Spacing follows the template's own values rather than my earlier guesses: the headings have space
+    above them, the body has space after, and where a line height is set it is written as twips through
+    set_line_height rather than through the line_spacing setter.
     """
     from docx.shared import RGBColor
     try:
@@ -80,8 +102,6 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
         rpr.append(rf)
     for a in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
         rf.set(qn(a), font)
-    # the colour goes into the style XML as well, because the rPr may already carry a colour element
-    # inherited from the built-in style that setting font.color would not overwrite
     existing = rpr.find(qn('w:color'))
     if existing is None:
         existing = rpr.makeelement(qn('w:color'), {})
@@ -94,9 +114,11 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
         pf.line_spacing = spacing
     if space_after is not None:
         pf.space_after = space_after
-    pf.space_before = Pt(0)
+    pf.space_before = space_before if space_before is not None else Pt(0)
     if keep_next:
         pf.keep_with_next = True
+    if line_twips is not None:
+        set_line_height(st, line_twips)
     return st
 
 
@@ -120,34 +142,37 @@ def main():
     just = WD_ALIGN_PARAGRAPH.JUSTIFY
     double = WD_LINE_SPACING.DOUBLE
 
-    set_style(doc, 'Normal', align=just, spacing=double)
-    set_style(doc, 'Body Text', align=just, spacing=double)
-    set_style(doc, 'First Paragraph', align=just, spacing=double)
+    set_style(doc, 'Normal', align=just, spacing=double, space_after=Pt(6))
+    set_style(doc, 'Body Text', align=just, spacing=double, space_after=Pt(6))
+    set_style(doc, 'First Paragraph', align=just, spacing=double, space_after=Pt(6))
     set_style(doc, 'Compact', align=just, spacing=double)
+    # The title is centred and given room above it, per the template's Title and Author styles.
     set_style(doc, 'Title', bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
-              spacing=WD_LINE_SPACING.SINGLE, space_after=Pt(6))
+              space_before=Pt(0), space_after=Pt(12), line_twips=240)
     set_style(doc, 'Subtitle', bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
-              spacing=WD_LINE_SPACING.SINGLE, space_after=Pt(6))
-    for i in (1, 2, 3):
+              space_after=Pt(12), line_twips=240)
+    # Headings take the template's own values: 12 pt before and 3 pt after, with a real single line
+    # height. The earlier version set a line height of zero, which collapsed every heading and the
+    # title until they could not be read.
+    for i in (1, 2, 3, 4):
         set_style(doc, 'Heading %d' % i, bold=True,
                   align=WD_ALIGN_PARAGRAPH.LEFT,
-                  spacing=WD_LINE_SPACING.SINGLE, space_after=Pt(2), keep_next=True)
-    set_style(doc, 'Heading 4', bold=True, align=WD_ALIGN_PARAGRAPH.LEFT,
-              spacing=WD_LINE_SPACING.SINGLE, space_after=Pt(2), keep_next=True)
-    set_style(doc, 'Caption', bold=True, align=WD_ALIGN_PARAGRAPH.LEFT,
-              spacing=WD_LINE_SPACING.SINGLE, space_after=Pt(6))
+                  space_before=Pt(12), space_after=Pt(3), keep_next=True,
+                  line_twips=240)
+    set_style(doc, 'Caption', bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
+              space_before=Pt(3), space_after=Pt(6), line_twips=240)
     set_style(doc, 'Image Caption', bold=True, align=WD_ALIGN_PARAGRAPH.LEFT,
-              spacing=WD_LINE_SPACING.SINGLE, space_after=Pt(6))
+              space_before=Pt(3), space_after=Pt(6), line_twips=240)
     set_style(doc, 'Captioned Figure', align=WD_ALIGN_PARAGRAPH.CENTER,
-              spacing=WD_LINE_SPACING.SINGLE)
-    # code blocks: monospaced, single spaced, so the reproduction commands stay readable
+              space_before=Pt(6), space_after=Pt(0), line_twips=240)
+    # code blocks: monospaced and single spaced, with a real line height
     set_style(doc, 'Source Code', font='Courier New', size=Pt(9),
-              align=WD_ALIGN_PARAGRAPH.LEFT, spacing=WD_LINE_SPACING.SINGLE)
-    # lists keep the body font
+              align=WD_ALIGN_PARAGRAPH.LEFT, line_twips=220)
+    # lists keep the body font and a real line height
     for nm in ('List Paragraph', 'List Bullet', 'List Number', 'Table Caption',
                'Bibliography', 'Author', 'Date', 'Abstract', 'Block Text'):
         try:
-            set_style(doc, nm, align=just, spacing=double)
+            set_style(doc, nm, align=just, spacing=double, line_twips=480)
         except Exception:
             pass
 
