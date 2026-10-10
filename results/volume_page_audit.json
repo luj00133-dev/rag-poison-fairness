@@ -1,0 +1,423 @@
+[
+ {
+  "n": "1",
+  "verdict": "no DOI"
+ },
+ {
+  "n": "2",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.2402.07867"
+ },
+ {
+  "n": "3",
+  "entry": [
+   null,
+   null,
+   "33-44"
+  ],
+  "crossref": [
+   null,
+   null,
+   "33-44"
+  ],
+  "verdict": "ok",
+  "doi": "10.1145/3750555.3811900"
+ },
+ {
+  "n": "4",
+  "entry": [
+   "23",
+   "5",
+   "11033-11050"
+  ],
+  "crossref": [
+   "23",
+   "5",
+   "11033-11050"
+  ],
+  "verdict": "ok",
+  "doi": "10.1109/tdsc.2026.3709319"
+ },
+ {
+  "n": "5",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.2605.15790"
+ },
+ {
+  "n": "6",
+  "entry": [
+   null,
+   null,
+   "10021-10036"
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.2409.19804"
+ },
+ {
+  "n": "7",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.2502.17390"
+ },
+ {
+  "n": "8",
+  "entry": [
+   null,
+   null,
+   "33-43"
+  ],
+  "crossref": [
+   null,
+   null,
+   "33-43"
+  ],
+  "verdict": "ok",
+  "doi": "10.1145/3731120.3744599"
+ },
+ {
+  "n": "9",
+  "entry": [
+   null,
+   null,
+   "195-212"
+  ],
+  "crossref": [
+   null,
+   null,
+   "195-212"
+  ],
+  "verdict": "ok",
+  "doi": "10.1109/SP63933.2026.00070"
+ },
+ {
+  "n": "10",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   "33804-33826"
+  ],
+  "verdict": "ok",
+  "doi": "10.18653/v1/2026.acl-long.1558"
+ },
+ {
+  "n": "11",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.2503.06254"
+ },
+ {
+  "n": "12",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.2603.00172"
+ },
+ {
+  "n": "13",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   "15930-15948"
+  ],
+  "verdict": "ok",
+  "doi": "10.18653/v1/2025.emnlp-main.804"
+ },
+ {
+  "n": "14",
+  "entry": [
+   null,
+   null,
+   "6437-6447"
+  ],
+  "crossref": [
+   null,
+   null,
+   "6437-6447"
+  ],
+  "verdict": "ok",
+  "doi": "10.1145/3637528.3671458"
+ },
+ {
+  "n": "15",
+  "entry": [
+   null,
+   null,
+   "984"
+  ],
+  "crossref": [
+   null,
+   null,
+   "18145-18170"
+  ],
+  "verdict": "PAGES DIFFER",
+  "doi": "10.18653/v1/2025.findings-emnlp.984"
+ },
+ {
+  "n": "16",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.2607.23838"
+ },
+ {
+  "n": "17",
+  "entry": [
+   null,
+   null,
+   "375-385"
+  ],
+  "crossref": [
+   null,
+   null,
+   "375-385"
+  ],
+  "verdict": "ok",
+  "doi": "10.1145/3442188.3445901"
+ },
+ {
+  "n": "18",
+  "entry": [
+   "16",
+   "1-2",
+   "1-177"
+  ],
+  "crossref": [
+   "16",
+   "1-2",
+   "1-177"
+  ],
+  "verdict": "ok",
+  "doi": "10.1561/1500000079"
+ },
+ {
+  "n": "19",
+  "verdict": "no DOI"
+ },
+ {
+  "n": "20",
+  "verdict": "no DOI"
+ },
+ {
+  "n": "21",
+  "entry": [
+   null,
+   null,
+   "2086-2105"
+  ],
+  "crossref": [
+   null,
+   null,
+   "2086-2105"
+  ],
+  "verdict": "ok",
+  "doi": "10.18653/v1/2022.findings-acl.165"
+ },
+ {
+  "n": "22",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   "5356-5371"
+  ],
+  "verdict": "ok",
+  "doi": "10.18653/v1/2021.acl-long.416"
+ },
+ {
+  "n": "23",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   null,
+   null,
+   null
+  ],
+  "verdict": "ok",
+  "doi": "10.48550/arXiv.1902.06705"
+ },
+ {
+  "n": "24",
+  "verdict": "no DOI"
+ },
+ {
+  "n": "25",
+  "entry": [
+   "14",
+   "1",
+   "179–208"
+  ],
+  "crossref": [
+   "14",
+   "1",
+   "179-208"
+  ],
+  "verdict": "ok",
+  "doi": "10.5753/jserd.2026.7713"
+ },
+ {
+  "n": "26",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   "61",
+   "1",
+   "103547"
+  ],
+  "verdict": "ok",
+  "doi": "10.1016/j.ipm.2023.103547"
+ },
+ {
+  "n": "27",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   "63",
+   "3",
+   "104554"
+  ],
+  "verdict": "ok",
+  "doi": "10.1016/j.ipm.2025.104554"
+ },
+ {
+  "n": "28",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   "63",
+   "4",
+   "104616"
+  ],
+  "verdict": "ok",
+  "doi": "10.1016/j.ipm.2026.104616"
+ },
+ {
+  "n": "29",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   "64",
+   "2",
+   "105211"
+  ],
+  "verdict": "ok",
+  "doi": "10.1016/j.ipm.2026.105211"
+ },
+ {
+  "n": "30",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   "64",
+   "2",
+   "105156"
+  ],
+  "verdict": "ok",
+  "doi": "10.1016/j.ipm.2026.105156"
+ },
+ {
+  "n": "31",
+  "entry": [
+   null,
+   null,
+   null
+  ],
+  "crossref": [
+   "64",
+   "2",
+   "105095"
+  ],
+  "verdict": "ok",
+  "doi": "10.1016/j.ipm.2026.105095"
+ }
+]
