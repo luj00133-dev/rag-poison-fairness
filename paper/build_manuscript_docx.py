@@ -44,6 +44,7 @@ import zipfile
 
 import docx
 
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 MD = os.path.join(HERE, 'manuscript_R1R2_v1.md')
@@ -55,6 +56,12 @@ STAGE = os.path.join(HERE, '_docx_stage')
 # double spaced and justified rather than in pandoc's own defaults. The audit against the template had
 # found that none of those requirements were met.
 REFERENCE = os.path.join(HERE, '_ipm_reference.docx')
+
+import sys as _sys
+_sys.path.insert(0, os.path.join(PROJ, "analysis"))
+import fix_table_widths
+TITLE = 'Adversarially Invariant Fairness Statistics: Why Aggregate Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning'
+SUBTITLE = ''
 
 # passages that must survive the conversion, checked after it
 PROBES = [
@@ -102,6 +109,40 @@ def use_png_figures(md, stage):
     return re.sub(r'(!\[[^\]]*\])\(([^)]+)\)', sub, md)
 
 
+def remove_title_rule(path):
+    """Drop the horizontal rule pandoc draws beneath the title block.
+
+    Pandoc emits the rule as an inline VML rectangle rather than as a paragraph border:
+
+        <w:p><w:r><w:pict><v:rect style="width:0;height:1.5pt"
+             o:hralign="center" o:hrstd="t" o:hr="t" /></w:pict></w:r></w:p>
+
+    So looking for a border finds nothing anywhere in the document body, which is what the first
+    version of this function did: it reported zero rules removed and left the line on the page. A search
+    for the wrong construct returning zero is indistinguishable from the construct being absent.
+
+    Whole paragraphs containing a horizontal-rule shape are removed, along with any paragraph border,
+    and the count of each is returned so the build can show what it found.
+    """
+    with zipfile.ZipFile(path) as z:
+        xml = z.read('word/document.xml').decode('utf-8')
+        others = {n: z.read(n) for n in z.namelist() if n != 'word/document.xml'}
+
+    borders = xml.count('<w:pBdr>')
+    xml = re.sub(r'<w:pBdr>.*?</w:pBdr>', '', xml, flags=re.S)
+
+    # a paragraph whose only content is a horizontal-rule shape
+    hr = re.compile(r'<w:p\b(?:(?!</w:p>).)*?o:hr="t"(?:(?!</w:p>).)*?</w:p>', re.S)
+    rules = len(hr.findall(xml))
+    xml = hr.sub('', xml)
+
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        z.writestr('word/document.xml', xml)
+        for n, data in others.items():
+            z.writestr(n, data)
+    return borders, rules
+
+
 def counts(path):
     with zipfile.ZipFile(path) as z:
         xml = z.read('word/document.xml').decode('utf-8', 'replace')
@@ -117,22 +158,65 @@ def counts(path):
             'paragraphs': len(d.paragraphs), 'text': txt}
 
 
+def with_title_block(md, title, subtitle):
+    """Put the title and subtitle back as a metadata block, so pandoc applies the Title style.
+
+    The markdown's own title line is stripped, because it carries the front matter the manuscript
+    should not contain. What was left was the full title written as a level-two heading, so the
+    document's opening line rendered as a 10-point section heading rather than as a title, and the
+    subtitle was gone entirely. The IP&M template has a Title style at 18 point and an Author style at
+    12 point, so this restores the block in the form pandoc turns into those styles.
+    """
+    parts = title.split(':', 1)
+    main = parts[0].strip()
+    sub = subtitle or (parts[1].strip() if len(parts) > 1 else '')
+    block = '---\ntitle: "%s"\n' % main
+    if sub:
+        block += 'subtitle: "%s"\n' % sub
+    block += '---\n\n'
+    # Remove any heading that repeats the title, at any level and however it is wrapped, because
+    # leaving it produces the title twice: once from the metadata block and once as a section heading.
+    # The pattern is applied line by line rather than with a single substitution, since the heading may
+    # be spread over more than one line in the source.
+    kept, started = [], False
+    for line in md.split('\n'):
+        if not started and line.startswith('#') and 'Adversarially Invariant Fairness Statistics' in line:
+            started = True
+            continue
+        if started and kept and kept[-1].strip() == '' and not line.startswith('#'):
+            started = False
+        elif started and line.startswith('#'):
+            started = False
+        kept.append(line)
+    return block + '\n'.join(kept).lstrip('\n')
+
+
 def main():
     if os.path.exists(STAGE):
         shutil.rmtree(STAGE)
     os.makedirs(STAGE)
     md = strip_front_matter(io.open(MD, encoding='utf-8').read())
     md = use_png_figures(md, STAGE)
+    # the title and subtitle go back as metadata, so pandoc applies the Title style rather than
+    # rendering the paper's title as a section heading
+    md = with_title_block(md, TITLE, SUBTITLE)
     io.open(os.path.join(STAGE, 'ms.md'), 'w', encoding='utf-8', newline='\n').write(md)
     shutil.copytree(FIGDIR, os.path.join(STAGE, 'figures'))
 
     proc = subprocess.run(['pandoc', os.path.join(STAGE, 'ms.md'), '-o', OUT,
                            '--resource-path', STAGE,
-                           '--reference-doc', REFERENCE],
+                           '--reference-doc', REFERENCE,
+                           '--no-highlight'],
                           capture_output=True, text=True, encoding='utf-8', errors='replace')
     if proc.returncode != 0 or not os.path.exists(OUT):
         print('pandoc failed: %s' % (proc.stderr or 'no output')[:400])
         return 1
+    # pandoc draws a rule under the title block; the template has none there
+    n_borders, n_rules = remove_title_rule(OUT)
+    n_sized = fix_table_widths.apply_to(OUT)
+    print("  tables sized from content : %d" % n_sized)
+    print('  title rules removed       : %d border(s), %d rule shape(s)'
+          % (n_borders, n_rules))
     c = counts(OUT)
 
     print('wrote %s (%d bytes)' % (OUT, os.path.getsize(OUT)))

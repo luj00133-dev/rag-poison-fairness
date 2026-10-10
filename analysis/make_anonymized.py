@@ -115,6 +115,9 @@ def main():
         print('pandoc failed: %s' % (proc.stderr or 'no output')[:300])
         return 1
     shutil.rmtree(stage)
+    sys.path.insert(0, HERE)
+    import fix_table_widths
+    fix_table_widths.apply_to(out)
     print('wrote %s (%d bytes)' % (out, os.path.getsize(out)))
 
     # confirm the DOCX itself is clean, not just the markdown it came from

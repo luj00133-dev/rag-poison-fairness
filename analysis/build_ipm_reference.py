@@ -70,7 +70,7 @@ def set_line_height(style, twips):
     sp.set(qn('w:lineRule'), 'auto')
 
 
-def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
+def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False, italic=None,
               align=None, spacing=None, space_after=Pt(0), keep_next=False,
               space_before=None, line_twips=None):
     """Configure a paragraph style, creating it if the reference document lacks it.
@@ -94,6 +94,8 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
     st.font.name = font
     st.font.size = size
     st.font.bold = bold
+    if italic is not None:
+        st.font.italic = italic
     st.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     rpr = st.element.get_or_add_rPr()
     rf = rpr.find(qn('w:rFonts'))
@@ -120,6 +122,20 @@ def set_style(doc, name, *, font=BODY_FONT, size=BODY_SIZE, bold=False,
     if line_twips is not None:
         set_line_height(st, line_twips)
     return st
+
+
+def clear_bottom_border(style):
+    """Remove a bottom border from a style.
+
+    python-docx's built-in Title and Subtitle styles carry one, which rendered as a pair of horizontal
+    rules under the title with a gap between them. The IP&M template has no rule there, and drawing one
+    twice, once per style, reads as a mistake rather than as a design.
+    """
+    ppr = style.element.find(qn('w:pPr'))
+    if ppr is None:
+        return
+    for bdr in ppr.findall(qn('w:pBdr')):
+        ppr.remove(bdr)
 
 
 def add_table_style(doc, name='Table'):
@@ -185,11 +201,19 @@ def main():
     set_style(doc, 'Body Text', align=just, spacing=double, space_after=Pt(6))
     set_style(doc, 'First Paragraph', align=just, spacing=double, space_after=Pt(6))
     set_style(doc, 'Compact', align=just, spacing=double)
-    # The title is centred and given room above it, per the template's Title and Author styles.
-    set_style(doc, 'Title', bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
-              space_before=Pt(0), space_after=Pt(12), line_twips=240)
-    set_style(doc, 'Subtitle', bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
-              space_after=Pt(12), line_twips=240)
+    # The title is centred at the template's own size for a title, which is 18 point, and the subtitle
+    # sits below it in the same style at a smaller size. The first version made both 10 point like the
+    # body, which left the paper's title with no visual prominence at all on the opening page.
+    #
+    # Python-docx's built-in Title and Subtitle styles each carry a bottom border, which rendered as two
+    # horizontal rules under the title block with a gap between them. Both are removed, since the IP&M
+    # template has no rule there and one rule drawn twice looks like a mistake.
+    set_style(doc, 'Title', bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, size=Pt(18),
+              space_before=Pt(0), space_after=Pt(4), line_twips=260)
+    clear_bottom_border(doc.styles['Title'])
+    set_style(doc, 'Subtitle', bold=False, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER,
+              size=Pt(12), space_after=Pt(12), line_twips=260)
+    clear_bottom_border(doc.styles['Subtitle'])
     # Headings take the template's own values: 12 pt before and 3 pt after, with a real single line
     # height. The earlier version set a line height of zero, which collapsed every heading and the
     # title until they could not be read.
