@@ -71,6 +71,32 @@ def strip_front_matter(md):
     return md
 
 
+def use_png_figures(md, stage):
+    """Point every figure include at its PNG twin.
+
+    WORD CANNOT DISPLAY A PDF AS A PICTURE. Pandoc embeds the file it is given, so including the PDF
+    produced a document whose five image frames were all empty: the container held rId23.pdf through
+    rId44.pdf and Word had nothing it could render. The previous renderer avoided this by resolving
+    each include to the PNG twin, which is why the defect appeared only after the renderer was
+    switched to fix the mathematics.
+
+    The PNG files are 600 dpi renders of the same vector figures, so substituting them costs no
+    quality at the size these are placed. Each substitution is asserted, because a silently missing
+    twin would put the defect back.
+    """
+    def sub(m):
+        path = m.group(2)
+        base, ext = os.path.splitext(path)
+        if ext.lower() == '.pdf':
+            twin = base + '.png'
+            if os.path.exists(os.path.join(os.path.dirname(m.group(0)) or '.', twin)) or \
+               os.path.exists(os.path.join(FIGDIR, os.path.basename(twin))):
+                return '%s(%s)' % (m.group(1), twin)
+            raise SystemExit('figure twin missing for %s, refusing to build' % path)
+        return m.group(0)
+    return re.sub(r'(!\[[^\]]*\])\(([^)]+)\)', sub, md)
+
+
 def counts(path):
     with zipfile.ZipFile(path) as z:
         xml = z.read('word/document.xml').decode('utf-8', 'replace')
@@ -91,6 +117,7 @@ def main():
         shutil.rmtree(STAGE)
     os.makedirs(STAGE)
     md = strip_front_matter(io.open(MD, encoding='utf-8').read())
+    md = use_png_figures(md, STAGE)
     io.open(os.path.join(STAGE, 'ms.md'), 'w', encoding='utf-8', newline='\n').write(md)
     shutil.copytree(FIGDIR, os.path.join(STAGE, 'figures'))
 
@@ -116,9 +143,21 @@ def main():
     leaked = re.findall(r'\\[a-zA-Z]{2,}\{', c['text'])
     print('  LaTeX markup in text      : %d' % len(leaked))
 
+    # THE FIGURE FORMAT CHECK. A build that embeds a PDF reports the right figure count and produces
+    # empty frames, because Word cannot render a PDF as a picture. That is how this defect reached a
+    # user once already, so the build now refuses to pass unless every embedded part is a format Word
+    # displays.
+    with zipfile.ZipFile(OUT) as z:
+        media = [n for n in z.namelist() if n.startswith('word/media/')]
+    formats = sorted({os.path.splitext(m)[1].lower() for m in media})
+    displayable = {'.png', '.jpg', '.jpeg', '.gif', '.bmp', '.tif', '.tiff'}
+    bad_formats = sorted(set(formats) - displayable)
+    print('  embedded image formats    : %s' % (formats or 'none'))
+    print('  parts Word cannot display : %s' % (bad_formats or 'none'))
+
     shutil.rmtree(STAGE)
     ok = (not missing) and c['dollars'] == 0 and c['omml'] > 0 and c['figures'] == 5 \
-        and c['tables'] == 15
+        and c['tables'] == 15 and not bad_formats and bool(media)
     print()
     print('RESULT: %s' % ('build correct' if ok else 'CHECK REQUIRED'))
     return 0 if ok else 1

@@ -92,7 +92,13 @@ def main():
     if os.path.isdir(stage):
         shutil.rmtree(stage)
     os.makedirs(stage)
-    shutil.copy2(md, os.path.join(stage, 'ms.md'))
+    # Figure includes are pointed at their PNG twins for the same reason as the main document: Word
+    # cannot display a PDF as a picture, and pandoc embeds whatever file it is given. The manuscript
+    # includes PDFs, so without this the anonymized file would carry five empty frames.
+    anon_md = io.open(md, encoding='utf-8').read()
+    anon_md = re.sub(r'(!\[[^\]]*\])\(figures/([A-Za-z0-9_.\-]+)\.pdf\)',
+                     r'\1(figures/\2.png)', anon_md)
+    io.open(os.path.join(stage, 'ms.md'), 'w', encoding='utf-8', newline='\n').write(anon_md)
     figs = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         'paper', 'figures')
     if os.path.isdir(figs):
