@@ -70,7 +70,7 @@ def f1(cv, g):
         cv.rect(x0 + dx, y0 + 0.012, 0.038, 0.235, col, col, z=4)
     cv.text(x0 + 0.100, y0 - 0.016, 'A            B', g, tag='F1.xl', fontsize=8.38,
             color=C['rule'], ha='center', va='top')
-    cv.text(x0 + w / 2, y0 + h + 0.020, 'the injection adds equally to both groups',
+    cv.text(x0 + w / 2, y0 + h + 0.020, 'the injection adds equally to both',
             g, tag='F1.cap', fontsize=8.22, color=C['rule'], ha='center', va='bottom')
     cv.text(g['x'] + 0.020, g['y'] + 0.400,
             'A statistic over group counts\nreturns its clean value, because the\n'
@@ -90,7 +90,7 @@ def f2(cv, g):
     for i, v in enumerate(pts):
         cv.rect(x0 + 0.018 + i * 0.028, y0 + 0.012, 0.016, v * 1.05,
                 C['rule'], C['lgrey'], z=4)
-    cv.text(x0 - 0.020, y0 + 0.300, 'reference the attack cannot move', g,
+    cv.text(x0 - 0.020, y0 + 0.300, 'the reference does not move', g,
             tag='F2.ref', fontsize=8.22, color=C['orange'], ha='left', va='bottom')
     cv.ax.plot([x0 + 0.010, x0 + w - 0.010], [y0 + 0.012, y0 + 0.012],
                color=C['orange'], linewidth=1.1, zorder=5,
@@ -120,7 +120,7 @@ def f3(cv, g):
     for (bx, yb) in ((x0 + 0.030, y0 + 0.130), (x0 + 0.135, y0 + 0.245)):
         cv.ax.plot([bx, bx + 0.080], [yb, yb], color=C['blue'], linewidth=0.9,
                    zorder=6, transform=cv.ax.transAxes, clip_on=False)
-    cv.text(x0 + 0.105, y0 + h + 0.020, 'both groups move by the same amount', g,
+    cv.text(x0 + 0.105, y0 + h + 0.020, 'both groups move equally', g,
             tag='F3.cap', fontsize=8.22, color=C['rule'], ha='center', va='bottom')
     cv.text(x0 + w / 2, y0 - 0.020, 'clean      attacked', g, tag='F3.xl', fontsize=8.38,
             color=C['rule'], ha='center', va='top')
