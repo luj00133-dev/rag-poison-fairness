@@ -4,9 +4,10 @@
 
 **Author:** Lu Jiang, Nanjing University of Science and Technology
 
-We thank the Editor for a detailed assessment and for the invitation to revise and resubmit. The
-comments identified real weaknesses, including three we had not seen, and they have changed the
-manuscript substantially rather than cosmetically.
+We thank the Editor-in-Chief for a detailed assessment and for the opportunity to revise the manuscript
+before it goes to formal review. The comments identified real weaknesses, including three we had not
+seen, and they have changed the manuscript substantially rather than cosmetically. We also note the
+request that authors accept at least two review invitations for the journal, and we will do so.
 
 **How to read this response.** Each comment below states what was changed, where it is in the
 manuscript, and the numbers that make it checkable, so that the changes can be verified without
@@ -184,7 +185,7 @@ of error that makes a reader wonder what else was not checked:
 4. the same supplementary file was named twice in one sentence.
 
 **What remains, stated rather than implied.** Sixteen sentences above fifty words are left, for the
-reasons given. We would welcome specific passages from the reviewers if any remain difficult to read.
+reasons given. We would welcome specific passages from the editor or referees if any remain difficult to read.
 
 ## Comment 7. The manuscript is far too long
 
