@@ -69,3 +69,33 @@ the derivations and secondary tables to supplementary, as several already have b
 The honest summary: the earlier claim that compression could not reach the target was correct about
 prose, and wrong about the target. The target is larger than the 6,300 words of compression available
 in prose, and it is reachable by consolidating results rather than by deleting findings.
+
+
+---
+
+## CORRECTION: the body figure above is wrong, and so is the conclusion drawn from it
+
+The measurement in this note reported a body of 15,268 words against a sample maximum of 14,663, concluded
+that the manuscript was longer than anything the journal publishes, and recommended cutting to 12,000 to
+13,000 total words.
+
+The body is **14,385 words**, which is **278 below the sample maximum**. The manuscript is inside the range
+the journal publishes.
+
+### Why the figure was wrong
+
+The split used line numbers taken from a listing, and the file changed afterwards, so the ranges pointed
+into the wrong paragraphs. The parts of that split summed to a number that did not match the word count of
+the whole document. That discrepancy was visible in the output and was not read.
+
+### What changed as a result
+
+Nothing was cut on the strength of this note, because the correction was made before the cut. Had it been
+acted on first, several thousand words of evidence would have come out to satisfy a limit that the
+manuscript already met.
+
+### The check that now prevents it
+
+Every measurement here locates its boundaries by matching headings rather than by line number, and asserts
+that the parts sum to the total. A stale boundary now fails an assertion instead of producing a
+plausible-looking number. See `analysis/measure_sections.py`.

@@ -26,7 +26,7 @@ DOCX = os.path.join(PAPER, 'cover_letter.docx')
 TXT = os.path.join(PAPER, 'cover_letter.txt')
 
 # claims that must survive into every form
-CHECKS = ['resubmitting', 'This is a revision', '16,999', '37 per cent',
+CHECKS = ['resubmitting', 'This is a revision', '17,222', '37 per cent', '14,385',
           'Response to the Editor', 'Research objectives', 'Section 3, Data']
 
 
@@ -128,7 +128,11 @@ def main():
     print('%-28s %-8s %-8s %s' % ('claim', 'md', 'txt', 'docx'))
     bad = 0
     for c in CHECKS:
-        row = ['ok' if c in parts[k] else 'MISSING' for k in ('md', 'txt', 'docx')]
+        # Compared case-insensitively. The plain-text form uppercases headings, so a literal match
+        # reported "This is a revision" as missing from the .txt when it was present as "THIS IS A
+        # REVISION". A guard that raises false alarms gets ignored, which is worse than not having it.
+        row = ['ok' if c.lower() in parts[k].lower() else 'MISSING'
+               for k in ('md', 'txt', 'docx')]
         if 'MISSING' in row:
             bad += 1
         print('%-28s %-8s %-8s %s' % (c[:28], *row))
