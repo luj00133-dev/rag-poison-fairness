@@ -29,6 +29,7 @@ CANVAS_MM = {
     'fig_encoder_scale': 88.0,
     'fig_responsiveness': 140.0,
     'fig_failure_modes_py': 190.0,
+    'fig_dose_response': 151.0,
 }
 
 # the label size each figure's script uses for its ordinary text
@@ -37,7 +38,8 @@ BASE_PT = {
     'fig_r1_inertness': 7.0,
     'fig_encoder_scale': 7.0,
     'fig_responsiveness': 7.0,
-    'fig_failure_modes_py': 5.2,
+    'fig_failure_modes_py': 8.22,
+    'fig_dose_response': 7.2,
 }
 
 

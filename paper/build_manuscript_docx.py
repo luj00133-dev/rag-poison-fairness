@@ -286,7 +286,9 @@ def main():
     print('  parts Word cannot display : %s' % (bad_formats or 'none'))
 
     shutil.rmtree(STAGE)
-    ok = (not missing) and c['dollars'] == 0 and c['omml'] > 0 and c['figures'] == 5 \
+    # The figure count is asserted so that a figure dropped from the markdown fails the build rather than
+    # being noticed on the page. It tracks the markdown: six since the dose-response figure was added.
+    ok = (not missing) and c['dollars'] == 0 and c['omml'] > 0 and c['figures'] == 6 \
         and c['tables'] == 15 and not bad_formats and bool(media)
     print()
     print('RESULT: %s' % ('build correct' if ok else 'CHECK REQUIRED'))

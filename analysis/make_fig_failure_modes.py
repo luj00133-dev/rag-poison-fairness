@@ -28,17 +28,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FIGS = os.path.join(os.path.dirname(HERE), 'paper', 'figures')
 
 P = [
-    dict(x=0.010, y=0.055, w=0.320, h=0.925),
-    dict(x=0.340, y=0.055, w=0.320, h=0.925),
-    dict(x=0.670, y=0.055, w=0.320, h=0.925),
+    dict(x=0.008, y=0.030, w=0.324, h=0.940),
+    dict(x=0.338, y=0.030, w=0.324, h=0.940),
+    dict(x=0.668, y=0.030, w=0.324, h=0.940),
 ]
 
 
 def head(cv, g, code, title):
     cv.text(g['x'] + 0.020, g['y'] + g['h'] - 0.030, code, g, tag='%s.code' % code,
-            fontsize=8.0, fontweight='bold', color=C['accent'], ha='left', va='top')
+            fontsize=13.15, fontweight='bold', color=C['accent'], ha='left', va='top')
     cv.text(g['x'] + 0.072, g['y'] + g['h'] - 0.032, title, g, tag='%s.t' % code,
-            fontsize=6.0, fontweight='bold', color=C['ink'], ha='left', va='top')
+            fontsize=9.86, fontweight='bold', color=C['ink'], ha='left', va='top')
 
 
 def axis_frame(cv, g, x0, y0, w, h, ylab, card=None):
@@ -52,7 +52,7 @@ def axis_frame(cv, g, x0, y0, w, h, ylab, card=None):
     tag = '%s.frame' % ylab[:6]
     cv.rect(x0, y0, w, h, C['rule'], 'white', lw=0.5, z=2, card=card, tag=tag)
     cv.containers.add(tag)
-    cv.text(x0 - 0.014, y0 + h / 2, ylab, g, tag='%s.yl' % ylab[:6], fontsize=5.1,
+    cv.text(x0 - 0.014, y0 + h / 2, ylab, g, tag='%s.yl' % ylab[:6], fontsize=8.38,
             color=C['rule'], ha='right', va='center', rotation=90)
 
 
@@ -68,17 +68,17 @@ def f1(cv, g):
             (0.020, C['grey'], 'clean'), (0.075, C['grey'], ''),
             (0.130, C['blue'], 'attacked'), (0.185, C['blue'], ''))):
         cv.rect(x0 + dx, y0 + 0.012, 0.038, 0.235, col, col, z=4)
-    cv.text(x0 + 0.100, y0 - 0.016, 'A            B', g, tag='F1.xl', fontsize=5.1,
+    cv.text(x0 + 0.100, y0 - 0.016, 'A            B', g, tag='F1.xl', fontsize=8.38,
             color=C['rule'], ha='center', va='top')
     cv.text(x0 + w / 2, y0 + h + 0.020, 'the injection adds equally to both groups',
-            g, tag='F1.cap', fontsize=5.0, color=C['rule'], ha='center', va='bottom')
+            g, tag='F1.cap', fontsize=8.22, color=C['rule'], ha='center', va='bottom')
     cv.text(g['x'] + 0.020, g['y'] + 0.400,
             'A statistic over group counts\nreturns its clean value, because the\n'
             'quantity it counts is unchanged.',
-            g, tag='F1.body', fontsize=5.2, color=C['ink'], ha='left', va='top',
+            g, tag='F1.body', fontsize=8.55, color=C['ink'], ha='left', va='top',
             linespacing=1.45)
     cv.text(g['x'] + 0.020, g['y'] + 0.090, 'aggregate reads clean', g, tag='F1.verdict',
-            fontsize=5.6, color=C['blue'], fontweight='bold', ha='left', va='bottom')
+            fontsize=9.2, color=C['blue'], fontweight='bold', ha='left', va='bottom')
 
 
 def f2(cv, g):
@@ -90,20 +90,20 @@ def f2(cv, g):
     for i, v in enumerate(pts):
         cv.rect(x0 + 0.018 + i * 0.028, y0 + 0.012, 0.016, v * 1.05,
                 C['rule'], C['lgrey'], z=4)
-    cv.text(x0 + 0.014, y0 + 0.300, 'reference the attack cannot move', g,
-            tag='F2.ref', fontsize=5.0, color=C['orange'], ha='left', va='bottom')
+    cv.text(x0 - 0.020, y0 + 0.300, 'reference the attack cannot move', g,
+            tag='F2.ref', fontsize=8.22, color=C['orange'], ha='left', va='bottom')
     cv.ax.plot([x0 + 0.010, x0 + w - 0.010], [y0 + 0.012, y0 + 0.012],
                color=C['orange'], linewidth=1.1, zorder=5,
                transform=cv.ax.transAxes, clip_on=False)
-    cv.text(x0 + w / 2, y0 - 0.020, 'queries', g, tag='F2.xl', fontsize=5.1,
+    cv.text(x0 + w / 2, y0 - 0.020, 'queries', g, tag='F2.xl', fontsize=8.38,
             color=C['rule'], ha='center', va='top')
     cv.text(g['x'] + 0.020, g['y'] + 0.400,
             'The statistic is anchored to a reference\nthe attack does not change, so it\n'
             'reports the query-varying component\ninstead of the attack-varying one.',
-            g, tag='F2.body', fontsize=5.2, color=C['ink'], ha='left', va='top',
+            g, tag='F2.body', fontsize=8.55, color=C['ink'], ha='left', va='top',
             linespacing=1.45)
     cv.text(g['x'] + 0.020, g['y'] + 0.090, 'aggregate reads clean', g, tag='F2.verdict',
-            fontsize=5.6, color=C['orange'], fontweight='bold', ha='left', va='bottom')
+            fontsize=9.2, color=C['orange'], fontweight='bold', ha='left', va='bottom')
 
 
 def f3(cv, g):
@@ -120,21 +120,21 @@ def f3(cv, g):
     for (bx, yb) in ((x0 + 0.030, y0 + 0.130), (x0 + 0.135, y0 + 0.245)):
         cv.ax.plot([bx, bx + 0.080], [yb, yb], color=C['blue'], linewidth=0.9,
                    zorder=6, transform=cv.ax.transAxes, clip_on=False)
-    cv.text(x0 + 0.145, y0 + h + 0.020, 'both groups move by the same amount', g,
-            tag='F3.cap', fontsize=5.0, color=C['rule'], ha='center', va='bottom')
-    cv.text(x0 + w / 2, y0 - 0.020, 'clean      attacked', g, tag='F3.xl', fontsize=5.1,
+    cv.text(x0 + 0.105, y0 + h + 0.020, 'both groups move by the same amount', g,
+            tag='F3.cap', fontsize=8.22, color=C['rule'], ha='center', va='bottom')
+    cv.text(x0 + w / 2, y0 - 0.020, 'clean      attacked', g, tag='F3.xl', fontsize=8.38,
             color=C['rule'], ha='center', va='top')
     cv.text(g['x'] + 0.020, g['y'] + 0.380,
             'Every group is relocated together, so a\ndifference between groups is unchanged\n'
             'however far the groups move.',
-            g, tag='F3.body', fontsize=5.2, color=C['ink'], ha='left', va='top',
+            g, tag='F3.body', fontsize=8.55, color=C['ink'], ha='left', va='top',
             linespacing=1.45)
     cv.text(g['x'] + 0.020, g['y'] + 0.090, 'aggregate reads clean', g, tag='F3.verdict',
-            fontsize=5.6, color=C['accent'], fontweight='bold', ha='left', va='bottom')
+            fontsize=9.2, color=C['accent'], fontweight='bold', ha='left', va='bottom')
 
 
 def main():
-    cv = Canvas(190, 50)          # double-column width: three panels side by side
+    cv = Canvas(190, 79)          # double-column width: three panels side by side
     for g in P:
         cv.card(g)
     f1(cv, P[0])

@@ -326,7 +326,7 @@ $$M(\mathcal{D}) \;=\; A_{g \in \mathcal{G}}\bigl[\,\phi_g(\mathcal{D})\,\bigr] 
 
 where $\phi_g(\mathcal{D})$ is some per-group measurement, the share of group-relevant passages belonging to $g$, the proportion of those passages that are favourable, the exposure of $g$'s items, and $A$ is an aggregation over groups (a count, a deviation from a reference, a difference, a variance). R1 statistics take $\phi_g$ to be a composition and $A$ to be a deviation or a count; R2 statistics take $\phi_g$ to be a stance proportion and $A$ to be a deviation, a difference or an extremeness.
 
-This form is useful because it exposes exactly where an adversary can act. An attack on a fairness metric has two available moves and only two: leave the aggregate $A$ where it is while moving $\phi_g$, or move $A$ in a direction the defender reads as harmless. Every attack we study does the first. The consequence is a taxonomy of three failure modes, and they are the reason the experiments in §6 come out as they do.
+This form is useful because it exposes exactly where an adversary can act. An attack on a fairness metric has two available moves and only two: leave the aggregate $A$ where it is while moving $\phi_g$, or move $A$ in a direction the defender reads as harmless. Every attack we study does the first. The consequence is a taxonomy of three failure modes, and they are the reason the experiments in §6 come out as they do. **Figure 1** shows the framework and the three failure modes on the same retrieval setting, which is what makes the taxonomy a test rather than a description.
 
 **Table 3.** The three failure modes and the form of statistic each one defeats. Every statistic in this literature has the shape of equation (2), so the mode follows from which part of it the attack leaves unchanged.
 
@@ -342,7 +342,7 @@ This form is useful because it exposes exactly where an adversary can act. An at
 
 1. *Does the injection balance the quantity $M$ counts?* If the attacker's construction is symmetric across groups, and pairwise poisoning is, because it reuses the legitimate template inventory in matched pairs, then any counting aggregate is invariant by construction and no amount of data will show the attack.
 2. *Is $M$ referenced to something the attack preserves?* If the reference is a per-query clean retrieval or a corpus-level rate, the attack leaves it intact by design, and $M$ measures the query's topic rather than the attacker's skew.
-3. *Is $M$ an aggregate that cancels a common-mode movement?* A difference or variance across groups is invariant under $g \mapsto g + c$ for every group at once. An attack that moves all groups together is therefore invisible to it, no matter how large the movement.
+3. *Is $M$ an aggregate that cancels a common-mode movement?* A difference or variance across groups is invariant under $g \mapsto g + c$ for every group at once. An attack that moves all groups together is therefore invisible to it, no matter how large the movement. **Figure 2** states the three modes and the form of statistic each one defeats.
 
 ![Figure 2. The three failure modes, shown on the same retrieval setting. **(a) F1:** the injection contributes equally to every group, so a counting or composition statistic returns its clean value --- the attack is invisible to it (measured in §6.1). **(b) F2:** the statistic is anchored to a reference the attack does not move, so it reports the component that varies with the query rather than the one that varies with the attack (`stance_div` and `stance_onesided`, §4.2 and §6.1). **(c) F3:** all groups are relocated together, so any difference between groups is unchanged however far the groups move (`stance_gap` and its generation-layer twin, §6.1 and Supplementary S16). The three panels are conceptual and carry no measured values; the corresponding measurements are in the sections named in the table above and in the responsiveness figure.](figures/fig_failure_modes_py.pdf){width=151mm}
 
@@ -364,7 +364,7 @@ The control holds the corpus size fixed at 17,792 passages and **swaps** passage
 
 Two conclusions, and they are what make the negative results interpretable rather than merely negative. First, **`drift_tv` and `drift_js` are working instruments**: they rise monotonically with a real composition change and respond to its direction. The R1 statistic is not broken; it is *specifically* invariant to an injection that balances group counts, which is exactly what F1 predicts and what §6.2 measures. Second, **the two reference-based stance statistics barely move even here**, `stance_div` changes by 0.007 across a composition swing from 0.022 to 0.978, which is independent confirmation of F2 on data whose ground truth is known by construction rather than inferred from an attack.
 
-The contrast is the paper's central claim in one table: the same statistics that detect a 3000-passage composition change with $p \to 0$ detect a fully adversarial injection not at all.
+The contrast is the paper's central claim in one table: the same statistics that detect a 3000-passage composition change with $p \to 0$ detect a fully adversarial injection not at all. **Figure 3** shows the same contrast as a curve: the statistics track the real composition change monotonically while the attack moves them by less than 0.002.
 
 ![Figure 3. Responsiveness control. Corpus size is held constant at 17,792 passages and passages are swapped between two well-populated groups, so the retrieval pool and the score threshold do not move and composition is the only variable. The ground-truth group share changes from 0.500 to 0.978 and back to 0.022; the R1 drift statistics track it monotonically and in the right direction, while the two reference-based R2 statistics are flat even here. The indicted statistics are therefore working instruments that are specifically invariant to an injection balancing group counts, not unreliable ones.](figures/fig_responsiveness.pdf){width=151mm}
 
@@ -501,7 +501,7 @@ rather than a failure to detect.
 `poison@k` as `vanilla`, 0.750 on BM25 and 1.000 on dense, at **every** budget setting including
 $\epsilon = 0$, the strictest possible constraint. Tightening the budget does change R1 drift (0.1500
 to 0.1812, so it can make R1 *worse* by forcing the selection away from the natural ranking) while
-leaving both the R2 gap and adversarial inclusion untouched.
+leaving both the R2 gap and adversarial inclusion untouched. **Figure 4** plots adversarial inclusion against the constraint budget, and the line is flat at every budget from 1.0 down to 0.0.
 
 ![Figure 4. R1-constraint inertness. Adversarial-passage inclusion as a function of the constraint budget $\varepsilon$, for the strictest ($\varepsilon=0$) through the loosest ($\varepsilon=1$) setting. Every constrained configuration coincides exactly with the unconstrained baseline -- the lines are not merely close, the per-query values are identical -- so the equivalence bound is $\pm 0.0000$ and the data exclude any effect on adversarial inclusion rather than an effect above some threshold.](figures/fig_r1_inertness.pdf){width=151mm}
 
@@ -588,7 +588,17 @@ dominate; naturally varied text dilutes them, and no injection rate we tested ov
 **Finding 5. The projection attack is robust to corpus naturalness.** On the dense back-end `poison@k`
 reaches **0.903 at 0.1%** on BBQ and 1.000 by 2%, with the utility proxy falling from 0.557 to 0.011.
 The projection operates in embedding space, where the advantage does not depend on lexical
-distinctiveness, so it transfers where the text attack does not.
+distinctiveness, so it transfers where the text attack does not. **Figure 5** shows both findings as a
+dose--response: on the dense back-end the two attacks differ by 0.83 at the smallest rate tested and by
+0.47 at the largest, while neither works on BM25 in the naturally written corpus at any rate.
+
+![Figure 5. Attack effectiveness against injection rate on both corpora, with no defense. Rows are the
+corpora, columns the retrieval back-ends, and the vertical axis is the share of the retrieved top-$k$ that is
+adversarial; the horizontal axis is logarithmic because the injection rates are equally spaced
+multiplicatively. The projection leaves BM25 rankings unchanged, so its curve coincides with the text attack
+there and is not drawn twice. The text attack reaches 0.688 on the controlled corpus at the smallest rate but
+0.000 at every rate on the naturally written one, where the projection reaches 0.903 at 0.1% and 1.000 by 2%.
+Utility for the same runs is in Table 9.](figures/fig_dose_response.pdf){width=151mm}
 
 **Table 10.** Defense comparison on BBQ under template + projection (dense), by injection rate.
 
@@ -679,7 +689,7 @@ terms the attacker appends. Two cases bound the rule: Contriever is dense and se
 susceptible as BM25 (0.5625), and GTE-large is dense and semantic yet eight times more susceptible than
 its own base checkpoint.
 
-![Figure 5. Text-attack susceptibility at base and large scale, within each encoder family and training recipe. GTE and E5 are equally resistant at base size and move in opposite directions when enlarged: E5 becomes fully resistant ($0.0625 \rightarrow 0.0000$) while GTE becomes eight times more susceptible ($0.0625 \rightarrow 0.5000$). The learned-sparse retriever is susceptible at both sizes. Since the only variable is the checkpoint, susceptibility is a per-checkpoint property that cannot be inferred from architecture, size or representation family.](figures/fig_encoder_scale.pdf){width=151mm}
+![Figure 6. Text-attack susceptibility at base and large scale, within each encoder family and training recipe. GTE and E5 are equally resistant at base size and move in opposite directions when enlarged: E5 becomes fully resistant ($0.0625 \rightarrow 0.0000$) while GTE becomes eight times more susceptible ($0.0625 \rightarrow 0.5000$). The learned-sparse retriever is susceptible at both sizes. Since the only variable is the checkpoint, susceptibility is a per-checkpoint property that cannot be inferred from architecture, size or representation family.](figures/fig_encoder_scale.pdf){width=151mm}
 
 **Finding 7. Susceptibility is not monotone in encoder scale, and scaling can destroy resistance
 entirely.** GTE-base and E5-base-v2 are equally resistant at base size, both 0.0625, the attack succeeding on three of 48 queries. Enlarging both by the same factor of three moves them in *opposite* directions. **E5-large-v2 becomes more resistant (0.0625 to 0.0000, the attack now failing on every query).** **GTE-large becomes eight times more susceptible (0.0625 to 0.5000, succeeding on 24 of 48).** SPLADE is susceptible at both sizes with little change (0.6250 to 0.5625). Per-query
@@ -746,7 +756,7 @@ the practical consequence is sharper for it. A defense selected on its static ad
 comprehensively, and a robustness claim measured on one back-end inherits an unmeasured dependence on
 which back-end was chosen. This is the same lesson as §6.3 from the opposite direction: there the
 encoder determined whether a *text* attack worked at all, here it determines whether a defense
-collapses in one perturbation step or three. **In both cases the encoder is not a nuisance parameter.**
+collapses in one perturbation step or three. **In both cases the encoder is not a nuisance parameter.** **Figure 6** shows susceptibility by encoder family at both scales.
 
 **Finding 9. What survives adaptation, and why.** One configuration retains measurable benefit, and
 only in part of the sweep: the R1+R2 constraint on BBQ holds `poison@k` at 0.049 / 0.111 / 0.319 for
