@@ -26,7 +26,7 @@ DOCX = os.path.join(PAPER, 'cover_letter.docx')
 TXT = os.path.join(PAPER, 'cover_letter.txt')
 
 # claims that must survive into every form
-CHECKS = ['resubmitting', 'This is a revision', '17,498', '36 per cent', '14,663',
+CHECKS = ['resubmitting', 'This is a revision', '17,404', '36 per cent', '14,663',
           'Response to the Editor', 'double anonymized', 'Research objectives', 'Section 3, Data']
 
 

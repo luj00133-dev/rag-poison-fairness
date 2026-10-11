@@ -23,7 +23,7 @@ what was changed, where the change is, and why where a change was not made. That
 the editorial office and the handling Editor, it is signed, and it should therefore not be sent to
 reviewers; the anonymized manuscript is the version prepared for them. The main changes are:
 
-* the manuscript is **36 per cent shorter**, reduced from 27,140 words to 17,498, with no finding removed and no result deleted. Its body is 14,663 words, inside the range this journal publishes: across twelve recent IP&M articles the body runs from 6,383 to 14,663 words. Six sections moved to supplementary material and two restatement lists were
+* the manuscript is **36 per cent shorter**, reduced from 27,140 words to 17,404, with no finding removed and no result deleted. Its body is 14,663 words, inside the range this journal publishes: across twelve recent IP&M articles the body runs from 6,383 to 14,663 words. Six sections moved to supplementary material and two restatement lists were
   consolidated;
 * two sections the editor asked for were added: **Section 1.2, Research objectives**, mapping three
   questions onto the results that answer them, and **Section 3, Data**, describing both corpora;

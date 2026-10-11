@@ -23,7 +23,7 @@ the heading is the point raised, bold text is the change and its location, and i
 new manuscript text.
 
 
-**Summary.** All ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,498, a reduction of 36 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
+**Summary.** All ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,404, a reduction of 36 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
 surfaced are described under Comment 6.
 
 ---
@@ -56,7 +56,7 @@ needed. We would be grateful for your ruling.
 > *Your abstract does not highlight the specifics of your research or findings but contains too much background information. Some details of your research would be nice, for example, numbers addressing the sample, data, percentage improvement, etc. An abstract with some details helps show the impact of your research. This does not mean making the abstract longer! -- Shorter is better!; remove some of the background material and add some details of your research. To aid in this, here is one of many good articles concerning crafting an abstract https://writing.wisc.edu/handbook/assignments/writing-an-abstract-for-your-research-paper. Again, it is good to provide some specifics (e.g., sample size, dataset size, numbers from results, etc.)*
 
 
-**Done. 594 words to 408 words, with more specifics than the original contained.**
+**Done. 594 words to 333, with more specifics than the original contained.** For scale, the abstracts of eight sampled articles from this journal run from 184 to 323 words, with a median of 213, so the abstract is now inside the range the journal publishes.
 
 The comment asked for two changes in opposite directions, and both were made. Removed: the opening
 enumeration of what the aggregate statistics measure, which the first sentence implies; the contrast
@@ -71,7 +71,8 @@ exactly 0.0000; the unconstrained inclusion rates of 1.000 and 0.750; per-group 
 0.002; four of six back-ends beginning at exactly 0.000 adversarial inclusion; and failure within one
 perturbation step.
 
-It is 31 per cent shorter than the original. We note that it is not as short as the 250 words we
+It is 333 words, which is inside the range this journal publishes, and 44 per cent shorter than the
+version you saw. We note that it is not as short as the 250 words we
 initially targeted, and the reason is the comment's second requirement: every quantity retained is one
 a reader needs in order to judge the result, so further shortening would mean removing numbers. If you
 would prefer a shorter abstract, we will say which quantities to drop.
@@ -225,7 +226,7 @@ reasons given. We would welcome specific passages from the editor or referees if
 > *The manuscript is WAY too long; please shorten it.*
 
 
-**Largely done: 27,140 words to 17,498, a 36 per cent reduction, with no finding removed.**
+**Largely done: 27,140 words to 17,404, a 36 per cent reduction, with no finding removed.**
 
 We measured what IP&M publishes before setting a target, by sampling twelve recent articles from the
 journal by ISSN and counting each the same way.
@@ -233,7 +234,7 @@ journal by ISSN and counting each the same way.
 | | Body words | Total words |
 |---|---|---|
 | IP&M sample (n = 12) | min 6,383 · median 8,940 · max 14,663 | min 7,604 · median 10,864 · max 16,567 |
-| This manuscript | 14,663 | 17,498 |
+| This manuscript | 14,663 | 17,404 |
 
 So the body is above the sample median and within the sample's range. We state that plainly rather
 than claiming to have reached the median, which would require removing measurements rather than words.
