@@ -32,6 +32,7 @@ CHECKS = [
     'diagnose_heading_spacing.py',
     'check_paragraph_shape.py',
     'verify_all_figures.py',
+    'check_reviewer_visible_files.py',
 ]
 
 # wording that indicates a problem in a script's own output

@@ -123,25 +123,36 @@ def write_cover_letter():
 
 
 def write_highlights():
+    """Write the highlights, with nothing in them that identifies the author.
+
+    Elsevier's double anonymized guidelines state which files reach reviewers: "All file types except title page,
+    cover letter and LaTeX source files are typically included in the version of your manuscript shared with
+    reviewers." Highlights are not on that list, so this file goes to reviewers and must carry no author, no
+    affiliation and no other identifying material.
+
+    It previously carried the manuscript title, the author's name and the institution, and a line of my own
+    reading "Character counts: ... (limit 85 each)". The guidelines say to check for exactly this: "Take care to
+    ensure that you do not inadvertently upload identifying information within any of the files that will be
+    shared with reviewers." The character count is printed on the console instead, where it is a check for the
+    build rather than a line in the submitted file.
+    """
     lines = [l.strip() for l in
              io.open(os.path.join(PAPER, 'highlights.txt'), encoding='utf-8')
              if l.strip()]
     doc = Document()
     setup(doc)
     para(doc, 'Highlights', bold=True, size=13)
-    para(doc, 'Adversarially Invariant Fairness Statistics: Why Aggregate '
-              'Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning', italic=True)
-    para(doc, 'Lu Jiang, Nanjing University of Science and Technology')
-    para(doc, '')
     for l in lines:
         p = doc.add_paragraph(l, style='List Bullet')
         p.paragraph_format.space_after = Pt(6)
-    para(doc, '')
-    para(doc, 'Character counts: %s (limit 85 each)'
-              % ', '.join(str(len(l)) for l in lines), size=9, italic=True)
     out = os.path.join(PAPER, 'highlights.docx')
     doc.save(out)
     print('wrote %s (%d highlights)' % (out, len(lines)))
+    print('  character counts: %s (limit 85 each)'
+          % ', '.join('%d' % len(l) for l in lines))
+    over = [l for l in lines if len(l) > 85]
+    if over:
+        print('  *** %d highlight(s) over the limit ***' % len(over))
 
 
 def write_title_page():
