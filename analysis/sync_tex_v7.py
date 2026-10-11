@@ -33,6 +33,21 @@ TITLE = 'Adversarially Invariant Fairness Statistics'
 SUBTITLE = 'Why Aggregate Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning'
 EXPECT_SECTIONS = 14
 
+
+def _surname(text):
+    """The first author's surname in an APA or LaTeX bibliography entry, de-accented and lowercased.
+
+    This is the key used to pair the manuscript's reference list with the bibliography in the LaTeX source. Two
+    bibliographies of the same works cannot be paired positionally once either has been sorted, and the LaTeX one
+    is sorted alphabetically by key.
+    """
+    import unicodedata
+    m = re.match(r'\s*([A-Z][A-Za-z\u00c0-\u024f\'\-]+),', text)
+    if not m:
+        return ''
+    s = unicodedata.normalize('NFKD', m.group(1))
+    return ''.join(c for c in s if not unicodedata.combining(c)).lower()
+
 PREAMBLE = (
     '\\documentclass[authoryear,review,3p,times]{elsarticle}\n'
     '\\usepackage{amsmath,amssymb}\n\\usepackage{graphicx}\n\\usepackage{longtable}\n'
@@ -88,15 +103,35 @@ def main():
     prev = io.open(TEX, encoding='utf-8').read()
     i, j = prev.find('\\begin{thebibliography}'), prev.find('\\end{thebibliography}')
     bib = prev[i:j] if i >= 0 and j >= 0 else ''
-    existing = re.findall(r'\\bibitem\[[^\]]*\]\{([^}]+)\}', bib)
+    # key and entry body together, so the two bibliographies can be paired by author rather than by position
+    items = re.findall(r'\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}\s*(.*?)(?=\\bibitem|\Z)', bib, re.S)
+    existing = [k for k, _ in items]
     print('bibliography entries already present: %d' % len(existing))
 
-    # The mapping is built by position, pairing the manuscript's list with the bibliography in order,
-    # so a marker resolves to the entry that occupies the same place in both.
+    # The mapping pairs each manager's numbered marker with the bibliography entry for the same WORK, matched
+    # on the first author's surname. Pairing by position was the previous rule and it was silently wrong: the
+    # bibliography is ordered alphabetically by key, bagwe2025 first, while the manuscript is in citation
+    # order, so from marker [1] onward every citation in the generated LaTeX pointed at a different work than
+    # the manuscript did. Marker [21], which is Parrish et al.'s BBQ, resolved to wang2025, a RAG poisoning
+    # paper, and 25 of the 31 markers were wrong.
+    #
+    # Nothing detected it. LaTeX prints the key it is given and builds with zero errors; alphabetical order
+    # means every key is both defined and cited, so the repository's LaTeX checks passed. Only comparing the
+    # two bibliographies by author reveals it, which is what this now does.
     km = {}
-    for idx, (n, _body) in enumerate(refs):
-        if idx < len(existing):
-            km[n] = existing[idx]
+    tex_surname = {}
+    for key, body in items:
+        tex_surname.setdefault(_surname(body), []).append(key)
+    unmatched = []
+    for n, body in refs:
+        want = _surname(body)
+        got = tex_surname.get(want)
+        if got:
+            km[n] = got[0]
+            if len(got) > 1:
+                got.pop(0)
+        else:
+            unmatched.append(n)
 
     # the entries with no bibitem are added, keyed by their number
     added = []

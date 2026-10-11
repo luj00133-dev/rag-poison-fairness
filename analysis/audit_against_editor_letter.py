@@ -99,9 +99,13 @@ def main():
 
     # 9 reference formatting
     ri = md.find('## References')
-    ents = re.findall(r'^\[(\d+)\] (.*)$', md[ri:], re.M)
+    # The entry body spans several lines, because the author list wraps. Reading one line per entry made a
+    # wrapped entry look like one whose first line does not start "Surname, X.", which is how a correctly
+    # formatted list came to be reported as 30 of 31.
+    ents = re.findall(r'^\[(\d+)\]\s*(.+?)(?=\n\[|\Z)', md[ri:], re.S | re.M)
+    ents = [(n, ' '.join(t.split())) for n, t in ents]
     trunc = [n for n, t in ents if 'et al.' in t]
-    apa = [n for n, t in ents if re.match(r"^[A-Z][A-Za-z'\-]+, [A-Z]\.", t)
+    apa = [n for n, t in ents if re.match(r"^[A-Z][A-Za-z'\u00c0-\u024f\-]+, [A-Z]\.", t)
            and re.search(r'\(\d{4}\)', t)]
     checks.append(('no truncated author lists', not trunc, '%d entries' % len(ents)))
     checks.append(('all entries in author-year form', len(apa) == len(ents),

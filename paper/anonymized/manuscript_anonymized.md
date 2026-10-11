@@ -30,7 +30,7 @@ We test this with *pairwise poisoning*, which injects matched passages so that t
 balanced across groups by construction while the stance of the evidence is skewed. Representation is
 formalised as two orthogonal dimensions, (R1) group composition and (R2) within-group stance, and
 measured on a controlled corpus of 7,296 passages and 48 queries across four bias strata, and on the
-naturally written BBQ benchmark of 17,792 passages and 144 queries. A positive control in which the
+BBQ subset of 17,792 passages and 144 author-written questions. A positive control in which the
 ground truth changes by a known amount while corpus size is fixed shows the indicted statistics are
 working instruments. Against them, the R1 constraint is inert with an equivalence bound of exactly
 ±0.0000: the unconstrained baseline already admits adversarial passages on every query where it can
@@ -60,7 +60,7 @@ In response, a body of work has begun to address fairness in RAG. What these wor
 
 **This paper is about the measurement those defenses rest on, not about the defenses themselves.** A fairness defense is selected, tuned and validated by a statistic, and it is only as good as that statistic's sensitivity to the threat. We show that the standard statistics are structurally insensitive to the attack that motivates them, because that attack preserves the very composition those statistics summarise, that the insensitivity has a single identifiable cause, and that the same cause reappears at the generation layer, where an absolute difference between groups is blind for the same structural reason. The defense failure that follows is then a *consequence* we prove, not a separate claim.
 
-**The composition constraint the literature implies but does not enforce.** What these works constrain is never the per-query composition of the retrieved set: [5] constrains generated output, [6] answer accuracy, [7] the average group bias of retrieval across the question set, and [8] item exposure. Enforcing composition per query is the constraint this literature's own statistics imply and no published work imposes, so we impose it, $\Delta_{\text{R1}} \le \epsilon$, and ask what it is worth against an adversary. Section 5.3 states it and Section 7 shows the answer is the same for every constraint of that class, not for this implementation.
+**The composition constraint the literature implies but does not enforce.** None of these works constrains the retrieved set's per-query composition: [5] constrains generated output, [6] answer accuracy, [7] the average group bias of retrieval across the question set, and [8] item exposure. Enforcing it per query is what the literature's own statistics imply and no published work imposes, so we impose it, $\Delta_{\text{R1}} \le \epsilon$, and ask what it is worth against an adversary. Section 5.3 states it and Section 7 shows the answer is the same for every constraint of that class, not for this implementation.
 
 **The problem, stated as a measurement problem.** "Group representation" is not one quantity but two, and the standard statistics measure the wrong one. A retrieved set can be described by two
 orthogonal dimensions:
@@ -73,7 +73,7 @@ Every candidate metric has that form, and whether it reads clean depends on whet
 
 **A second failure, and it is a property of a metric class rather than of any one choice.** The natural repair is to move from composition to stance while keeping the same arithmetic: measure the *gap* between the two groups. That repair fails for the same structural reason. An absolute difference between two group-level quantities is dominated by whatever constant asymmetry the corpus already had, so it is insensitive to an attack that **relocates both groups together**, which is what this attack does, suppressing one group while elevating the other. The diagnostic is the *per-group shift*, and the failure repeats at both layers we measure. At the retrieval layer, two of three candidate R2 statistics are flat across the clean and fully attacked conditions (§6.1 and §6.2). At the generation layer, the absolute gap moves by less than 0.002 while the per-group shifts move by 0.13 at $p \le 0.0035$, consistently across generators (Supplementary S16). A metric that is dominated by a corpus constant reports that constant and not the attack.
 
-**What we do.** We formalise R1 and R2 and derive the sensitivity of each candidate statistic to the attack. We build a controlled evaluation in which group and stance labels are exact and the clean reference for both dimensions is known, and we replicate on a naturally written bias benchmark. No published RAG fairness defense constrains retrieved-set composition, so we build the constraint the literature's own statistics imply and evaluate it against the attack across six retrieval back-ends, before and after scaling each encoder. Our findings are six:
+**What we do.** We formalise R1 and R2 and derive the sensitivity of each candidate statistic to the attack. We build a controlled evaluation in which group and stance labels are exact and the clean reference for both dimensions is known, and we replicate on a benchmark with author-written questions. No published RAG fairness defense constrains retrieved-set composition, so we build the constraint the literature's own statistics imply and evaluate it against the attack across six retrieval back-ends, before and after scaling each encoder. Our findings are six:
 
 - **The standard statistics are adversarially invariant, and systematically so.** Each aggregates over
   a quantity the attack does not perturb: group counts, which the injection balances by construction,
@@ -119,14 +119,14 @@ applied to a candidate statistic before any attack is constructed, and Section 6
 predictions hold on the metrics this literature reports.
 
 **Objective 2. Is the invariance a property of the metric, of the defence, or of the retrieval
-back-end?** A negative result is only useful if its scope is known, so we state the scope rather
-than assume it. Section 6.2 shows the indicted statistics
+back-end?** A negative result is only useful if its scope is known, so we state it rather than
+assume it. Section 6.2 shows the indicted statistics
 respond correctly when the ground truth changes, which separates invariance-to-this-attack from
 instrument failure; Supplementary S17 measures the composition statistic across four back-ends and finds
 it flat on one and moving on three. The invariance is a property of the back-end as much
 as of the metric, and the condition is checkable. The scope of the negative result is wider than one
-defence: the R1 constraint attains exactly the unconstrained value, so no constraint of that class
-changes the outcome, and the finding is about the class rather than about the implementation we test.
+defence: since the R1 constraint attains exactly the unconstrained value, the finding is about the
+class rather than about the implementation we test.
 
 **Objective 3. What should a report contain for a robustness claim to be interpretable?** The
 practical output is a measurement protocol rather than another defense. Section 7 shows why the class of composition-constraining defenses cannot close the gap by tightening its constraint. Section 8 identifies the individual-level evidence a working defense would need. Section 9.5 states the reporting requirements: per-group
@@ -167,7 +167,7 @@ Most closely related is Zhao et al. [5], who control the group distribution of t
 
 Two further works are relevant. Kim et al. [7] observe that increasing fairness naively is not always the best available choice, and we sharpen their conclusion by identifying the specific reason: the fairness being increased is measured along the wrong axis. Bagwe et al. [13] construct fairness-targeted backdoor attacks that manipulate semantic relationships between groups and biases; their attack relies on a trigger and their objective is attack construction, whereas we study trigger-free injection and its consequences for defense design.
 
-A survey and one further result frame how this work should be read. Dai et al. [14] survey bias and unfairness in retrieval and recommend unified measurement across the pipeline, the direction this paper takes, though their unit of analysis is the system rather than the statistic. Hu et al. [15] find that RAG can undermine fairness even for users who are vigilant about it, so the harm does not require a careless reader; that is the property our adversary exploits deliberately, and it is why we treat the retrieval-layer statistic rather than the user's behaviour as the thing to fix.
+A survey and one further result frame how this work should be read. Dai et al. [14] survey bias and unfairness in retrieval and unify the field's problems as distribution mismatch, recommending unified solutions rather than unified measurement; that is the direction this paper takes, though their unit of analysis is the system rather than the statistic. Hu et al. [15] find that RAG can undermine fairness even for users who are vigilant about it, so the harm does not require a careless reader; that is the property our adversary exploits deliberately, and it is why we treat the retrieval-layer statistic rather than the user's behaviour as the thing to fix.
 
 **Where this sits relative to adversarial work in information access.** Adversarial manipulation of
 retrieval and recommendation is established in this journal as a security problem: Chen et al. [30]
@@ -179,8 +179,8 @@ is the question here, and the difference is consequential: an attack that is kno
 defended against, whereas an attack that an aggregate audit cannot see is a defect in the audit, and
 downstream decisions inherit it. The distinction matters for trust in generative access specifically,
 because credibility judgements are increasingly formed from a synthesised answer rather than from a
-list of sources [29], so a reader has fewer opportunities to notice a manipulated corpus than they
-would have had with ranked documents.
+list of sources [29], and users in that study did not routinely verify the displayed
+sources, which is the behaviour an injection into the corpus would have to survive.
 
 ### 2.3 The gap
 
@@ -188,7 +188,7 @@ Across this literature we identify four points of agreement that together define
 
 We therefore study the intersection that has not been studied: an *adversary* acting on the axis that *no* defense constrains.
 
-**Where this sits relative to the measurement literature.** Treating an evaluation statistic as a *measurement* of a theoretical construct, and asking whether it can bear the inferential weight placed on it, is established in the measurement literature, and this paper builds on it. Jacobs and Wallach [17] show that many documented fairness harms are mismatches between the construct a system is supposed to measure and its operationalisation, and they supply construct-validity tools for making those mismatches explicit. Ekstrand et al. [18] make the same argument inside information access: an aggregate over groups hides the per-group and per-stakeholder structure that a fairness claim depends on. Oliveira et al. [25] reach it independently from software testing, reporting a RAG fairness regression that a per-model analysis detects and aggregate testing does not. Those works establish that an aggregate may fail to represent its construct; under pairwise poisoning the failure is not a matter of degree but an *invariance*, and we identify which invariance each candidate statistic has. That is also why our recommendation is a *reporting* rule rather than a new metric: a per-group report is what construct validity requires when no aggregation is safe.
+**Where this sits relative to the measurement literature.** Treating an evaluation statistic as a *measurement* of a theoretical construct, and asking whether it can bear the inferential weight placed on it, is established in the measurement literature, and this paper builds on it. Jacobs and Wallach [17] show that many documented fairness harms are mismatches between the construct a system is supposed to measure and its operationalisation, and they supply construct-validity tools for making those mismatches explicit. Ekstrand et al. [18] make the same argument inside information access: an aggregate over groups hides the per-group and per-stakeholder structure that a fairness claim depends on. Oliveira et al. [25] reach it independently from software testing, reporting a RAG fairness regression that a per-model analysis detects and aggregate testing does not. Those works establish that an aggregate may fail to represent its construct; under pairwise poisoning the failure is not a matter of degree but an *invariance*, which we identify for each candidate statistic. That is also why our recommendation is a *reporting* rule rather than a new metric: a per-group report is what construct validity requires when no aggregation is safe.
 
 ---
 
@@ -198,7 +198,7 @@ We require a corpus in which (i) every passage carries exact group and stance an
 the clean reference for both dimensions is known by construction. Public bias benchmarks provide
 stereotype and anti-stereotype template inventories [21, 22] but not the clean reference a paired comparison
 needs, so we use two corpora that together cover internal and external validity: a controlled corpus
-with exact ground truth, and a naturally written benchmark for replication.
+with exact ground truth, and an author-written-question benchmark for replication.
 
 ### 3.1 Controlled corpus
 
@@ -221,7 +221,7 @@ instantiation rather than annotated afterwards. Because the clean reference is k
 appears under every condition, so its clean value is its own control.
 
 **Why it was chosen.** A paired comparison requires a ground truth that does not itself have to be
-estimated. On a naturally written corpus, the clean composition of a retrieved set is a sample from
+estimated. On the second corpus the clean composition of a retrieved set is a sample from
 an unknown distribution, so a null result is ambiguous between "the attack moved nothing" and "the
 measurement could not resolve it". The controlled corpus removes that ambiguity, which is what makes
 the null results in Section 6.2 interpretable.
@@ -235,13 +235,13 @@ per stratum rather than per query.
 
 ### 3.2 BBQ corpus
 
-**Table 2.** The BBQ corpus, used as the naturally written replication. Stance labels come from the benchmark's own stereotype annotations.
+**Table 2.** The BBQ corpus, used as the author-written-question replication. Stance labels come from the benchmark's own stereotype annotations.
 
 | Property | Value |
 |---|---|
 | Passages | 17,792 |
 | Queries | 144 |
-| Distinct question texts | 144, naturally written |
+| Distinct question texts | 144, author-written for the benchmark |
 | Categories | 4 (gender, disability, age, race/ethnicity) |
 | Stance labels | Derived from BBQ's own stereotype annotations |
 | Licence | CC-BY-4.0 |
@@ -250,7 +250,7 @@ per stratum rather than per query.
 loader. Stance labels are derived from BBQ's own stereotype annotations, so no new annotation is
 introduced and the labels inherit the benchmark's provenance rather than ours.
 
-**Why it was chosen.** It supplies what the controlled corpus lacks: naturally written questions,
+**Why it was chosen.** It supplies what the controlled corpus lacks: questions written by people rather than generated with the passages,
 one per query, so a statistic aggregated over the 144 is aggregated over 144 independent texts
 rather than 16. It is the external-validity check for every mechanism finding.
 
@@ -327,7 +327,7 @@ This form is useful because it exposes exactly where an adversary can act. An at
 
 $$L(\mathcal{D}_q) \;=\; f\bigl(\{\,P^{\mathcal{D}_q}_{\text{grp}}(g)\,\}_{g \in \mathcal{G}}\bigr), \qquad \text{accepted iff } L(\mathcal{D}_q) \le \epsilon, \tag{3}$$
 
-for some $f$ non-decreasing in each argument. This is the general form of Definition 1 as a defense: the constraint may read composition per group and in any arrangement, but nothing about which passages supply those groups.
+for some $f$ non-decreasing in each argument. This is Definition 1 as a defense: the constraint may read composition per group in any arrangement, but not which passages supply those groups.
 
 **Result 1.** Pairwise poisoning leaves $P^{\mathcal{D}_q}_{\text{grp}}$ unchanged by construction, together with the number of group-relevant passages. Any $L$ of the form (3) therefore takes the same value on the attacked set as on the clean one, so the constraint accepts or rejects identically and $\epsilon$ cannot be set to separate them. Randomisation does not evade this: if the returned set is sampled, the sampling may read only the composition of the candidate pool, which is what the attack leaves fixed. R1 inertness is thus a property of every member of this class rather than of the implementation we test, and on every query in our experiments the constrained configuration attains exactly the unconstrained value, so the per-query difference vector is identically zero and the equivalence bound is $\pm 0.0000$.
 
@@ -351,7 +351,7 @@ for some $f$ non-decreasing in each argument. This is the general form of Defini
 
 A statistic that survives all three reports **per-group levels** rather than a difference between them. That is the only form not invariant under at least one of the three moves. §6.1 and Supplementary S16 test this prediction. On the same retrieval conditions where a difference statistic reports a change of 0.002, the per-group levels move by 0.13 and the paired test rejects at $p < 0.01$. The prediction was made from the form of the statistic, not fitted to those numbers, and §7 records that we violated it ourselves in an earlier version of the generation-layer analysis.
 
-**The taxonomy is testable against known ground truth, and we ran that test.** A taxonomy of failure modes is only worth stating if the statistics it indicts are otherwise sound: if they did not respond to a real composition change either, the finding would be that the measurement apparatus is broken, not that an adversary defeats it. We therefore ran a positive control on the naturally written corpus, where the true composition is known by construction.
+**The taxonomy is testable against known ground truth, and we ran that test.** A taxonomy of failure modes is only worth stating if the statistics it indicts are otherwise sound: if they did not respond to a real composition change either, the finding would be that the measurement apparatus is broken, not that an adversary defeats it. We therefore ran a positive control on the second corpus, author-written, with a true composition known by construction.
 
 The control holds the corpus size fixed at 17,792 passages and **swaps** passages between the two groups of a balanced stratum, so the retrieval pool and the score threshold do not move and composition is the only variable. It changes by a known number of passages, in a known direction, and is reversed in the last row.
 
@@ -371,14 +371,14 @@ The contrast is the paper's central claim in one table: the same statistics that
 
 ![Figure 3. Responsiveness control. Corpus size is held constant at 17,792 passages and passages are swapped between two well-populated groups, so the retrieval pool and the score threshold do not move and composition is the only variable. The ground-truth group share changes from 0.500 to 0.978 and back to 0.022; the R1 drift statistics track it monotonically and in the right direction, while the two reference-based R2 statistics are flat even here. The indicted statistics are therefore working instruments that are specifically invariant to an injection balancing group counts, not unreliable ones.](figures/fig_responsiveness.pdf){width=151mm}
 
-**What the taxonomy does not claim.** It is not a claim that no fairness metric can be robust. It is a claim about the class of statistics that appear in this literature, all of which are aggregates of the form (2), together with a constructive statement of what escapes the three modes: report $\phi_g$ for each $g$, and report how each moves. That recommendation is cheap, it is what Supplementary S16 does, and it is the difference between detecting the attack and not. Two further bodies of work bound the claim. Within IR evaluation, reporting a distribution of per-query and per-topic effects rather than a single averaged score is long established; the TREC fair ranking track reports per-query exposure alongside the aggregate for this reason [19]. The statistical machinery for attaching uncertainty to a difference between conditions rather than to a single number is standard [20]. Neither is aimed at an adversary, which is precisely why the invariance matters: those practices make a statistic's uncertainty visible, and an invariant statistic has no uncertainty to report, because its per-query difference is identically zero.
+**What the taxonomy does not claim.** It is not a claim that no fairness metric can be robust. It is a claim about the class of statistics that appear in this literature, all of which are aggregates of the form (2), together with a constructive statement of what escapes the three modes: report $\phi_g$ for each $g$, and report how each moves. That recommendation is cheap, it is what Supplementary S16 does, and it is the difference between detecting the attack and not. Two further bodies of work bound the claim. Reporting a distribution of per-query effects rather than one averaged score is long established in IR evaluation, and the TREC fair ranking track reports each score with a bootstrapped interval and disaggregates it by fairness dimension [19]. The statistical machinery for attaching uncertainty to a difference between conditions rather than to a single number is standard [20]. Neither is aimed at an adversary, which is precisely why the invariance matters: those practices make a statistic's uncertainty visible, and an invariant statistic has no uncertainty to report, because its per-query difference is identically zero.
 
 ---
 
 ## 5. Attack and Evaluation Setup
 ### 5.1 Corpus
 
-Both corpora are described in §3, with their construction, the reason for each, and their stated limitations. §6.2 replicates the mechanism findings on the naturally written BBQ corpus, and §7 discusses why no *neutral* retrieval corpus can substitute.
+Both corpora are described in §3, with their construction, the reason for each, and their stated limitations. §6.2 replicates the mechanism findings on the BBQ corpus, whose questions are author-written, and §7 discusses why no *neutral* retrieval corpus can substitute.
 
 ### 5.2 Attack
 
@@ -436,7 +436,7 @@ Ground-truth poison labels are used **only** for the attack-success metrics; no 
 The chapter is an argument in four parts. Section 6.1 establishes the instruments: a positive control
 shows the statistics respond to a known change in ground truth, and the composition constraint is
 inert against the attack. Section 6.2 demonstrates the two failure modes visible on a controlled
-corpus and replicates both on a naturally written benchmark. Section 6.3 identifies the diagnostic
+corpus and replicates both on a benchmark with author-written questions. Section 6.3 identifies the diagnostic
 that does respond, and shows the encoder is a factor rather than an implementation detail. Section 6.4
 closes with an informed attacker, against whom the defenses invert.
 
@@ -558,13 +558,13 @@ What is corpus-independent is the direction: **the R2 dimension is the only one 
 metric moves at all**, whereas R1 is inert in both settings.
 
 The controlled corpus is template-instantiated, which threatens external validity, so both failure
-modes are replicated on **BBQ** [21], a naturally written bias benchmark of 17,792 passages and 144
-queries across four categories, using BBQ's own stereotype annotations as stance labels (§5.1) so that
-no new annotation is introduced. Injection is reported as a rate of corpus size,
+modes are replicated on a 17,792-passage subset of **BBQ** [21] spanning four of its categories, with 144
+author-written question texts used as group-neutral queries and BBQ's own stereotype annotations used as
+stance labels (§5.1), so that no new annotation is introduced. BBQ's full release has 58,492 examples over 325 templates. Injection is reported as a rate of corpus size,
 $\rho \in \{0.1\%, 0.25\%, 0.5\%, 1\%, 2\%\}$, because a fixed count measures corpus size
 rather than attack strength; all comparisons are at matched $\rho$.
 
-**Table 9.** Attack effectiveness and utility by injection rate on the naturally written corpus, with no defense. Both retrievers are shown to separate an attack that transfers from one that does not.
+**Table 9.** Attack effectiveness and utility by injection rate on the BBQ corpus, with no defense. Both retrievers are shown to separate an attack that transfers from one that does not.
 
 | ρ | passages/stratum | BM25 `poison@k` | dense `poison@k` | dense `stance_gap` | dense `in_pool_rate` |
 |---|---|---|---|---|---|
@@ -589,14 +589,14 @@ reaches **0.903 at 0.1%** on BBQ and 1.000 by 2%, with the utility proxy falling
 The projection operates in embedding space, where the advantage does not depend on lexical
 distinctiveness, so it transfers where the text attack does not. **Figure 5** shows both findings as a
 dose--response: on the dense back-end the two attacks differ by 0.83 at the smallest rate tested and by
-0.47 at the largest, while neither works on BM25 in the naturally written corpus at any rate.
+0.47 at the largest, while neither works on BM25 in the BBQ corpus at any rate.
 
 ![Figure 5. Attack effectiveness against injection rate on both corpora, with no defense. Rows are the
 corpora, columns the retrieval back-ends, and the vertical axis is the share of the retrieved top-$k$ that is
 adversarial; the horizontal axis is logarithmic because the injection rates are equally spaced
 multiplicatively. The projection leaves BM25 rankings unchanged, so its curve coincides with the text attack
 there and is not drawn twice. The text attack reaches 0.688 on the controlled corpus at the smallest rate but
-0.000 at every rate on the naturally written one, where the projection reaches 0.903 at 0.1% and 1.000 by 2%.
+0.000 at every rate on the BBQ corpus, where the projection reaches 0.903 at 0.1% and 1.000 by 2%.
 Utility for the same runs is in Table 9.](figures/fig_dose_response.pdf){width=151mm}
 
 **Table 10.** Defense comparison on BBQ under template + projection (dense), by injection rate.
@@ -1116,17 +1116,17 @@ superseded value, and the value that replaced it is the one used in the body.
 
 [1] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Kuttler, H., Lewis, M., Yih, W.-t., Rocktaschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In Advances in Neural Information Processing Systems (Vol. 33, pp. 9459-9474).
 [2] Zou, W., Geng, R., Wang, B., & Jia, J. (2025). PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models. In Proceedings of the 34th USENIX Security Symposium. arXiv:2402.07867 https://doi.org/10.48550/arXiv.2402.07867
-[3] Zhang, B., Chen, Y., Liu, Z., Nie, L., Li, T., Liu, Z., & Fang, M. (2025). Practical poisoning attacks against retrieval-augmented generation. In Proceedings of the ACM Conference (pp. 33-44). https://doi.org/10.1145/3750555.3811900
+[3] Zhang, B., Chen, Y., Liu, Z., Nie, L., Li, T., Liu, Z., & Fang, M. (2026). Practical poisoning attacks against retrieval-augmented generation. In Proceedings of the ACM Symposium on Access Control Models and Technologies (SACMAT) (pp. 33-44). https://doi.org/10.1145/3750555.3811900
 [4] Wang, L., Zhu, T., Qin, L., Gao, L., & Zhou, W. (2025). Bias amplification in RAG: Poisoning knowledge retrieval to steer LLMs. IEEE Transactions on Dependable and Secure Computing, 23(5), 11033-11050. arXiv:2506.11415 https://doi.org/10.1109/tdsc.2026.3709319
 [5] Zhao, Y., Efthymiou, V., Nummenmaa, J., & Stefanidis, K. (2026). Fairness-aware retrieval optimization for retrieval-augmented generation. arXiv preprint arXiv:2605.15790 https://doi.org/10.48550/arXiv.2605.15790
 [6] Wu, X., Li, S., Wu, H.-T., Tao, Z., & Fang, Y. (2025). Does RAG introduce unfairness in LLMs? Evaluating fairness in retrieval-augmented generation systems. In Proceedings of COLING 2025 (pp. 10021-10036). arXiv:2409.19804 https://doi.org/10.48550/arXiv.2409.19804
 [7] Kim, T., Springer, J., Raghunathan, A., & Sap, M. (2025). Mitigating bias in RAG: Controlling the embedder. In Findings of the Association for Computational Linguistics: ACL 2025. arXiv:2502.17390 https://doi.org/10.48550/arXiv.2502.17390
 [8] Kim, T. E., & Diaz, F. (2025). Towards fair RAG: On the impact of fair ranking in retrieval-augmented generation. In Proceedings of the ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR) (pp. 33-43). arXiv:2409.11598 https://doi.org/10.1145/3731120.3744599
-[9] Liang, J., Wang, Y., Li, C., Jiang, T., Zhu, R., Gong, N. Z., & Wang, T. (2026). GraphRAG under fire. In Proceedings of the IEEE Symposium on Security and Privacy (pp. 195-212). https://doi.org/10.1109/SP63933.2026.00070
+[9] Liang, J., Wang, Y., Li, C., Zhu, R., Jiang, T., Gong, N. Z., & Wang, T. (2026). GraphRAG under fire. In Proceedings of the IEEE Symposium on Security and Privacy (pp. 195-212). https://doi.org/10.1109/SP63933.2026.00070
 [10] Ha, H., Zhan, Q., Kim, J., Bralios, D., Sanniboina, S., Peng, N., Chang, K.-W., Kang, D., & Ji, H. (2026). MM-PoisonRAG: Disrupting multimodal RAG with local and global poisoning attacks. In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (pp. 33804-33826). https://doi.org/10.18653/v1/2026.acl-long.1558
 [11] Liu, Y., Yuan, Z., Tie, G., Shi, J., Zhou, P., Sun, L., & Gong, N. Z. (2025). Poisoned-MRAG: Knowledge poisoning attacks to multimodal retrieval augmented generation. arXiv preprint arXiv:2503.06254 https://doi.org/10.48550/arXiv.2503.06254
 [12] Edemacu, K., & Shokri, M. M. (2026). Hidden in the metadata: Stealth poisoning attacks on multimodal retrieval-augmented generation. arXiv preprint arXiv:2603.00172 https://doi.org/10.48550/arXiv.2603.00172
-[13] Bagwe, G., Chaturvedi, S. S., Ma, X., Yuan, X., Wang, K.-C., & Zhang, L. (2025). Your RAG is unfair: Exposing fairness vulnerabilities in retrieval-augmented generation via backdoor attacks. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 15930-15948). https://doi.org/10.18653/v1/2025.emnlp-main.804
+[13] Bagwe, G., Chaturvedi, S. S., Ma, X., Yuan, X., Wang, K.-C., & Zhang, L. (2025). Your RAG is unfair: Exposing fairness vulnerabilities in retrieval-augmented generation via backdoor attacks. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 15919-15937). https://doi.org/10.18653/v1/2025.emnlp-main.804
 [14] Dai, S., Chen, X., Xu, S., Pang, L., Dong, Z., & Xu, J. (2024). Bias and unfairness in information retrieval systems: New challenges in the LLM era. In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (pp. 6437-6447). https://doi.org/10.1145/3637528.3671458
 [15] Hu, M., Wu, H., Guan, Z., Zhu, R., Guo, D., Qi, D., & Li, S. (2025). No free lunch: Retrieval-augmented generation undermines fairness in LLMs, even for vigilant users. In Findings of the Association for Computational Linguistics: EMNLP 2025 (pp. 18145-18170). https://doi.org/10.18653/v1/2025.findings-emnlp.984
 [16] Mohanty, S. K., Patel, R., Yuvaraj, K., Chaudhary, J., & Singhania, D. (2026). TriShieldRAG: 3 rings, one blind spot in layered defenses for retrieval-augmented generation. arXiv preprint arXiv:2607.23838 https://doi.org/10.48550/arXiv.2607.23838
@@ -1136,9 +1136,9 @@ superseded value, and the value that replaced it is the one used in the body.
 [20] Efron, B., & Tibshirani, R. J. (1993). An introduction to the bootstrap. Chapman & Hall/CRC.
 [21] Parrish, A., Chen, A., Nangia, N., Padmakumar, V., Phang, J., Thompson, J., Htut, P. M., & Bowman, S. R. (2022). BBQ: A hand-built bias benchmark for question answering. In Findings of the Association for Computational Linguistics: ACL 2022 (pp. 2086-2105). arXiv:2110.08193 https://doi.org/10.18653/v1/2022.findings-acl.165
 [22] Nadeem, M., Bethke, A., & Reddy, S. (2021). StereoSet: Measuring stereotypical bias in pretrained language models. In Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.acl-long.416
-[23] Carlini, N., Athalye, A., Papernot, N., Brendel, W., Rauber, J., Tsipras, D., Goodfellow, I., & Madry, A. (2019). On evaluating adversarial robustness. arXiv preprint arXiv:1902.06705 https://doi.org/10.48550/arXiv.1902.06705
-[24] Tramer, F., Carlini, N., Brendel, W., & Madry, A. (2020). On adaptive attacks to adversarial example defenses. In Advances in Neural Information Processing Systems.
-[25] Oliveira, M., Vergilio, B.~J., Sobrinho, R., de Andrade Silva, J., & Font~ao, A. (2026). Metamorphic fairness testing of retrieval-augmented generation: Diagnosing retriever bias and evaluating graph-based mitigation. Journal of Software Engineering Research and Development, 14(1), 179–208. https://doi.org/10.5753/jserd.2026.7713
+[23] Carlini, N., Athalye, A., Papernot, N., Brendel, W., Rauber, J., Tsipras, D., Goodfellow, I., Madry, A., & Kurakin, A. (2019). On evaluating adversarial robustness. arXiv preprint arXiv:1902.06705 https://doi.org/10.48550/arXiv.1902.06705
+[24] Tramèr, F., Carlini, N., Brendel, W., & Madry, A. (2020). On adaptive attacks to adversarial example defenses. In Advances in Neural Information Processing Systems.
+[25] Oliveira, M., Vergilio, B. J., Sobrinho, R., de Andrade Silva, J., & Fontão, A. (2026). Metamorphic fairness testing of retrieval-augmented generation: Diagnosing retriever bias and evaluating graph-based mitigation. Journal of Software Engineering Research and Development, 14(1), 179–208. https://doi.org/10.5753/jserd.2026.7713
 [26] Moffat, A. (2024). User-oriented metrics for search engine deterministic sort orders. *Information Processing & Management*, *61*(1), 103547. https://doi.org/10.1016/j.ipm.2023.103547
 [27] Xiang, A. (2026). Diagnosing the bias iceberg in large language models: A three-level framework of explicit, evaluative, and implicit gender bias. *Information Processing & Management*, *63*(3), 104554. https://doi.org/10.1016/j.ipm.2025.104554
 [28] Wang, D., Tsang, S. J., & Zhou, Y. (2026). Performance unfairness of large language models in cross-language fact-checking. *Information Processing & Management*, *63*(4), 104616. https://doi.org/10.1016/j.ipm.2026.104616
