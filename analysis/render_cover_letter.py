@@ -26,7 +26,7 @@ DOCX = os.path.join(PAPER, 'cover_letter.docx')
 TXT = os.path.join(PAPER, 'cover_letter.txt')
 
 # claims that must survive into every form
-CHECKS = ['resubmitting', 'This is a revision', '17,222', '37 per cent', '14,385',
+CHECKS = ['resubmitting', 'This is a revision', '17,450', '36 per cent', '14,613',
           'Response to the Editor', 'double anonymized', 'Research objectives', 'Section 3, Data']
 
 
@@ -113,8 +113,20 @@ def to_docx(md, path):
             i += 1
             continue
         if re.match(r'^[-*] ', s):
-            add(doc, s[2:], style='List Bullet')
+            # A bullet item may be written across several lines, as every item in this letter is. Taking only
+            # the first line left the rest as a paragraph of its own, and split one item through the middle of
+            # a bold run so the asterisks printed literally.
+            block = [s[2:]]
             i += 1
+            while i < len(lines):
+                nxt = lines[i].strip()
+                if (not nxt or nxt == '---' or nxt.startswith('#') or nxt.startswith('|')
+                        or nxt.startswith('>') or re.match(r'^[-*] ', nxt)
+                        or re.match(r'^\d+\. ', nxt)):
+                    break
+                block.append(nxt)
+                i += 1
+            add(doc, ' '.join(block), style='List Bullet')
             continue
         if s.startswith('|'):
             block = []
