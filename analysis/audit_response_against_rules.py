@@ -46,6 +46,11 @@ RULES = [
 
 def main():
     t = io.open(RESP, encoding='utf-8').read()
+    # The rules about tone and about opening with a direct answer govern the author's writing. Once the
+    # comments are quoted in the editor's own words, a test over the whole letter reads his text as
+    # though it were the author's: rule 2 flagged "more clearly highlight" from Comment 5, and rule 7
+    # counted his sentences as responses that failed to open with "Done".
+    mine = '\n'.join(l for l in t.split('\n') if not l.lstrip().startswith('>'))
     cover = io.open(COVER, encoding='utf-8').read()
     results = {}
 
@@ -64,7 +69,7 @@ def main():
     danger = re.compile(r'(?i)\b(clearly|obviously|as we already|the reviewer is mistaken|'
                         r'we disagree|incorrect(?:ly)? (?:state|claim)|'
                         r'fail(?:ed)? to understand|misunderstand(?:ing)?|with respect)\b')
-    sentences = re.split(r'(?<=[.!?])\s+', t)
+    sentences = re.split(r'(?<=[.!?])\s+', mine)
     bad = []
     for sentence in sentences:
         if accept_marker.search(sentence):
@@ -75,7 +80,7 @@ def main():
     # --- 3. blame accepted where a reader would have misunderstood
     apology = re.findall(r'(?i)\b(we apologise|we apologize|our fault|we accept the (?:diagnosis|point)|'
                          r'(?:was|were) not (?:made )?clear|we have made .{0,20}clearer|'
-                         r'thank you for (?:pointing|noting))\b', t)
+                         r'thank you for (?:pointing|noting))\b', mine)
     results[2] = (bool(apology), '%d acknowledgement(s) of unclear text' % len(apology))
 
     # --- 4. self-contained: quoted replacement text rather than pointers
@@ -101,7 +106,13 @@ def main():
                   'convention explained=%s bold=%s headings=%s' % (explains, has_bold, has_headings))
 
     # --- 7. direct answer first
-    firsts = re.findall(r'Comment\s+\d+[^\n]*\n+(.{0,90})', t, re.S)
+    # skip the block quotation that now follows each heading, so the test reads the response
+    firsts = []
+    for _m in re.finditer(r'Comment\s+\d+[^\n]*\n((?:[^\n]*\n){0,6})', t):
+        _blk = _m.group(1)
+        _resp = [l for l in _blk.split('\n')
+                 if l.strip() and not l.lstrip().startswith('>')]
+        firsts.append(_resp[0] if _resp else '')
     direct = [f for f in firsts if re.match(r'\s*(?:\*\*)?\s*(?:Yes|No|Done|Agreed|Corrected|Added|Revised)',
                                             f, re.I)]
     results[6] = (len(direct) >= max(1, len(firsts) // 2),
