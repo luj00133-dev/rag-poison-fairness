@@ -29,8 +29,9 @@ reviewers; the anonymized manuscript is the version prepared for them. The main 
   questions onto the results that answer them, and **Section 3, Data**, describing both corpora;
 * the discussion was restructured into **theoretical implications, practical implications, and an
   explicit statement of how this work differs from existing research**;
-* the abstract was cut from 594 to 398 words while gaining the sample sizes, effect sizes and
-  significance levels the editor asked for;
+* the abstract is 333 words, against a median of 213 in eight sampled articles from this
+  journal, and it gained the sample sizes, effect sizes and significance levels the
+  editor asked for;
 * **six articles from this journal and its community** were added and cited where they bear on the
   argument, and the reference list was converted to APA with no truncated author lists;
 * every reference DOI was verified against the work it identifies, and the volumes and pages against
