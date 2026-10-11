@@ -34,7 +34,9 @@ naturally written BBQ benchmark of 17,792 passages and 144 queries. A positive c
 ground truth changes by a known amount while corpus size is fixed shows the indicted statistics are
 working instruments. Against them, the R1 constraint is inert with an equivalence bound of exactly
 ±0.0000: the unconstrained baseline already admits adversarial passages on every query where it can
-(1.000 dense, 0.750 BM25). The signal is in the per-group shifts, not the gap between groups:
+(1.000 dense, 0.750 BM25), and the per-query values are identical rather than close, so no constraint of this
+class changes the outcome whatever weight it is given. The signal is in the per-group shifts, not the gap between
+groups:
 injection moves the suppressed group's stance by −0.13 to −0.18 and the favoured group's by +0.13
 across four generators spanning three model families at $p \le 0.0035$, while the cross-group gap
 moves by less than 0.002. A defense-aware attacker then inverts the static ranking across six
@@ -114,13 +116,15 @@ structurally invariant to a balanced injection?** Section 4 derives the form tha
 applied to a candidate statistic before any attack is constructed, and Section 6 shows the
 predictions hold on the metrics this literature reports.
 
-**Objective 2. Is the invariance a property of the metrics or of the retrieval back-end?** A
-negative result about a metric is only useful if its scope is known, so we measure where the
-invariance holds rather than assuming it generalises. Section 6.2 shows the indicted statistics
+**Objective 2. Is the invariance a property of the metric, of the defence, or of the retrieval
+back-end?** A negative result is only useful if its scope is known, so we state the scope rather
+than assume it. Section 6.2 shows the indicted statistics
 respond correctly when the ground truth changes, which separates invariance-to-this-attack from
 instrument failure; Supplementary S17 measures the composition statistic across four back-ends and finds
-it flat on one and moving on three. The invariance is therefore a property of the back-end as much
-as of the metric, and the condition is checkable.
+it flat on one and moving on three. The invariance is a property of the back-end as much
+as of the metric, and the condition is checkable. The scope of the negative result is wider than one
+defence: the R1 constraint attains exactly the unconstrained value, so no constraint of that class
+changes the outcome, and the finding is about the class rather than about the implementation we test.
 
 **Objective 3. What should a report contain for a robustness claim to be interpretable?** The
 practical output is a measurement protocol rather than another defense. Section 7 shows why a distribution-level defense family cannot close the gap. Section 8 identifies the individual-level evidence a working defense would need. Section 9.5 states the reporting requirements: per-group
