@@ -1,6 +1,5 @@
 ---
-title: "Adversarially Invariant Fairness Statistics"
-subtitle: "Why Aggregate Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning"
+title: "Adversarially Invariant Fairness Statistics: Why Aggregate Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning"
 ---
 
 <!-- SUBMISSION ARTIFACT, entered in the journal submission system, not typeset into the manuscript.

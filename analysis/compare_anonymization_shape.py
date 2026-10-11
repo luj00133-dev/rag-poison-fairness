@@ -87,6 +87,28 @@ def main():
     if 'github.com' not in ta:
         problems.append('the named file lost the repository URL')
 
+    # Counts and styles matched while the anonymized file carried ten VML rule shapes the named one did not,
+    # and a title split at its colon. Neither is a count or a style, so neither was compared.
+    import zipfile as _zf
+    print()
+    print('=== the title block and the rule ===')
+    _shapes = {}
+    for _label, _p in (('named', NAMED), ('anonymized', ANON)):
+        with _zf.ZipFile(_p) as _z:
+            _x = _z.read('word/document.xml').decode('utf-8', 'replace')
+        _shapes[_label] = _x.count('o:hr="t"')
+    print('  horizontal rule shapes: named %d, anonymized %d' % (_shapes['named'], _shapes['anonymized']))
+    if _shapes['named'] != _shapes['anonymized']:
+        problems.append('rule shapes differ: %d vs %d' % (_shapes['named'], _shapes['anonymized']))
+    _titles = {}
+    for _label, _p in (('named', NAMED), ('anonymized', ANON)):
+        _d = docx.Document(_p)
+        _titles[_label] = [(x.style.name, x.text[:44]) for x in _d.paragraphs[:3] if x.text.strip()]
+    for _label in ('named', 'anonymized'):
+        print('  %-11s %s' % (_label, _titles[_label]))
+    if _titles['named'] != _titles['anonymized']:
+        problems.append('the two documents open differently')
+
     print()
     print('=== placeholders left behind ===')
     import re

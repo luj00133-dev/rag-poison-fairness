@@ -55,9 +55,11 @@ def with_title_block(md, title):
     The named build does this; the anonymized build did not, so its title rendered as an H1 and its subtitle
     was lost with the title line that carries it.
     """
-    parts = title.split(':', 1)
-    main = parts[0].strip()
-    sub = parts[1].strip() if len(parts) > 1 else ''
+    # The title is set in full. This function split it at its first colon, which turned one
+    # declarative title into a short title and a subtitle, moving the paper's claim into smaller
+    # type below the title. The named build had the same fault and both are now corrected.
+    main = title.strip()
+    sub = ''
     block = '---\ntitle: "%s"\n' % main
     if sub:
         block += 'subtitle: "%s"\n' % sub
@@ -191,6 +193,32 @@ def keep_table_captions_with_tables(path):
     return added
 
 
+
+def remove_title_rule(path):
+    """Drop the horizontal rule pandoc draws beneath the title block.
+
+    Pandoc emits it as an inline VML rectangle, so a search for a paragraph border finds nothing and reports
+    zero while the line stays on the page. The count is returned so a build can show what it found, because a
+    zero here once meant the search was wrong rather than that the rule was absent.
+    """
+    import re as _re
+    import zipfile as _zip
+    with _zip.ZipFile(path) as z:
+        xml = z.read('word/document.xml').decode('utf-8')
+        others = {n: z.read(n) for n in z.namelist() if n != 'word/document.xml'}
+    borders = xml.count('<w:pBdr>')
+    xml = _re.sub(r'<w:pBdr>.*?</w:pBdr>', '', xml, flags=_re.S)
+    hr = _re.compile(r'<w:p\b(?:(?!</w:p>).)*?o:hr="t"(?:(?!</w:p>).)*?</w:p>', _re.S)
+    rules = len(hr.findall(xml))
+    xml = hr.sub('', xml)
+    if borders or rules:
+        with _zip.ZipFile(path, 'w', _zip.ZIP_DEFLATED) as z:
+            z.writestr('word/document.xml', xml)
+            for n, data in others.items():
+                z.writestr(n, data)
+    return borders, rules
+
+
 def main():
     assert_writable(os.path.join(OUTDIR, "manuscript_anonymized.docx"))
     ok, md = make_anonymized_markdown()
@@ -232,6 +260,8 @@ def main():
     import fix_table_widths
     fix_table_widths.apply_to(out)
     n_caps = keep_table_captions_with_tables(out)
+    n_b, n_r = remove_title_rule(out)
+    print('   title rules removed %d border(s), %d rule shape(s)' % (n_b, n_r))
     print('   captions kept with tables %d' % n_caps)
     print('wrote %s (%d bytes)' % (out, os.path.getsize(out)))
 

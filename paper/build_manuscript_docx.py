@@ -173,9 +173,12 @@ def with_title_block(md, title, subtitle):
     subtitle was gone entirely. The IP&M template has a Title style at 18 point and an Author style at
     12 point, so this restores the block in the form pandoc turns into those styles.
     """
-    parts = title.split(':', 1)
-    main = parts[0].strip()
-    sub = subtitle or (parts[1].strip() if len(parts) > 1 else '')
+    # The title is set in full. An earlier version split it at its first colon, which turned one
+    # declarative title into a short title and a subtitle, moving the paper's actual claim into
+    # smaller type below the title. A subtitle is taken from the argument, not guessed from
+    # punctuation.
+    main = title.strip()
+    sub = subtitle.strip() if subtitle else ''
     block = '---\ntitle: "%s"\n' % main
     if sub:
         block += 'subtitle: "%s"\n' % sub
