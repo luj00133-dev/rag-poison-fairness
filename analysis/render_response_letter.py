@@ -134,8 +134,36 @@ def md_to_docx(md, path):
         if s == '---':
             i += 1
             continue
-        add_formatted(doc, s)
+        if s.startswith('>'):
+            # A block quotation: the Editor's own words. Its lines are joined and the marker removed, and
+            # the paragraph is indented and italicised so it is distinguishable from the response. The
+            # renderer had no handling for this, so ten comments printed with a literal ">" in front of them.
+            block = []
+            while i < len(lines) and lines[i].strip().startswith('>'):
+                block.append(re.sub(r'^\s*>\s?', '', lines[i].strip()))
+                i += 1
+            text = ' '.join(block)
+            text = re.sub(r'\*\*(.+?)\*\*', r'\1', text)
+            text = re.sub(r'^\*(.+)\*$', r'\1', text.strip())
+            para = doc.add_paragraph()
+            para.paragraph_format.left_indent = Pt(22)
+            para.paragraph_format.space_after = Pt(8)
+            run = para.add_run(text)
+            run.italic = True
+            run.font.size = Pt(10)
+            continue
+        # A paragraph accumulates its wrapped lines. Markdown soft-wraps prose across several lines and
+        # pandoc joins them; making each line its own paragraph split the letter at every wrap point.
+        block = [s]
         i += 1
+        while i < len(lines):
+            nxt = lines[i].strip()
+            if (not nxt or nxt.startswith('#') or nxt.startswith('|') or nxt.startswith('>')
+                    or nxt.startswith('- ') or re.match(r'^\d+\. ', nxt) or nxt == '---'):
+                break
+            block.append(nxt)
+            i += 1
+        add_formatted(doc, ' '.join(block))
     doc.save(path)
 
 

@@ -23,7 +23,7 @@ the heading is the point raised, bold text is the change and its location, and i
 new manuscript text.
 
 
-**Summary.** All ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,447, a reduction of 36 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
+**Summary.** All ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,450, a reduction of 36 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
 surfaced are described under Comment 6.
 
 ---
@@ -225,7 +225,7 @@ reasons given. We would welcome specific passages from the editor or referees if
 > *The manuscript is WAY too long; please shorten it.*
 
 
-**Largely done: 27,140 words to 17,447, a 36 per cent reduction, with no finding removed.**
+**Largely done: 27,140 words to 17,450, a 36 per cent reduction, with no finding removed.**
 
 We measured what IP&M publishes before setting a target, by sampling twelve recent articles from the
 journal by ISSN and counting each the same way.
@@ -233,7 +233,7 @@ journal by ISSN and counting each the same way.
 | | Body words | Total words |
 |---|---|---|
 | IP&M sample (n = 12) | min 6,383 · median 8,940 · max 14,663 | min 7,604 · median 10,864 · max 16,567 |
-| This manuscript | 14,610 | 17,447 |
+| This manuscript | 14,613 | 17,450 |
 
 So the body is above the sample median and within the sample's range. We state that plainly rather
 than claiming to have reached the median, which would require removing measurements rather than words.

@@ -30,6 +30,7 @@ CHECKS = [
     'measure_sections.py',
     'verify_table_borders.py',
     'diagnose_heading_spacing.py',
+    'check_paragraph_shape.py',
 ]
 
 # wording that indicates a problem in a script's own output

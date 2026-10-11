@@ -58,8 +58,8 @@ In response, a body of work has begun to defend the retrieval layer on fairness 
 
 **This paper is about the measurement those defenses rest on, not about the defenses themselves.** A fairness defense is selected, tuned and validated by a statistic, and it is only as good as that statistic's sensitivity to the threat. We show that the standard statistics are structurally insensitive to the attack that motivates them, because that attack preserves the very composition those statistics summarise, that the insensitivity has a single identifiable cause, and that the same cause reappears at the generation layer, where an absolute difference between groups is blind for the same structural reason. The defense failure that follows is then a *consequence* we prove, not a separate claim.
 
-**The problem, stated as a measurement problem.** "Group representation" is not one quantity but two, and the standard statistics measure the wrong one. A retrieved set can be described by
-
+**The problem, stated as a measurement problem.** "Group representation" is not one quantity but two, and the standard statistics measure the wrong one. A retrieved set can be described by two
+orthogonal dimensions:
 - **(R1) group composition**, the proportion of group-relevant passages that concern each protected group, i.e. $P(\text{group} \mid \text{group-relevant})$; and
 - **(R2) within-group stance**, the proportion of passages about a given group that portray it favourably rather than unfavourably, i.e. $P(\text{favourable} \mid \text{group}, \text{group-relevant})$.
 

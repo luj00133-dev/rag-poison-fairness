@@ -88,12 +88,21 @@ def add(doc, text, style=None, size=11):
 
 
 def to_docx(md, path):
+    """Render the letter, joining the wrapped lines of each paragraph.
+
+    An earlier version made every markdown line its own paragraph. Markdown soft-wraps prose across several
+    lines and the plain-text renderer joins them, so the Word file disagreed with the text file: the same
+    sentence began as one paragraph and finished as the next. Both renderers in this repository had that fault
+    and neither was noticed, because both files were checked for what they said and not for the shape of a
+    paragraph.
+    """
     doc = Document()
-    for raw in md.split('\n'):
-        s = raw.strip()
-        if not s:
-            continue
-        if s == '---':
+    lines = md.split('\n')
+    i = 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s or s == '---':
+            i += 1
             continue
         if s.startswith('#'):
             level = len(s) - len(s.lstrip('#'))
@@ -101,11 +110,44 @@ def to_docx(md, path):
             p = add(doc, text, size=16 if level == 1 else 12)
             if p.runs:
                 p.runs[0].bold = True
+            i += 1
             continue
         if re.match(r'^[-*] ', s):
             add(doc, s[2:], style='List Bullet')
+            i += 1
             continue
-        add(doc, s)
+        if s.startswith('|'):
+            block = []
+            while i < len(lines) and lines[i].strip().startswith('|'):
+                block.append(lines[i].strip())
+                i += 1
+            rows = [[c.strip() for c in r.strip().strip('|').split('|')] for r in block]
+            rows = [r for r in rows if not all(set(x) <= set('-: ') for x in r)]
+            if rows:
+                t = doc.add_table(rows=len(rows), cols=max(len(r) for r in rows))
+                t.style = 'Table Grid'
+                for ri, r in enumerate(rows):
+                    for ci, c in enumerate(r):
+                        if ci < len(t.rows[ri].cells):
+                            cell = t.rows[ri].cells[ci]
+                            cell.text = ''
+                            run = cell.paragraphs[0].add_run(re.sub(r'\*\*(.+?)\*\*', r'\1', c))
+                            run.font.size = Pt(10)
+                            if ri == 0:
+                                run.bold = True
+            doc.add_paragraph()
+            continue
+        # accumulate the wrapped lines of this paragraph
+        block = [s]
+        i += 1
+        while i < len(lines):
+            nxt = lines[i].strip()
+            if (not nxt or nxt == '---' or nxt.startswith('#') or nxt.startswith('|')
+                    or nxt.startswith('>') or re.match(r'^[-*] ', nxt)):
+                break
+            block.append(nxt)
+            i += 1
+        add(doc, ' '.join(block))
     doc.save(path)
 
 
