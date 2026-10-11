@@ -20,7 +20,7 @@ Editor", and that the manuscript not be needed to see what was done. The three e
 the heading is the point raised, bold text is the change and its location, and indented or tabular text is the
 new manuscript text.
 
-Summary. All ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,511, a reduction of 35 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
+Summary. All ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,433, a reduction of 36 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
 surfaced are described under Comment 6.
 
 ---
@@ -214,7 +214,7 @@ COMMENT 7. THE MANUSCRIPT IS FAR TOO LONG
 
 > The manuscript is WAY too long; please shorten it.
 
-Largely done: 27,140 words to 17,511, a 35 per cent reduction, with no finding removed.
+Largely done: 27,140 words to 17,433, a 36 per cent reduction, with no finding removed.
 
 We measured what IP&M publishes before setting a target, by sampling twelve recent articles from the
 journal by ISSN and counting each the same way.
@@ -222,7 +222,7 @@ journal by ISSN and counting each the same way.
                           Body words                             Total words
     --------------------  -------------------------------------  --------------------------------------
     IP&M sample (n = 12)  min 6,383 · median 8,940 · max 14,663  min 7,604 · median 10,864 · max 16,567
-    This manuscript       14,651                                 17,511
+    This manuscript       14,573                                 17,433
 
 So the body is above the sample median and within the sample's range. We state that plainly rather
 than claiming to have reached the median, which would require removing measurements rather than words.
@@ -349,7 +349,7 @@ TWO THINGS WE WOULD LIKE YOUR GUIDANCE ON
   1. **The highlights specification conflict** described under Comment 1: 15 to 30 words against an
 85-character cap. Both versions are prepared.
 
-  2. **The residual length** described under Comment 7: a body of 14,651 words against a sample median of
+  2. **The residual length** described under Comment 7: a body of 14,573 words against a sample median of
 8,940 and a sample maximum of 14,663. We believe the length is a consequence of the coverage the
 paper reports, and that reaching the median would require removing results rather than words. If you
 judge otherwise, we will act on your preference, and we would rather ask than decide for you.
