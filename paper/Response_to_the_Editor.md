@@ -14,7 +14,20 @@ manuscript, and the numbers that make it checkable, so that the changes can be v
 reading the manuscript alongside this letter. Where an item is not complete, it says so and gives the
 reason. One is in that category, and we would rather name it than let you find it.
 
-**Summary.** All ten comments are implemented. The manuscript has been reduced from 27,140 words to 16,999, a reduction of 37 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
+**How the comments are reproduced.** The headings below are my own summaries of the ten points in the decision
+letter, not quotations from it, because the letter is not reproduced here and I will not put words in quotation
+marks that the Editor did not write. Each heading names the point it answers. Within each response, **bold** marks
+what was changed and where, plain text gives the reasoning, and quoted or tabulated text is the changed manuscript
+text itself, so that a change can be checked without opening the manuscript. If a verbatim copy of the letter
+would be more useful, the editorial office can send it and I will interleave the responses into it.
+
+**On typography.** The Editor's letter asked that the response be detailed and titled as "Response to the
+Editor", and that the manuscript not be needed to see what was done. The three elements are therefore set apart:
+the heading is the point raised, bold text is the change and its location, and indented or tabular text is the
+new manuscript text.
+
+
+**Summary.** All ten comments are implemented. The manuscript has been reduced from 27,140 words to 17,422, a reduction of 36 per cent, with no finding removed and no result deleted. The copy editing is complete, and the four defects it
 surfaced are described under Comment 6.
 
 ---
@@ -131,6 +144,12 @@ as the comment asks:
 
 ## Comment 6. Thorough copy editing; accessible to non-native English speakers
 
+**We accept the diagnosis.** The comment is that the manuscript needed thorough copy editing because its authors
+are not native English speakers, and that is a fair judgement on the prose rather than a misunderstanding on the
+reader's part. The revision therefore treats clarity as a substantive matter rather than a polish applied at the
+end, and the measurements under Comment 6 report what changed in the writing itself.
+
+
 **Done.** The pass was made in two stages, and the second is the one that matters.
 
 **Sentence length, measured after three failed attempts.** The comment's reason is that many IP&M
@@ -189,7 +208,7 @@ reasons given. We would welcome specific passages from the editor or referees if
 
 ## Comment 7. The manuscript is far too long
 
-**Largely done: 27,140 words to 16,999 a 40 per cent reduction, with no finding removed.**
+**Largely done: 27,140 words to 17,422, a 36 per cent reduction, with no finding removed.**
 
 We measured what IP&M publishes before setting a target, by sampling twelve recent articles from the
 journal by ISSN and counting each the same way.
@@ -237,6 +256,9 @@ unacceptable.
 ---
 
 ## Comment 8. References must tie the work into the information science and computing communities
+
+**Work done for this response that is not in the manuscript.** Twelve recent articles of this journal were downloaded and measured to answer Comment 7 with evidence rather than an opinion, and six of them were read in full before being cited under Comment 8. Both are reported here because the manuscript has no place for them.
+
 
 **Done. Six IP&M articles were added, each read before it was cited, and each placed where it bears on
 the argument.**
@@ -316,7 +338,7 @@ addresses the body rather than the appendices alone.
 1. **The highlights specification conflict** described under Comment 1: 15 to 30 words against an
    85-character cap. Both versions are prepared.
 
-2. **The residual length** described under Comment 7: a body of 14,581 words against a sample median of
+2. **The residual length** described under Comment 7: a body of 14,585 words against a sample median of
    8,940 and a sample maximum of 14,663. We believe the length is a consequence of the coverage the
    paper reports, and that reaching the median would require removing results rather than words. If you
    judge otherwise, we will act on your preference, and we would rather ask than decide for you.
