@@ -88,8 +88,8 @@ def main():
             # since it is not an exempt file type, so what has to be verified is that the routing instruction
             # exists and says so. The check passes on the instruction and fails if the instruction is removed.
             guide = io.open(os.path.join(PAPER, 'WHAT_TO_UPLOAD.md'), encoding='utf-8').read()
-            routing_ok = ('Response to the Editor: do not upload it as a file' in guide
-                          and 'Paste its text into the submission system' in guide)
+            routing_ok = ('Response to the Editor: where it goes, and at which step' in guide
+                          and 'Type or paste the response into that box' in guide)
             status = ('routing instruction present' if routing_ok
                       else '*** NAMES THE AUTHOR AND NO ROUTING INSTRUCTION ***')
             print('  %-30s %s' % (name, status))
