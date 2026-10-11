@@ -28,10 +28,49 @@ PAPER = os.path.join(ROOT, 'paper')
 # spaced, the heading spacing, and the bordered Table style. Without it the anonymized file loses all
 # of those, which is how it came to have fifteen tables with no borders while the main file had them.
 REFERENCE = os.path.join(PAPER, '_ipm_reference.docx')
+TITLE = ('Adversarially Invariant Fairness Statistics: '
+         'Why Aggregate Retrieval-Fairness Metrics Cannot Detect Pairwise Poisoning')
 OUTDIR = os.path.join(PAPER, 'anonymized')
 sys.path.insert(0, PAPER)
 
 import make_docx  # noqa: E402  the project's own renderer, so the build matches the main DOCX
+
+
+def strip_front_matter(md):
+    """Remove the submission artefacts. Identical to the named build's, and it must stay so.
+
+    These lines are notes to the author about where to submit and what to paste into the submission system.
+    They belong in neither manuscript, and in the anonymized one they also print "[anonymized]" placeholders
+    where the author's details were.
+    """
+    md = re.sub(r'^<!--.*?-->\s*', '', md, flags=re.S)
+    md = re.sub(r'^\*\*(Author|Affiliation|Corresponding author|Target venue)\*\*.*$', '',
+                md, flags=re.M)
+    return md
+
+
+def with_title_block(md, title):
+    """Turn the title line into pandoc metadata, so it renders as Title rather than as a section heading.
+
+    The named build does this; the anonymized build did not, so its title rendered as an H1 and its subtitle
+    was lost with the title line that carries it.
+    """
+    parts = title.split(':', 1)
+    main = parts[0].strip()
+    sub = parts[1].strip() if len(parts) > 1 else ''
+    block = '---\ntitle: "%s"\n' % main
+    if sub:
+        block += 'subtitle: "%s"\n' % sub
+    block += '---\n\n'
+    kept, started = [], False
+    for line in md.split('\n'):
+        if not started and line.startswith('#') and 'Adversarially Invariant Fairness Statistics' in line:
+            started = True
+            continue
+        if started and line.startswith('#'):
+            started = False
+        kept.append(line)
+    return block + '\n'.join(kept).lstrip('\n')
 
 
 def make_anonymized_markdown():
@@ -41,8 +80,18 @@ def make_anonymized_markdown():
     before = text
 
     # 1. the repository URL, which carries the username
-    text = re.sub(r'\*\*https://github\.com/[^*]+\*\*', '**[anonymized repository]**', text)
-    text = re.sub(r'https://github\.com/[A-Za-z0-9_./-]+', '[anonymized repository]', text)
+    # The availability statement says what is true in this version, rather than leaving a bracket where the
+    # URL was. A placeholder such as [anonymized repository] reads as an unfilled slot, which is worse than
+    # the deliberate withholding it was standing in for.
+    text = re.sub(
+        r'The implementation, configuration files, and the scripts that regenerate every number in '
+        r'\u00a76 are released at \*\*https://github\.com/[^*]+\*\*\.',
+        'The implementation, configuration files, and the scripts that regenerate every number in '
+        '\u00a76 are released with this work. The location is withheld from this copy for anonymous '
+        'review and is named in the final version.',
+        text)
+    text = re.sub(r'\*\*https://github\.com/[^*]+\*\*', 'the released repository', text)
+    text = re.sub(r'https://github\.com/[A-Za-z0-9_./-]+', 'the released repository', text)
 
     # 2. identifying front matter
     text = re.sub(r'^\*\*Author\*\*:.*$', '**Author**: [anonymized]', text, flags=re.M)
@@ -57,6 +106,11 @@ def make_anonymized_markdown():
                   'camera-ready version.', text, flags=re.S)
 
     os.makedirs(OUTDIR, exist_ok=True)
+    # the same front-matter pipeline as the named build, so the two documents differ only in
+    # the strings that name the author and the repository
+    text = strip_front_matter(text)
+    text = with_title_block(text, TITLE)
+
     out = os.path.join(OUTDIR, 'manuscript_anonymized.md')
     io.open(out, 'w', encoding='utf-8', newline='\n').write(text)
 

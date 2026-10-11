@@ -125,6 +125,26 @@ def main():
         mt = docx_text(man)
         check('named file carries the repository URL', 'github.com' in mt)
 
+    # A structural comparison, because an identifier search passes while a substituted document keeps
+    # the shape of the substitution. Both defects in this area were found by comparing the two builds,
+    # not by looking for names.
+    print()
+    print('=== 4b. the two builds have the same shape ===')
+    try:
+        import docx as _docx
+        _dn = _docx.Document(man)
+        _da = _docx.Document(anon)
+        for _k, _f in (('tables', lambda d: len(d.tables)),
+                       ('figures', lambda d: len(d.inline_shapes)),
+                       ('paragraphs', lambda d: len([p for p in d.paragraphs if p.text.strip()]))):
+            _a, _b = _f(_dn), _f(_da)
+            check('%s match' % _k, _a == _b, '%s vs %s' % (_a, _b))
+        _sn = [p.style.name for p in _dn.paragraphs if p.text.strip()][:2]
+        _sa = [p.style.name for p in _da.paragraphs if p.text.strip()][:2]
+        check('the two open with the same styles', _sn == _sa, str(_sa))
+    except Exception as _e:
+        check('structural comparison ran', False, str(_e)[:60])
+
     print()
     print('=== 5. the LaTeX version agrees ===')
     tex = os.path.join(PAPER, 'latex', 'paperA_R1R2.tex')
