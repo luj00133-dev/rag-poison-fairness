@@ -109,7 +109,17 @@ def main():
     for d in dirs:
         n = sum(len(f) for _r, _d, f in os.walk(os.path.join(STAGE, d)))
         lines.append('  %-34s %d files' % (d, n))
-    lines += [
+    # Two archives, because one of them is read by reviewers.
+    #
+    # The Repository section is added here, once per archive, because the two differ in it. It used to be
+    # appended above as well, which put two Repository sections in the README of both files.
+    #
+    # The journal reviews double anonymized and its guidelines put every file except the title page, the cover
+    # letter and the LaTeX source in front of the reviewers. The repository URL carries the author's account
+    # name, which matches the address on the title page, so naming it in this README disclosed the author to
+    # every reviewer who opened the archive. The manuscript was anonymised and this was not, which is the kind
+    # of omission a per-file check finds and a general intention does not.
+    named = list(lines) + [
         '',
         'Repository',
         '----------',
@@ -118,23 +128,38 @@ def main():
         'https://github.com/luj00133-dev/rag-poison-fairness',
         '',
     ]
-    io.open(os.path.join(STAGE, 'README_SUPPLEMENTARY.txt'), 'w', encoding='utf-8',
-            newline='\n').write('\n'.join(lines))
+    withheld = list(lines) + [
+        '',
+        'Repository',
+        '----------',
+        '',
+        'The implementation and the scripts that regenerate these files are released with',
+        'this work. The location is withheld from this copy for anonymous review and is',
+        'named in the final version. The manuscript states what the code contains and the',
+        'environment it runs in.',
+        '',
+    ]
+    readme = os.path.join(STAGE, 'README_SUPPLEMENTARY.txt')
+    out_anon = ZIP.replace('.zip', '_anonymized.zip')
+    for out, body in ((ZIP, named), (out_anon, withheld)):
+        io.open(readme, 'w', encoding='utf-8', newline='\n').write('\n'.join(body))
+        with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+            for root, _dirs, files in os.walk(STAGE):
+                for f in sorted(files):
+                    full = os.path.join(root, f)
+                    z.write(full, os.path.relpath(full, STAGE))
 
-    # repackage
-    out = ZIP
-    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-        for root, _dirs, files in os.walk(STAGE):
-            for f in sorted(files):
-                full = os.path.join(root, f)
-                z.write(full, os.path.relpath(full, STAGE))
     print()
-    print('wrote %s (%.1f MB)' % (out, os.path.getsize(out) / 1e6))
-    with zipfile.ZipFile(out) as z:
-        names = z.namelist()
-        print('  entries: %d' % len(names))
-        for want in [n for n, _ in SECTIONS]:
-            print('    %-34s %s' % (want, 'present' if want in names else 'ABSENT'))
+    for out in (ZIP, out_anon):
+        with zipfile.ZipFile(out) as z:
+            names = z.namelist()
+            txt = z.read('README_SUPPLEMENTARY.txt').decode('utf-8', 'replace')
+        print('wrote %s (%.1f MB, %d entries)' % (os.path.basename(out), os.path.getsize(out) / 1e6,
+                                                  len(names)))
+        print('    repository URL present: %s' % ('yes' if 'github.com' in txt else 'no'))
+        missing = [w for w, _ in SECTIONS if w not in names]
+        if missing:
+            print('    ABSENT: %s' % missing)
     shutil.rmtree(STAGE)
     return 0
 

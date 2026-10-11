@@ -57,15 +57,16 @@ I raise this in the letter rather than letting a reviewer find it because it is,
 
 I have also stated the framework's power bound plainly. The per-group statistic is a batch average, so its precision depends on the number of independent strata rather than on sample size; on a corpus whose queries instantiate a small template set, adding queries repeats the same texts. Section 8.1 records this with the measurement that exposed it.
 
-ONE QUESTION ABOUT THE REVIEW MODEL
+PREPARATION FOR DOUBLE ANONYMIZED REVIEW
 
-I have submitted the named version of the manuscript, with the author's name, affiliation and the code
-repository URL present, on the assumption that the journal reviews single anonymized. The author guide does
-not state which model is used and the decision letter does not mention it, so I would be grateful if the
-editorial office could confirm. An anonymized version was prepared as well, in which the repository URL is
-withdrawn and the statement says the repository will be named in the final version; if the journal reviews
-double anonymized, please use that file instead and I will supply the repository privately for the reviewers.
-The code is otherwise unreachable during review, which is the reason for asking rather than choosing silently.
+The submission is prepared for the double anonymized review this journal uses. The manuscript carries no author
+names, affiliations or repository location, the supplementary archive is provided in a form that withholds the
+repository, and the code is otherwise described in the manuscript so that the results can be read without it. The
+named title page and this letter carry the author details and are not sent to reviewers.
+
+If the editor would prefer the reviewers to have the repository during review, I will provide the location
+directly and can make a read-only copy available; the results rest on that code, and I would rather the reviewers
+could reach it than not.
 
 DECLARATIONS
 

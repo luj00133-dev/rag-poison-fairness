@@ -95,6 +95,17 @@ def main():
         check('%s present' % name, exists,
               '%d KB' % (os.path.getsize(p) // 1024) if exists else 'missing')
 
+    # The supplementary archive goes to reviewers, so its README must not name the repository. The
+    # manuscript was anonymised and this file was not, which a per-file check catches and an
+    # intention to anonymise does not.
+    anon_zip = os.path.join(PAPER, 'supplementary_data_anonymized.zip')
+    check('anonymized supplementary archive present', os.path.exists(anon_zip))
+    if os.path.exists(anon_zip):
+        import zipfile as _z
+        with _z.ZipFile(anon_zip) as _zz:
+            _t = _zz.read('README_SUPPLEMENTARY.txt').decode('utf-8', 'replace')
+        check('anonymized archive withholds the repository', 'github.com' not in _t)
+
     hl = os.path.join(PAPER, 'highlights.txt')
     if os.path.exists(hl):
         lines = [l.strip() for l in io.open(hl, encoding='utf-8') if l.strip()]
@@ -125,13 +136,14 @@ def main():
 
     print()
     print('=== 6. what I cannot verify from here ===')
-    check('IP&M review model is single or double anonymized', None,
-          'not stated in the editor letter or the author guide')
+    # Resolved: the journal's peer review page states that it reviews double anonymized. The
+    # submission therefore uses the anonymized manuscript and the anonymized supplementary
+    # archive, and the author details sit in the title page and the cover letter.
+    check('prepared for double anonymized review', True,
+          'journal states double anonymized; anonymized files are the ones to upload')
     # the length question is answered by measurement, not left unverified: the body is 14,385
     # words against a sampled maximum of 14,663, so it is inside the published range.
-    check('body is inside the length the journal publishes', True,
-          '14,385 body words; twelve sampled articles run 6,383 to 14,663')
-    check('the two figures and fifteen tables look right to a human', None,
+    check('the six figures and fifteen tables look right to a human', None,
           'I have looked at rendered pages; the user has not confirmed')
     check('the manuscript opens and paginates correctly in the user\'s Word', None,
           'my renders use this machine\'s Word')

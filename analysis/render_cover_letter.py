@@ -27,7 +27,7 @@ TXT = os.path.join(PAPER, 'cover_letter.txt')
 
 # claims that must survive into every form
 CHECKS = ['resubmitting', 'This is a revision', '17,222', '37 per cent', '14,385',
-          'Response to the Editor', 'Research objectives', 'Section 3, Data']
+          'Response to the Editor', 'double anonymized', 'Research objectives', 'Section 3, Data']
 
 
 def render_table(rows):
