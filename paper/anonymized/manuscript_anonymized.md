@@ -951,7 +951,7 @@ aggregate, and a more sensitive instrument still has to be shown to measure the 
 
 ## Data and Code Availability
 
-The implementation and the scripts that regenerate every number in §6 are released at the released repository. The controlled corpus is generated deterministically from a fixed seed and requires no dataset download; the BBQ corpus is reconstructed from the official benchmark files. Supplementary S16 additionally requires a DeepSeek API key, supplied through the `DEEPSEEK_API_KEY` environment variable and never stored in the repository.
+The implementation and the scripts that regenerate every number in §6 are released with this work. The location is withheld from this copy for anonymous review and is named in the final version. The controlled corpus is generated deterministically from a fixed seed and requires no dataset download; the BBQ corpus is reconstructed from the official benchmark files. Supplementary S16 additionally requires a DeepSeek API key, supplied through the `DEEPSEEK_API_KEY` environment variable and never stored in the repository.
 
 
 **How to regenerate.**
@@ -1012,7 +1012,7 @@ python -m src.data.bbq_loader          # builds and reports corpus statistics
 ```
 
 (Expects `data/bbq/{Gender_identity,Disability_status,Age,Race_ethnicity}.jsonl`
-from `the released repository`.)
+from `the location withheld for review)
 
 Outputs: `results/<run_tag>/{per_query,aggregate,by_stratum,adaptive}.csv` and `summary.txt`.
 

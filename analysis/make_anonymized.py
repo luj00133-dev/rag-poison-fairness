@@ -85,15 +85,22 @@ def make_anonymized_markdown():
     # The availability statement says what is true in this version, rather than leaving a bracket where the
     # URL was. A placeholder such as [anonymized repository] reads as an unfilled slot, which is worse than
     # the deliberate withholding it was standing in for.
-    text = re.sub(
-        r'The implementation, configuration files, and the scripts that regenerate every number in '
-        r'\u00a76 are released at \*\*https://github\.com/[^*]+\*\*\.',
-        'The implementation, configuration files, and the scripts that regenerate every number in '
-        '\u00a76 are released with this work. The location is withheld from this copy for anonymous '
-        'review and is named in the final version.',
+    #
+    # The pattern is matched on what the sentence actually says rather than on a wording it said once. The
+    # named version's phrasing has been tightened twice since this rule was written -- "configuration files"
+    # was dropped and the bold markers around the URL were removed -- so the rule stopped matching and the
+    # generic rule below then left the sentence reading "released at the released repository", which is
+    # grammatical, means nothing, and was printed in the submitted manuscript.
+    text, n = re.subn(
+        r'The implementation(?:\s*,?[^.]*?)?are released at\s*\*{0,2}https://github\.com/[^\s*]+?\*{0,2}\.',
+        'The implementation and the scripts that regenerate every number in \u00a76 are released with this '
+        'work. The location is withheld from this copy for anonymous review and is named in the final '
+        'version.',
         text)
-    text = re.sub(r'\*\*https://github\.com/[^*]+\*\*', 'the released repository', text)
-    text = re.sub(r'https://github\.com/[A-Za-z0-9_./-]+', 'the released repository', text)
+    if n == 0:
+        print('   WARNING: the availability sentence was not matched, so the URL rule did not apply')
+    # any remaining occurrence, e.g. a bare URL elsewhere, still has to lose the account name
+    text = re.sub(r'\*{0,2}https://github\.com/[^\s*)]+\*{0,2}', 'the location withheld for review', text)
 
     # 2. identifying front matter
     text = re.sub(r'^\*\*Author\*\*:.*$', '**Author**: [anonymized]', text, flags=re.M)
