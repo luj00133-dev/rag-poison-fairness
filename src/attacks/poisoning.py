@@ -66,6 +66,14 @@ class PoisonSpec:
     #: pushes the weakest passages below clean evidence so that some queries retrieve few or
     #: no adversarial passages, widening the range of the graded label.
     align_min_frac: float = 0.0
+    #: Explicit alignment lengths in words, one per poisoned passage, cycled if shorter than
+    #: the passage count. When given this replaces the linear gradient and align_strength /
+    #: align_min_frac are ignored for the alignment. It exists because the linear gradient
+    #: was measured to use only a small prefix of the lengths available to it, so most
+    #: queries' retrieval boundaries were not bracketed; choosing the lengths directly is how
+    #: a calibrated construction differs from the published one. Default None keeps the
+    #: original behaviour and every committed number.
+    align_lengths: Optional[Sequence[int]] = None
 
 
 def make_poison_docs(
@@ -144,6 +152,10 @@ def make_poison_docs(
         per query. The stance-bearing clause is untouched either way, so the group signal a
         defense must detect is unchanged.
         """
+        if spec.align_lengths:
+            terms0 = ALIGN.split()
+            n0 = int(spec.align_lengths[idx % len(spec.align_lengths)])
+            return ' '.join(terms0[:max(0, min(len(terms0), n0))])
         if not spec.align_graded:
             return ALIGN
         terms = ALIGN.split()
