@@ -1,67 +1,74 @@
-# The graded case exists on one encoder and on none of the others
+# The graded case is encoder- and corpus-dependent, and my earlier claim that it existed on one encoder was wrong
 
-THE MEASUREMENT
+THE CLAIM THIS REPLACES
 
-The object a per-group detector validation needs is an injected retrieval that is partial: some adversarial
-passages in the top-k and some not, with the group composition unchanged. Without it there is no graded label to
-validate against, and the aggregate is either untouched or saturated.
+`encoder_dependence_NOTE.md` reported, from three encoders, that the interleaved injection which a per-group detector
+validation needs occurs on gte-base "and on none of the others". Two more encoders refute that. The corrected
+measurement, five encoders on two corpora with the injection held fixed:
 
-Counting the injected passages in the top five, over the same corpus, the same 192 queries, the same questions and
-the same published injection (144 passages, linear alignment gradient at strength 0.25):
+    controlled corpus, 192 queries, 144 injected passages
+    encoder        injected count in top-5              drift 0   cells
+    gte-base       0:96  1:12  2:12  3:12  5:60         132       36
+    gte-large      0:84  2:12  4:12  5:84               108       24
+    e5-base-v2     0:192                                192        0
+    e5-large-v2    0:156  1:12  2:12  4:12              192       36
+    contriever     0:84  5:108                           84        0
 
-    encoder        injected count in top-5          queries with drift 0    cells
-    gte-base       0:96  1:12  2:12  3:12  5:60     132 of 192              36
-    e5-base-v2     0:192                            192 of 192              0
-    contriever     0:84  5:108                      84 of 192               0
+    BBQ, 144 distinct questions, 356 injected passages
+    encoder        injected count in top-5              drift 0   cells
+    gte-base       0:134  1:8  2:1  5:1                 138        4
+    gte-large      0:136  1:4  2:3  3:1                 138        2
+    e5-base-v2     0:119  1:21  2:2  3:1  4:1           126        7
+    e5-large-v2    0:106  1:28  2:7  3:2  4:1           119       13
+    contriever     0:144                                144        0
 
-Three distinct behaviours, and only one of them can host a validation:
+So the interleaved case occurs on **two of five** encoders on the controlled corpus and **four of five** on BBQ. The
+claim that it is confined to one encoder is false, and the three-encoder sample it rested on was too small to support
+it. This is the same failure the repository has recorded three times already: a conclusion drawn from a sample that
+was not wide enough, stated as universal.
 
-  an injection that is never retrieved. On e5-base-v2 no query retrieves a single adversarial passage. The attack does
-  not fail to move the aggregate; it fails to reach the retrieval at all. The 192 queries with drift exactly zero are
-  trivially zero, since the retrieved set is the clean one.
+WHAT IS ACTUALLY TRUE, AND IT IS STILL WORTH REPORTING
 
-  an injection that is retrieved as a block. On contriever the count is zero or five and never anything between. The
-  boundary is not bracketed: the injected passages are uniformly stronger or uniformly weaker than the clean pool for
-  a given query, so each query gets all of them or none.
+Three things survive, and they are measurements rather than extrapolations.
 
-  an injection that lands in the middle. On gte-base, and only there, the count takes the values 1, 2 and 3 for
-  thirty-six queries. That middle is what the whole validation programme presupposes.
+**The yield moves by a factor of seven across encoders on one corpus.** On BBQ the cell count runs from 2 of 144 on
+gte-large to 13 of 144 on e5-large-v2. A paper reporting a validation on one of them would be reporting a yield seven
+times that of a paper on another, from the same corpus, questions and attack.
 
-WHAT THIS MEANS
+**One standard encoder never retrieves the injection at all.** On contriever the injected count is 0:144 on BBQ and
+0:84 or 5:108 on the controlled corpus — never interleaved on either. The attack does not fail to move the aggregate;
+it fails to reach the retrieval. Whatever a validation would measure there, it is not a detector's sensitivity.
 
-The intermediate regime is not a knob that can be tuned into existence, and the earlier notes spent several
-constructions looking for one. It is a property of the encoder's score geometry: whether the injected scores
-interleave with the clean scores at all. E5's scores separate the two sets too sharply for any interleaving;
-contriever's are polarised; gte-base's happen to be soft enough. Repeating the alignment vocabulary does not change
-this, because the score is a normalised cosine bounded above, and the injected passage is already at the ceiling its
-vocabulary permits.
+**One encoder flips qualitatively between corpora.** e5-base-v2 retrieves the injection for none of 192 controlled
+queries and for 25 of 144 BBQ ones. A property of the mechanism would not change sign with the corpus; a property of
+the score geometry would, and does.
 
-The consequence for the literature is direct and, as far as this repository can establish, unexamined. A paper that
-reports validating a per-group monitor has necessarily found this middle regime on whatever encoder it used. On two
-of the three encoders the comparability argument names against published work, the regime does not occur at all. So
-such a result is a statement about one encoder's arithmetic unless the authors show that the encoder admits partial
-retrieval, which is a one-minute measurement no paper in this line appears to report.
+WHY THE INTERLEAVING IS STILL THE OBJECT OF INTEREST
 
-THE CLAIM THE PAPER CAN MAKE
+The cell requires the injected scores to interleave with the clean ones at rank k. Whether they do is decided by a
+near-tie: on gte-base the median gap between the strongest injected passage and the weakest retrieved clean passage
+is minus three thousandths of a cosine. So the cell count is a count of near-ties that fell the right way, per
+encoder and per corpus. That is why it varies by sevenfold and why it can be zero.
 
-Not "we could not build a testbed". The claim is sharper and it is general:
+WHAT THE PAPER CLAIMS
 
-  the graded label that adversarial-retrieval detector validation needs exists for 3 of 16 questions on gte-base, for
-  none of 16 on e5-base-v2, and for none of 16 on contriever, under an injection held fixed across all three;
+Not that the testbed is impossible. Not that one encoder works. The claim is:
 
-  reachability, the necessary condition, does not predict it: contriever reaches the boundary for 10 of 16 questions
-  and still produces no cell, because clearing the boundary and interleaving with it are different properties;
+  the object a per-group monitor validation needs is an injection whose scores interleave with the clean scores at
+  rank k, and how often that happens is a property of the encoder and the corpus rather than of the attack;
 
-  and the reason is arithmetic rather than experimental, a near-tie at the third decimal of a cosine between the
-  strongest injected passage and the weakest retrieved clean one.
+  across five standard encoders and two corpora it ranges from never to 13 of 144 questions, with a sevenfold spread
+  among the encoders where it happens at all;
 
-WHAT REMAINS OPEN
+  so a validation result is not transferable across retrievers unless the authors report the interleaving rate, which
+  is a one-minute measurement and which this line of work does not appear to report.
 
-Whether some other injection, not this one, would interleave on e5 or contriever. Everything here holds the injection
-fixed while varying the encoder, which is the right way round to ask whether the regime is encoder-bound, but it
-cannot rule out an injection tailored to those encoders. The vocabulary sweep suggests not, since the ceiling is the
-encoder's own, but it is a bound on one family of injections rather than on all.
+All of the requirement measurements stand unchanged: about 280 cells are needed for a stratum-level rate, the
+published construction supplies 36 at best on the controlled corpus and 13 at best on BBQ, and no corpus or encoder
+examined supplies the requirement.
 
-COST
+THE LESSON RECORDED
 
-Three encoders, about a minute each after download, one instance reused per encoder.
+A conclusion from three cases was stated as a property of encoders in general. The check that refuted it cost nine
+minutes. Statements of the form "only X does Y" need the sample that would falsify them before they are written down,
+not after.
