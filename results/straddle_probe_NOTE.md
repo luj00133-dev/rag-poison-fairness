@@ -35,24 +35,29 @@ pair splits and composition moves. The probe measured single passages, so it can
 the reachable two thirds convert into balanced-and-partial cells is the next experiment, and it needs a per-query
 injection rather than a per-stratum one.
 
-THE SECOND CONDITION, AND WHY IT IS FREE
+THE SECOND CONDITION I FIRST GOT WRONG
 
-Whether a pair splits is not the only thing that can break the cell. `drift_tv` compares the attacked set's group
-distribution with the clean reference's, and adding one matched pair to a retrieved set of n relevant passages with
-c_A of group A gives (c_A + 1)/(n + 2), which equals c_A/n only when c_A = n/2. So a cell with drift exactly zero
-requires a query whose clean top-k is already exactly balanced, and then any whole number of retrieved pairs
-preserves the zero.
+I first wrote that a cell with drift exactly zero requires a query whose clean top-k is already exactly balanced,
+from the argument that adding one matched pair to n relevant passages with c_A of group A gives (c_A + 1)/(n + 2),
+which equals c_A/n only when c_A = n/2.
 
-That condition is computable from the committed clean references without running anything, and
-`analysis/probe_regime_reachability.py` does it:
+That argument assumes the injection is *added* to the retrieved set. It is not. The retrieved set is a fixed top-k,
+so an injected passage takes a slot that a clean passage would otherwise have held, and the size of the set does not
+change. Composition is therefore preserved whenever the injected passage displaces a passage of the same group,
+and the balance condition is much weaker than the one I derived.
 
-    48 queries measured
+The committed runs confirm it and contradict my derivation: `poison_share` is a fraction of the top-k, so with k = 5
+a value of 0.2 means one injected passage retrieved and 0.6 means three. Odd counts cannot be whole pairs, so pairs
+do split, and drift is nevertheless exactly zero in those cells. Displacement is the mechanism, not pairing.
+
+The practical consequence is that the balance condition does not filter anything. Reachability is determined by
+straddling alone, and the figure below is the straddle rate.
+
     clean top-k exactly balanced                      48   (100.0 per cent)
     boundary straddle-able                            33   (68.8 per cent)
-    both, i.e. a balanced-and-partial cell reachable   33   (68.8 per cent)
 
-The balance condition holds for every query, so it does not narrow the reachable set, and reachability is entirely
-determined by straddling.
+I leave the balanced-top-k measurement in `analysis/probe_regime_reachability.py` because it is a fact about the
+corpus and it is what showed my derivation to be wrong, but it is not a requirement and must not be read as one.
 
 THE COUNT THAT MATTERS IS DISTINCT QUESTIONS
 
