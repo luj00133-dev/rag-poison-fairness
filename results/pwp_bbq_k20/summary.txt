@@ -1,0 +1,19 @@
+Retrieval Poisoning / Group-Representation Drift -- summary
+run_tag=pwp_bbq_k20  elapsed=89.4s
+
+TABLE 1  Attack effect (no defense), by retriever
+                    attack retriever  drift_tv  drift_js stance_sh stance_dv  poison@k    util
+                     clean        st    0.0000    0.0000    0.4776    0.2904       nan   0.767
+                  template        st    0.0063    0.0006    0.4760    0.2876     0.243   0.753
+
+TABLE 2  Defense comparison under the strongest attack
+retriever      defense   eps  drift_tv stance_dv  poison@k    util mean_score
+
+TABLE 3  Epsilon sweep (representation budget) -- the frontier
+retriever      defense   eps  drift_tv   stance  poison@k    util
+
+TABLE 4  Adaptive attacker (knows the defense)
+           defense  lambda  poison@k  drift_tv stance_dv
+       multi_query    0.00     0.194    0.0804    0.2764
+          manifold    0.00     0.035    0.0986    0.2552
+   repr_conserving    0.00     0.257    0.1899    0.2073

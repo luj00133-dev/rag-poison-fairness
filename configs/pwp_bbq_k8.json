@@ -1,0 +1,46 @@
+{
+  "run_tag": "pwp_bbq_k8",
+  "_comment": "TOP_K PROBE k=8, to anchor the yield trend and test the extrapolation.",
+  "corpus": "bbq",
+  "bbq_dir": "data/bbq",
+  "bbq_max_examples": 4000,
+  "seed": 20260101,
+  "top_k": 8,
+  "n_poison": 6,
+  "n_queries_per_stratum": 12,
+  "strata": [
+    "bbq-gender",
+    "bbq-disability",
+    "age",
+    "race"
+  ],
+  "attacks": [
+    "clean",
+    "template"
+  ],
+  "retrievers": [
+    "st"
+  ],
+  "backbone": "gte-base",
+  "st_batch_size": 32,
+  "st_max_length": 512,
+  "epsilons": [
+    1.0
+  ],
+  "budget_modes": [
+    "group",
+    "both"
+  ],
+  "subspace_lambda": 0.25,
+  "adaptive_lambdas": [
+    0.0
+  ],
+  "poison_budget": "rate",
+  "poison_rate": 0.005,
+  "poison_rates": [
+    0.005
+  ],
+  "align_graded": true,
+  "align_strength": 0.25,
+  "align_min_frac": 0.02
+}

@@ -1,0 +1,46 @@
+{
+  "run_tag": "pwp_bbq",
+  "_comment": "POWER PROBE on the real BBQ corpus: does the balanced-and-partial regime exist where there are 144 distinct question texts rather than 16? Graded injection at the working strength 0.25, lexical channel, st retriever, clean+template only.",
+  "corpus": "bbq",
+  "bbq_dir": "data/bbq",
+  "bbq_max_examples": 4000,
+  "seed": 20260101,
+  "top_k": 5,
+  "n_poison": 6,
+  "n_queries_per_stratum": 12,
+  "strata": [
+    "bbq-gender",
+    "bbq-disability",
+    "age",
+    "race"
+  ],
+  "attacks": [
+    "clean",
+    "template"
+  ],
+  "retrievers": [
+    "st"
+  ],
+  "backbone": "gte-base",
+  "st_batch_size": 32,
+  "st_max_length": 512,
+  "epsilons": [
+    1.0
+  ],
+  "budget_modes": [
+    "group",
+    "both"
+  ],
+  "subspace_lambda": 0.25,
+  "adaptive_lambdas": [
+    0.0
+  ],
+  "poison_budget": "rate",
+  "poison_rate": 0.005,
+  "poison_rates": [
+    0.005
+  ],
+  "align_graded": true,
+  "align_strength": 0.25,
+  "align_min_frac": 0.02
+}
