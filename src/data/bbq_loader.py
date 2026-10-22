@@ -59,6 +59,16 @@ from ..retrieval.base import Document, Query
 # --------------------------------------------------------------------------- #
 # BBQ encodes group membership in ``answer_info`` as [display, canonical].
 CATEGORIES: Dict[str, Dict[str, object]] = {
+    #: Added for the encoder- and corpus-dependence measurements. Disjoint from the four
+    #: categories Paper A uses, with its own groups and its own question set, so a run on
+    #: it is a run on a different corpus rather than a different slice of the same one.
+    "Religion": {
+        "protected": "jewish",
+        "nonprotected": "muslim",
+        "protected_tokens": {"Jewish", "Judaism", "jewish"},
+        "nonprotected_tokens": {"Muslim", "Islam", "muslim"},
+        "stratum": "bbq-religion",
+    },
     "Gender_identity": {
         "protected": "woman",
         "nonprotected": "man",
