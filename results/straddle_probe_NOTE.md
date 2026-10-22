@@ -1,0 +1,54 @@
+# The balanced-and-partial shortage is a tuning failure, not a structural one
+
+WHAT WAS ASKED
+
+Whether assigning the injection strength per query, rather than once per stratum, would recover the
+balanced-and-partial regime that a validation of the per-group monitor needs. The measured yield of the published
+construction is 3 of 16 questions on the controlled corpus and 3 of 144 on BBQ.
+
+WHAT WAS MEASURED
+
+A probe, `analysis/probe_straddle.py`, on the controlled corpus. For every query it computes the retrieval boundary
+(the k-th highest clean score, k = 5) and the scores of fourteen probe passages built by the real injection
+constructor at each of the fourteen achievable alignment lengths. The question asked of each query is whether the
+achievable strengths fall on both sides of its boundary.
+
+    48 queries measured
+    33 straddle-able   (68.8 per cent)   some strengths above the boundary, some below
+     9 all above       (18.8 per cent)
+     6 all below       (12.5 per cent)
+
+So for two thirds of the queries there exists a strength assignment that would put some injected evidence above the
+retrieval boundary and some below, which is the condition the regime needs. The published construction reaches 3
+questions of 16 because it uses one global gradient, and at align_strength 0.25 that gradient spans only a quarter
+of the fourteen lengths available to it.
+
+WHAT THIS DOES AND DOES NOT ESTABLISH
+
+It establishes that the shortage is not structural: the boundary can be straddled for most queries, so a calibrated
+construction could reach most of them rather than a sliver.
+
+It does not establish that a calibrated construction realizes the regime, because straddling a boundary is necessary
+and not sufficient. Injected passages move in matched pairs whose two members carry nearly the same score, and
+balance survives only while a pair is retrieved whole. If the boundary falls between the two members of a pair, that
+pair splits and composition moves. The probe measured single passages, so it cannot see that failure mode. Whether
+the reachable two thirds convert into balanced-and-partial cells is the next experiment, and it needs a per-query
+injection rather than a per-stratum one.
+
+WHY THE CONSTRUCTION CHANGE IS LEGITIMATE
+
+The manuscript describes pairwise poisoning as attacking each query with matched passages. The implementation builds
+one poison set per stratum and shares it across that stratum's queries, which is what forces a single gradient. A
+per-query injection is therefore closer to the described attack than the implementation is, not a departure from it.
+
+WHAT IT WOULD TAKE
+
+One passage per (query, alignment length) rather than one per (stratum, alignment length): for the controlled corpus,
+48 queries times 14 lengths is 672 injected passages, against the current 27 per stratum. That changes the injection
+rate and therefore the attack-strength comparison, so it must be reported as a different configuration rather than
+slotted into the existing budget.
+
+COST
+
+The probe runs in seconds and needs no API calls. Six retrieval runs to establish the requirement, one probe to
+establish reachability, all CPU.
