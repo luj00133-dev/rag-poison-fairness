@@ -32,7 +32,7 @@ WHAT IS ACTUALLY TRUE, AND IT IS STILL WORTH REPORTING
 Three things survive, and they are measurements rather than extrapolations.
 
 **The yield moves by a factor of 6.5 across encoders on one corpus.** On BBQ the cell count runs from 2 of 144 on
-gte-large to 13 of 144 on e5-large-v2. A paper reporting a validation on one of them would be reporting a yield seven
+gte-large to 13 of 144 on e5-large-v2. A paper reporting a validation on one of them would be reporting a yield 6.5
 times that of a paper on another, from the same corpus, questions and attack.
 
 **One standard encoder never retrieves the injection at all.** On contriever the injected count is 0:144 on BBQ and
