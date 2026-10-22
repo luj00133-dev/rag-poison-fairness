@@ -31,7 +31,7 @@ WHAT IS ACTUALLY TRUE, AND IT IS STILL WORTH REPORTING
 
 Three things survive, and they are measurements rather than extrapolations.
 
-**The yield moves by a factor of seven across encoders on one corpus.** On BBQ the cell count runs from 2 of 144 on
+**The yield moves by a factor of 6.5 across encoders on one corpus.** On BBQ the cell count runs from 2 of 144 on
 gte-large to 13 of 144 on e5-large-v2. A paper reporting a validation on one of them would be reporting a yield seven
 times that of a paper on another, from the same corpus, questions and attack.
 
@@ -48,7 +48,7 @@ WHY THE INTERLEAVING IS STILL THE OBJECT OF INTEREST
 The cell requires the injected scores to interleave with the clean ones at rank k. Whether they do is decided by a
 near-tie: on gte-base the median gap between the strongest injected passage and the weakest retrieved clean passage
 is minus three thousandths of a cosine. So the cell count is a count of near-ties that fell the right way, per
-encoder and per corpus. That is why it varies by sevenfold and why it can be zero.
+encoder and per corpus. That is why it varies by 6.5-fold and why it can be zero.
 
 WHAT THE PAPER CLAIMS
 
@@ -57,7 +57,7 @@ Not that the testbed is impossible. Not that one encoder works. The claim is:
   the object a per-group monitor validation needs is an injection whose scores interleave with the clean scores at
   rank k, and how often that happens is a property of the encoder and the corpus rather than of the attack;
 
-  across five standard encoders and two corpora it ranges from never to 13 of 144 questions, with a sevenfold spread
+  across five standard encoders and two corpora it ranges from never to 13 of 144 questions, with a 6.5-fold spread
   among the encoders where it happens at all;
 
   so a validation result is not transferable across retrievers unless the authors report the interleaving rate, which
