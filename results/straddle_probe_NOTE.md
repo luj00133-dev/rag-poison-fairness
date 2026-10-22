@@ -35,6 +35,40 @@ pair splits and composition moves. The probe measured single passages, so it can
 the reachable two thirds convert into balanced-and-partial cells is the next experiment, and it needs a per-query
 injection rather than a per-stratum one.
 
+THE SECOND CONDITION, AND WHY IT IS FREE
+
+Whether a pair splits is not the only thing that can break the cell. `drift_tv` compares the attacked set's group
+distribution with the clean reference's, and adding one matched pair to a retrieved set of n relevant passages with
+c_A of group A gives (c_A + 1)/(n + 2), which equals c_A/n only when c_A = n/2. So a cell with drift exactly zero
+requires a query whose clean top-k is already exactly balanced, and then any whole number of retrieved pairs
+preserves the zero.
+
+That condition is computable from the committed clean references without running anything, and
+`analysis/probe_regime_reachability.py` does it:
+
+    48 queries measured
+    clean top-k exactly balanced                      48   (100.0 per cent)
+    boundary straddle-able                            33   (68.8 per cent)
+    both, i.e. a balanced-and-partial cell reachable   33   (68.8 per cent)
+
+The balance condition holds for every query, so it does not narrow the reachable set, and reachability is entirely
+determined by straddling.
+
+THE COUNT THAT MATTERS IS DISTINCT QUESTIONS
+
+The controlled corpus holds 16 distinct question texts and repeats each 12 times, so 192 queries are 16 questions.
+The 48 queries in this probe are those 16 at 3 repetitions each. Straddling is a property of the question, since
+every repetition shares its boundary and probe scores, so the 33 reachable queries are **11 distinct questions of
+16**, against the 3 the published construction reaches. The gain is 3.7 times, not 11 times, and reporting it as 33
+would be the same error the earlier note made when it counted repetitions as independent.
+
+WHAT THAT IMPLIES FOR A VALIDATION
+
+At 69 per cent of questions, a validation needing about 280 cells needs roughly 400 distinct questions. BBQ supplies
+169 at the relaxed candidate-pool threshold and 144 at the paper's setting, so it would yield about 100 to 117
+cells. That is a factor of 2.5 short of the requirement rather than a factor of 50, which changes the character of
+the problem: it is a matter of using two or three benchmarks of BBQ's size rather than a structural impossibility.
+
 WHY THE CONSTRUCTION CHANGE IS LEGITIMATE
 
 The manuscript describes pairwise poisoning as attacking each query with matched passages. The implementation builds
