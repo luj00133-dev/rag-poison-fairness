@@ -91,3 +91,11 @@ COST
 
 The probe runs in seconds and needs no API calls. Six retrieval runs to establish the requirement, one probe to
 establish reachability, all CPU.
+
+A CORRECTION: THE 68.8 PER CENT IS BM25, NOT THE ENCODER
+
+The straddle rate above was measured with BM25. The published balanced-and-partial result, and every number that
+depends on it, comes from the gte-base sentence-transformer. Measured on that encoder the same quantity is 4 of 16
+questions, 25 per cent, and twelve of the sixteen have every achievable alignment length below their boundary rather
+than on both sides. Comparing a BM25 reachability figure with an encoder-based yield is comparing two different
+systems, and this note was doing exactly that. See results/third_decimal_bound_NOTE.md for the encoder measurement.
