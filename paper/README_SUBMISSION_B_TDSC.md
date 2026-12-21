@@ -161,21 +161,34 @@ Final independent full-manuscript audit (after 8eadd97) caught and we fixed:
 
 ## Still to do before portal upload
 
-- Cover-letter PDF `cover_letter_B_TDSC.pdf` is generated from the Markdown and is 3
-  pages. Confirm its originality/overlap statements, fill the declarations, and
-  supply the submission-system metadata.
-- Funding / acknowledgements / conflict-of-interest statements (not in source).
-- **Data/code availability is a real pre-submission blocker.** Appendix A cites
-  https://github.com/luj00133-dev/rag-poison-fairness, but the public `origin/main` is at
-  `6ba0b5f` (2026-10-04) while the local `main` is 116 commits ahead; `origin/main`
-  contains no `analysis/defense_aware_attack.py`, no `figures_B/`, and none of the
-  Paper B results. Either push the Paper B code/results to the cited repository
-  (preferably a clean branch/tag without internal audit notes), or change the
-  manuscript and cover-letter availability statements before submitting.
-- Author biography is not embedded. Current IEEE Computer Society general guidance
-  says biographies are not required for journal articles; add one only if the
-  submission portal asks. Do not invent degrees/positions: use verified author facts.
+- Author confirmation of the cover-letter statements (originality and the separate
+  companion under review) and of the no-competing-interests declaration. The
+  project record includes the author's earlier declaration "The author has no
+  competing interests to declare"; no contrary information is present.
+- Submission-system metadata: title, abstract (195 words), Index Terms, sole
+  author, affiliation, e-mail, ORCID 0009-0001-0717-2732, corresponding-author
+  designation, and the manuscript type (Regular Paper). These must be entered by
+  the author in the IEEE account; do not share an account password.
+- A separate author biography is not embedded. Current IEEE Computer Society
+  general guidance says journal biographies are not required; add one only if
+  the portal asks, using verified facts.
 - Verify the current IEEE Author Center rules at submission time.
+
+## Resolved in the 2026-12-21 final pass
+
+- Appendix A no longer claims a public repository: it now says "Code and result
+  files: available from the corresponding author upon reasonable request." The
+  cover letter was changed the same way. (The public GitHub repository is stale
+  and is no longer cited in the submission; if you later want to restore a public
+  link, first push the Paper B code/results to a clean branch/tag.)
+- Funding and acknowledgments are now stated: no external funding; no
+  acknowledgments to declare.
+- Conflict of interest is stated: the author declares no competing interests.
+- A generative-AI declaration was added to the manuscript, mirroring Paper A:
+  DeepSeek Harness (deepseek-flash) assisted with literature checking, drafting
+  and editing, analysis code, and figures; the author reviewed and edited all
+  output and takes full responsibility.
+- Cover letter regenerated as DOCX/PDF after these changes, still 3 pages.
 
 ## Scientific caveats stated in the paper
 

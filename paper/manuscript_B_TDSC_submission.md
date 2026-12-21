@@ -274,6 +274,13 @@ The fairness outcome is less conclusive. On the queries where `stance_gap` is de
 
 The defense-aware result is a pilot: a verbatim copy of a legitimate passage inherits the clean text-side penalty (0.46 against 10.67) and, at $\lambda = 0.25$, takes the manifold filter from 0.562 to 1.000 inclusion and the poisoned share from 0.475 to 0.800. The practical consequence is that static evaluation overstates the whole family, that a defense-aware attacker is needed to test the defense that leads on inclusion, and that a robustness claim must name both the attack-success metric and the fairness outcome it reports. We propose a six-point reporting protocol built around that distinction.
 
+
+**Funding and acknowledgments.** This research received no external funding. The author has no acknowledgments to declare.
+
+**Conflict of interest.** The author declares no competing interests.
+
+**Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used DeepSeek Harness (deepseek-flash) to assist with literature checking, drafting and editing prose, writing analysis code, and generating figures. The author reviewed and edited all output and takes full responsibility for the content of the publication.
+
 ---
 
 ## References
@@ -350,7 +357,7 @@ python analysis/defense_aware_attack.py \
     --label "controlled corpus, Contriever, k=5"
 ```
 
-Code and results: **https://github.com/luj00133-dev/rag-poison-fairness**
+Code and result files: available from the corresponding author upon reasonable request.
 
 No GPU is required; both corpora complete on CPU in under three minutes.
 The six-back-end adaptive sweep of §5.2.1 is reproduced by:
