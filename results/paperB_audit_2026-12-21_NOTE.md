@@ -208,9 +208,48 @@ whether any injected passage is in the top-k. The fairness outcome is
 So the corrected claims of round 1 must be qualified: the "only static
 advantage" statement is about adversarial inclusion; by the fairness outcome
 the representation-conserving selector is the strongest defense, not the
-manifold filter. This is now §5.4b of the corrected manuscript.
+manifold filter. This is now §5.4b of the corrected manuscript. **§2.8 then
+withdraws this conclusion**: `stance_gap` is defined on a shrinking subset of
+queries (3/48 for `repr_conserving` at λ=1), so the comparison is confounded.
 The table is generated from committed files by `analysis/stance_gap_under_sweep.py`
 (saved as `results/stance_gap_under_sweep.txt`).
+
+### 2.8 Correction to §2.7: `stance_gap` is defined on a shrinking subset — no fairness-outcome winner
+
+§2.7 compared the `stance_gap` column of `adaptive.csv`, which is a nanmean: it
+averages only the queries where the gap is defined. The gap is NaN when the
+retrieved set contains only one of the query's two groups, and coverage differs
+sharply by defense. `analysis/stance_gap_coverage.py` replays the hash-dense
+standard sweep per query; output in `results/stance_gap_coverage.txt`:
+
+| λ | valid queries (vanilla / multi / manifold / repr) | mean on valid (vanilla / multi / manifold / repr) |
+|---|---|---|
+| 0 | 30 / 28 / 15 / 24 | 0.617 / 0.464 / 0.600 / 0.375 |
+| 0.25 | 36 / 33 / 18 / 15 | 0.833 / 0.793 / 1.000 / 0.400 |
+| 0.5 | 33 / 34 / 30 / 9 | 0.955 / 0.956 / 0.800 / 0.667 |
+| 1 | 36 / 36 / 36 / 3 | 1.000 / 1.000 / 0.917 / 0.750 |
+| 2 | 36 / 36 / 27 / 0 | 1.000 / 1.000 / 1.000 / nan |
+| 4 | 36 / 33 / 24 / 0 | 1.000 / 1.000 / 1.000 / nan |
+
+`repr_conserving`'s lower mean is computed on 24/48 queries at λ=0, 15/48 at
+λ=0.25, 9/48 at 0.5, 3/48 at 1 and **0/48 at λ≥2**. In the missing queries one
+protected group is absent. Example from the per-query replay at λ=0.25: a
+gender query returns three `man` passages and two `nondisabled` passages, no
+`woman` (the third group came in from another stratum's poison). `stance_gap`
+is then NaN and the query silently drops out of the mean. `repr_conserving`
+has per-group upper quotas only; no minimum presence for both groups is
+enforced, which is why a group can disappear.
+
+If a missing gap is counted as the maximum 1.0, the mean becomes:
+λ=0 multi .688, repr .688, manifold .875; λ=.25 repr .812, multi .858,
+manifold 1.000; λ=.5 manifold .875, repr .938, multi .969; λ=1 manifold .938,
+repr .984, multi 1.000; λ≥2 all 1.000. The ranking changes with λ and no
+defense has an advantage. **Therefore the round-2 claim that
+`repr_conserving` "retains a measurable fairness benefit" is withdrawn.**
+The defensible statement is: on the queries where the gap is defined,
+repr_conserving's mean is lowest up to λ=1, but coverage falls to 3/48 at λ=1;
+no fairness-outcome winner is established. The comparison needs a metric that
+stays defined when a group is missing.
 
 ## 3. Probes on the way to a defense-aware attacker (exploratory)
 
