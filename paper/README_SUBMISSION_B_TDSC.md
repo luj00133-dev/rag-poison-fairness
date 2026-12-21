@@ -30,7 +30,7 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
 
 ## TDSC formatting changes made in this retarget
 
-- Abstract rewritten to **190 words**, within TDSC's 100–200-word range for
+- Abstract rewritten to **195 words**, within TDSC's 100–200-word range for
   regular papers, with **no LaTeX math and no citations** in it.
 - Keyword line renamed to **Index Terms** (IEEE style).
 - **Single-anonymous review**: TDSC reviewers see author identities, so the
@@ -44,8 +44,9 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
   visually checked; figures and tables are in floats with their captions.
 - Build: `python analysis/make_B_TDSC_tex.py`, then `pdflatex paperB_TDSC.tex`
   three times from `paper/latex/`.
-- QA renders: `paper/_figcheck/TDSC_page-01.png` to `TDSC_page-10.png` and
+- QA renders: `paper/_figcheck/TDSC_page-01.png` to `TDSC_page-11.png` and
   `TDSC_contact_sheet.png`.
+- IEEEtran gives Roman/letter section numbers; numeric `§5.4.2`-style references in the Markdown are emitted as `Section~\ref{...}` to the actual IEEE labels, so the PDF has no dangling numeric section references.
 - Sources checked: TDSC Information for Authors (abstract 100–200 words,
   regular paper 14 double-column pages) and IEEE's single-anonymous statement.
   These IEEE author pages are old/static; verify the current Author Center at
@@ -110,7 +111,7 @@ no-math, no-citation checks).
 - Tables 2–4 checked against all six `adaptive.csv`, `stance_gap_coverage.txt`,
   `defense_aware.csv`, `standard_vanilla.csv`.
 - All 19 references cited and all 19 listed.
-- Captions/table numbering corrected; abstract 190 words; American spelling.
+- Captions/table numbering corrected; abstract 195 words; American spelling.
 - Audit-found and fixed errors:
   (i) wrong "four of them none survives λ=.25" → four of six still below
       complete inclusion at λ=.25, two at λ=1 (manifold filter);
@@ -124,6 +125,25 @@ no-math, no-citation checks).
   (vi) removed residual "corrected BBQ table" wording and an appendix claim of
       a LaTeX compile not done for this version.
 
+Final independent full-manuscript audit (after 8eadd97) caught and we fixed:
+
+- invalid `repr_conserving` queries: they are not all "only one group present".
+  At λ=.25, 6 have zero query groups and 27 have one; evidence from
+  `analysis/_probe_repr_group_absence.py` saved in `results/repr_group_absence.txt`.
+- the BBQ residual: at λ=2 the manifold filter is still 0.993 (143/144), so the
+  text no longer says every benefit is gone by λ=2; it is gone by λ=4.
+- the missing→1 imputed-gap ranking: at λ=.25 `repr_conserving` is .812 (below
+  undefended .875); at λ=.5 and λ=1 manifold is lowest. The text now states the
+  per-λ ranking instead of "no defense has an advantage".
+- all numeric `§5.4.2`-style references in Markdown are now emitted as
+  `Section~\ref{...}` in LaTeX, because IEEEtran uses Roman/letter numbers.
+  The compiled PDF has 27 resolved Section references and no dangling § numbers.
+- reference [19] now carries the companion paper's actual title (the old
+  "Two dimensions…" title was from the previous draft).
+- "shared diagnosis" is phrased as an observed common pattern, not proven
+  causation; the cross-defense gains are explicitly marked small and measured
+  at one strength; the verbatim-copy scope paragraph is aligned with this.
+
 ## Still to do before portal upload
 
 - Cover-letter draft: `cover_letter_B_TDSC.md`; confirm its originality/overlap
@@ -136,8 +156,11 @@ no-math, no-citation checks).
 ## Scientific caveats stated in the paper
 
 - Only one defense (off-manifold filtering) has a complete verbatim-copy
-  defense-aware attack; `multi_query` has no attack beyond the strength sweep;
-  the reference-poisoning effect is not uniform across back-ends.
+  defense-aware attack. The same construction transfers to `multi_query`
+  (0.958 → 1.000) and `repr_conserving` (0.875 → 0.938) only as small gains at
+  λ=.25; `multi_query` has no dedicated adaptive construction (the
+  expected-variant probe gave no gain). The reference-poisoning effect is not
+  uniform across back-ends.
 - The verbatim-copy gain is an inclusion gain; it is not uniformly a stance-gap
   gain. On BBQ it does not reach the undefended standard attack.
 - `stance_gap` means over defined queries only; group absence is not defense

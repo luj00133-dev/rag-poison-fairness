@@ -184,6 +184,36 @@ def tidy_headings(tex: str) -> str:
     return tex
 
 
+SECTION_LABELS = {
+    "5.1": "setup",
+    "5.2": "baseline-every-defense-reaches-complete-inclusion-the-static-poisonk-ordering-is-preserved",
+    "5.2.1": "baseline-across-back-ends-collapse-abruptness-varies-without-a-single-predictor",
+    "5.3": "what-the-manifold-filters-penalty-actually-scores",
+    "5.4": "what-retains-benefit-on-poisonk-and-for-how-long",
+    "5.4.1": "stance_gap-is-undefined-on-a-growing-fraction-of-queries",
+    "5.4.2": "the-composition-constraints-group-reference-is-attack-controlled",
+    "5.5": "a-defense-aware-attacker-copy-a-legitimate-passage-verbatim",
+    "5.6": "a-shared-pattern-the-defense-reads-an-object-the-attacker-controls",
+    "6": "a-reporting-protocol",
+    "4": "what-public-randomization-can-and-cannot-buy",
+}
+
+
+def resolve_section_refs(tex: str) -> str:
+    """IEEEtran numbers sections with Roman/letters, so the markdown's
+    "§5.4.2" would point at nothing in the two-column PDF.  Replace every
+    numeric section reference with Section~\\ref to the actual label; this
+    also keeps all references correct if float placement shifts a heading."""
+    tex = tex.replace("Section 5.5",
+                      "Section~\\ref{a-defense-aware-attacker-copy-a-legitimate-passage-verbatim}")
+    tex = tex.replace("Section 4",
+                      "Section~\\ref{what-public-randomization-can-and-cannot-buy}")
+    for key in sorted(SECTION_LABELS, key=len, reverse=True):
+        tex = tex.replace("§" + key, "Section~\\ref{" + SECTION_LABELS[key] + "}")
+    assert "§" not in tex, "unresolved numeric section reference"
+    return tex
+
+
 def main() -> int:
     ok = make_latex.build(MD, os.path.basename(OUT), "ieee", AUTHOR)
     if not ok:
@@ -192,6 +222,7 @@ def main() -> int:
     tex = postprocess(tex)
     tex = attach_table_captions(tex)
     tex = tidy_headings(tex)
+    tex = resolve_section_refs(tex)
     tex = re.sub(r"Figure (\d+[a-z]?)", r"Fig. \1", tex)
     tex = tex.replace("\\begin{document}",
                       "\\renewcommand{\\thetable}{\\arabic{table}}\n\\begin{document}", 1)
