@@ -15,6 +15,7 @@ significant component and explicitly puts LLM security out of scope (checked
 | `manuscript_B_TDSC_submission.pdf` | **final review PDF: IEEEtran two-column, 10 pages, four figures** |
 | `latex/paperB_TDSC.tex` / `latex/paperB_TDSC.pdf` | LaTeX source and build output of the two-column PDF |
 | `manuscript_B_TDSC_submission.docx` | Word content version, single-column, 19 pages (not the formatted submission) |
+| `cover_letter_B_TDSC.md` | editor-facing cover letter draft (author must confirm declarations) |
 | `manuscript_B_TDSC_submission.md` | clean source (no audit/meta language; four figures embedded) |
 | `figures_B/fig1_stance_gap_coverage.{pdf,png}` | Figure 1: coverage of the fairness outcome (source data `source_data_fig1.csv`) |
 | `figures_B/fig2_reference_poisoning.{pdf,png}` | Figure 2: reference poisoning (source data `source_data_fig2.csv`) |
@@ -29,7 +30,7 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
 
 ## TDSC formatting changes made in this retarget
 
-- Abstract rewritten to **163 words**, within TDSC's 100–200-word range for
+- Abstract rewritten to **174 words**, within TDSC's 100–200-word range for
   regular papers, with **no LaTeX math and no citations** in it.
 - Keyword line renamed to **Index Terms** (IEEE style).
 - **Single-anonymous review**: TDSC reviewers see author identities, so the
@@ -81,7 +82,8 @@ Table 4).
    0.562 to 1.000 at λ=0.25 on hash-dense controlled; the standard attack needs
    λ=2 for 1.000. Replicates on Contriever and both SPLADE sizes; GTE-base and
    E5-base-v2 already saturated; BBQ partial (beats standard sweep, below
-   undefended).
+   undefended). At λ=0.25 the same verbatim copy also raises `poison@k` for
+   `multi_query` from 0.958 to 1.000 and for `repr_conserving` from 0.875 to 0.938.
 2. **Reference poisoning** of the representation-conserving selector: its group
    reference comes from the candidate pool (4.19 group labels/query at λ=.25,
    only 1.88 the query's own; 1.81/5 returned docs are foreign-stratum). On
@@ -107,7 +109,7 @@ no-math, no-citation checks).
 - Tables 2–4 checked against all six `adaptive.csv`, `stance_gap_coverage.txt`,
   `defense_aware.csv`, `standard_vanilla.csv`.
 - All 19 references cited and all 19 listed.
-- Captions/table numbering corrected; abstract 163 words; American spelling.
+- Captions/table numbering corrected; abstract 174 words; American spelling.
 - Audit-found and fixed errors:
   (i) wrong "four of them none survives λ=.25" → four of six still below
       complete inclusion at λ=.25, two at λ=1 (manifold filter);
@@ -123,7 +125,8 @@ no-math, no-citation checks).
 
 ## Still to do before portal upload
 
-- Cover letter, submission-system metadata, any required declaration forms.
+- Cover-letter draft: `cover_letter_B_TDSC.md`; confirm its originality/overlap
+  statements, fill the declarations, and supply the submission-system metadata.
 - Funding / acknowledgements / conflict-of-interest statements (not in source).
 - Data/code availability statement: the draft cites the public GitHub URL;
   TDSC is single-anonymous, so this is not an anonymity problem.
