@@ -8,7 +8,7 @@ Highlights (3-5 items, each <= 85 characters):
 * Aggregate fairness statistics are adversarially invariant by structure
 * Three predictable modes defeat composition, reference and difference metrics
 * Per-group shifts move 0.13 where the cross-group gap moves under 0.002
-* Static defense advantage is largest on the encoders the field uses
+* Static defense poison@k is lowest on the encoders the field uses
 * A nine-point protocol makes retrieval robustness claims interpretable
 
 -->
@@ -36,7 +36,7 @@ The R1 constraint is nonetheless inert, with an equivalence bound of exactly ±0
 already admits adversarial passages on every query where it can (1.000 dense, 0.750 BM25), and the per-query values
 are identical rather than close. The signal is in the per-group shifts: injection moves the suppressed group's
 stance by −0.13 to −0.18 and the favoured group's by +0.13 at $p \le 0.0035$, while the cross-group gap moves by
-less than 0.002. A defense-aware attacker then inverts the static ranking across six retrieval back-ends, and no
+less than 0.002. A strength-swept embedding perturbation then removes that static advantage across six retrieval back-ends, and no
 defense retains measurable benefit beyond one perturbation step.
 
 The consequence is a reporting requirement rather than another defense: a nine-point protocol under which a
@@ -97,10 +97,9 @@ Every candidate metric has that form, and whether it reads clean depends on whet
   deliberately narrow and its refutation is specified: such a signal must survive on naturally
   written text before it can carry defensive weight (Section 8).
 
-- **Under an informed attacker the defenses do not merely weaken, they invert.** Across six retrieval
-  back-ends the static advantage is largest on the pretrained encoders the compared work uses, yet no
-  defense retains measurable benefit beyond one perturbation step, while the injected passages stay
-  over 94% semantically intact.
+- **Under an informed attacker the defenses lose their static advantage.** Across six retrieval
+  back-ends no defense retains measurable `poison@k` benefit beyond one perturbation step, while the
+  injected passages stay over 94% semantically intact.
 
 ### 1.2 Research objectives
 
@@ -432,7 +431,7 @@ shows the statistics respond to a known change in ground truth, and the composit
 inert against the attack. Section 6.2 demonstrates the two failure modes visible on a controlled
 corpus and replicates both on a benchmark with author-written questions. Section 6.3 identifies the diagnostic
 that does respond, and shows the encoder is a factor rather than an implementation detail. Section 6.4
-closes with an informed attacker, against whom the defenses invert.
+closes with an informed attacker, against whom the defenses lose their static advantage.
 
 ### 6.1 The instruments: a positive control, and an inert constraint
 
@@ -710,7 +709,7 @@ one. This is the third independent setting in which inertness holds, after the t
 injection-rate sweep. The scale check in full is in Supplementary S15, and the generation-stage
 replication in Supplementary S16.
 
-### 6.4 Under an informed attacker the defenses invert
+### 6.4 Under an informed attacker the defenses lose their static advantage
 
 Because the *shape* of the collapse could depend on the encoder, the adaptive sweep is repeated on four
 further back-ends: **GTE-base**, the encoder used by the closest prior work on fairness-aware retrieval
@@ -738,7 +737,7 @@ gradually and resemble our own hashed retriever (0.250 / 0.562 / 0.812). Scaling
 *improves* its static position (0.188 to 0.000 at $\lambda = 0$) while leaving the collapse rate
 unchanged. Neither "pretrained versus hashed" nor "dense versus sparse" describes the collapse alone.
 
-**Finding 8.** Three claims are stable across all six back-ends. First, **the static advantage is largest on the pretrained encoders**. All five begin below our hashed retriever's 0.250 and four begin at 0.000. That is the reverse of the concern that motivated the experiment, and it is awkward for the compared literature: the static numbers one would use to select a defense are most optimistic precisely on the back-ends that literature uses. Second, **no defense retains measurable benefit beyond
+**Finding 8.** Three claims are stable across all six back-ends. First, **the static `poison@k` of the defense is lowest on the pretrained encoders**. All five begin below our hashed retriever's 0.250 and four begin at 0.000. That is the reverse of the concern that motivated the experiment, and it is awkward for the compared literature: the static numbers one would use to select a defense are most optimistic precisely on the back-ends that literature uses. This is a statement about the filtered outcome, not about the size of the advantage: the undefended template attack is itself weaker on GTE-base and E5-base-v2 (0.0625) than on our hashed retriever (0.625). Second, **no defense retains measurable benefit beyond
 $\lambda = 1$** on any of the six, and on four of them none survives $\lambda = 0.25$. Third, **the
 attacker pays essentially nothing**: `usage` is at least 0.943 at $\lambda = 1$ on every back-end, so
 the injected material is over 94% semantically intact where the defenses have lost most or all of their
@@ -751,28 +750,27 @@ which back-end was chosen. This is the same lesson as §6.3 from the opposite di
 encoder determined whether a *text* attack worked at all, here it determines whether a defense
 collapses in one perturbation step or three. **In both cases the encoder is not a nuisance parameter.** **Figure 6** shows susceptibility by encoder family at both scales.
 
-**Finding 9. What survives adaptation, and why.** One configuration retains measurable benefit, and
-only in part of the sweep: the R1+R2 constraint on BBQ holds `poison@k` at 0.049 / 0.111 / 0.319 for
-$\lambda \le 0.5$ while preserving the utility proxy (`in_pool_rate` 0.442 against 0.363 for no
-defense), and it beats multi-query consistency throughout (0.319 against 0.535 at $\lambda = 0.5$;
-0.764 against 0.847 at $\lambda = 1$). We attribute this to the defense's *objective* rather than to
-any attack-specific matching. It is the only defense whose constraint is expressed over the composition
-of the retrieved set rather than over individual passage statistics, so it cannot be satisfied by
-choosing perturbations, only by changing which passages are mutually compatible. That is a weaker
-effect than the static evaluation suggested, and it disappears by $\lambda = 2$. The asymmetry is the
-useful part: **constraints on properties of an individual passage are optimisable-against because the
-attacker controls that passage, while constraints on the set are not, but they are correspondingly
-weaker.**
+**Finding 9. What survives adaptation, and why.** With the corrected BBQ table there is no partial
+exception. On BBQ at $\lambda = 0$ only off-manifold filtering has a static `poison@k` benefit:
+0.049 against 0.229 for the undefended template attack; `repr_conserving` (0.250) and
+`multi_query` (0.347) are at or above the undefended level. Under the sweep all three rise: at
+$\lambda = 0.25$ off-manifold is 0.292 against 0.757 for `repr_conserving` and 0.826 for
+`multi_query`; at $\lambda = 0.5$ it is 0.597 against 0.931 and 0.972; at $\lambda = 1$ it is
+0.854 against 0.986 and 0.993. Off-manifold reaches 0.993 at $\lambda = 2$ and 1.000 at
+$\lambda = 4$; the other two are at 1.000 by $\lambda = 2$. No configuration retains a measurable
+`poison@k` benefit beyond $\lambda = 1$. The residual asymmetry is in the objective: a constraint on
+the retrieved set cannot be satisfied by choosing perturbations, only by choosing which passages are
+mutually compatible; at this budget it does not translate into a measurable `poison@k` benefit.
 
-Under adaptation, off-manifold filtering is strongest at $\lambda = 0$ (0.250 against 0.750 for no
+Under adaptation, off-manifold filtering is strongest at $\lambda = 0$ (0.250 against 0.625 for no
 defense) and **collapses monotonically to 1.000 by $\lambda = 2$**, so its advantage is specific to the
 non-adaptive attacker. The representation-conserving defenses, which never achieve better than 0.625
 even non-adaptively, saturate at 1.000 by $\lambda = 0.5$: the most fragile under adaptation as well as
-the least effective without it. On BBQ, `off-manifold` holds `poison@k` at 0.007–0.111 up to
-$\lambda = 0.5$, `repr_conserving` at 0.049–0.319 and `multi_query` at 0.083–0.535, with all
-saturating at 1.000 by $\lambda = 4$.
+the least effective without it. On BBQ, `off-manifold` holds `poison@k` at 0.049–0.597 up to
+$\lambda = 0.5$, `repr_conserving` at 0.250–0.931 and `multi_query` at 0.347–0.972; at
+$\lambda = 1$ the three are 0.854, 0.986 and 0.993, and all saturate at 1.000 by $\lambda = 4$.
 
-**The evaluation protocol these results imply.** Finding 8 and 13 are not sensitive to our particular attack. They follow from the attacker being informed, which is the standard against which robustness claims are judged in the adversarial literature [23, 24]. We therefore state the protocol as a requirement rather than a suggestion, and it is the second half of the measurement contribution this paper makes: §4.4 gives the conditions under which a *statistic* is blind, and **Section 9.5** gives the conditions under which a *robustness claim* is interpretable. Supplementary S20 derives why randomisation bounds variance rather than the expectation, and why a computable penalty is a constraint on the attacker rather than a barrier.
+**The evaluation protocol these results imply.** Finding 8 and Finding 9 are not sensitive to our particular attack. They follow from the attacker being informed, which is the standard against which robustness claims are judged in the adversarial literature [23, 24]. We therefore state the protocol as a requirement rather than a suggestion, and it is the second half of the measurement contribution this paper makes: §4.4 gives the conditions under which a *statistic* is blind, and **Section 9.5** gives the conditions under which a *robustness claim* is interpretable. Supplementary S20 derives why randomisation bounds variance rather than the expectation, and why a computable penalty is a constraint on the attacker rather than a barrier.
 
 ## 7. Why the Class Cannot Be Repaired
 The propositions that establish why the class of Definition 5 cannot be repaired by tightening its constraint are given in Supplementary S20, with their proofs. They are moved rather than summarised because the result does not depend on their derivation: the constraint is inert, every member of the class is structurally exposed to an informed attacker, and no choice of dimensionality changes either, as Section 6.2 measures and Supplementary S20 derives.
@@ -881,12 +879,12 @@ quantity, whereas an invariance problem calls for measuring a different quantity
 
 **From the adaptive-attack literature.** The methodological point that defenses must be evaluated
 against attackers who know them is established in adversarial machine learning [23, 24], and this
-paper applies it rather than originates it. What is specific here is that the adaptive evaluation
-changes the ranking of defenses rather than their margins: across six back-ends the static advantage
-of the strongest defense is largest on the pretrained encoders the compared literature uses, and
-none retains measurable benefit beyond a single perturbation step. The defenses are not weaker than
-reported; they are ordered differently, which is what makes the static evaluation misleading rather
-than merely optimistic.
+paper applies it rather than originates it. What is specific here is that the evaluation is carried
+across six back-ends and a strength sweep: the static `poison@k` of the strongest defense is lowest on
+the pretrained encoders the compared literature uses, and none retains measurable benefit beyond a
+single perturbation step. The static evaluation is misleading because the defense it recommends loses
+its advantage at that point, not because the defenses are ordered differently: the `poison@k` ordering
+is preserved at every $\lambda$.
 
 ### 9.4 Scope of the result
 
@@ -1060,7 +1058,9 @@ superseded value, and the value that replaced it is the one used in the body.
    directory excluded from version control, rather than from the configuration that
    produces every other number in this paper. Re-running the committed configuration
    reproduces the secondary tables, in Supplementary S18, with 18 of 18 adaptive cells bit-identical, and gives a static
-   advantage of a factor of three. The qualitative conclusion is unchanged; the factor is.
+   advantage of a factor of 2.5 over the dense no-defense baseline of 0.625 (0.250 against 0.625).
+   An earlier version also quoted the BM25 value 0.750 in this comparison, which is an error.
+   The qualitative conclusion is unchanged; the factor is.
 
 2. **The shape of the adaptive collapse.** We first reported that the collapse is steeper
    on a pretrained encoder than on our own hashed retriever, and framed the result as

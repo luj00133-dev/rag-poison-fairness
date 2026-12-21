@@ -6,6 +6,8 @@
 Metrics Cannot Detect Pairwise Poisoning" (submitted October 2026)
 
 **Draft status.** Prepared 2026-12-21 from the committed repository results. The
+working sources (`paper/manuscript_R1R2_v1.md`, anonymized md/docx, LaTeX/PDF
+and the two supplementary zips) have been corrected in the repository; the
 frozen submission archive was not modified. This file is a draft only; it has
 not been sent.
 

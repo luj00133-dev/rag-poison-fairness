@@ -168,6 +168,16 @@ against .847`, and §6.4's "(0.250 against 0.750 for no defense)". Both are
 contradicted by the committed results above. This needs a correction note to
 the editorial office. The archive was not edited.
 
+**Origin check.** A run with the old fixed-count budget
+(`n_poison=6` per stratum; `analysis/_probe_bbq_count_budget.py`) gives λ=0
+manifold 0.007 (matching the draft) but λ = 0.25/0.5/1/2 = 0.130/0.301/0.644/
+0.911, not the draft's 0.021/0.111/0.403/0.917. A rate of 0.001
+(`analysis/_probe_bbq_rate001.py`) gives 0.014/0.171/0.363/0.767/0.986.
+So the wrong numbers look like a weaker-budget/older run of the right kind
+(pre-`poison_budget=rate`), but do not reproduce from either config tried.
+The exact origin remains unknown. (The 0.750 baseline is simply the BM25 row of
+the same summary table; the dense row is 0.625.)
+
 ### 2.7 The ranking also depends on the outcome metric — qualify "only manifold has a static advantage"
 
 The statements above (and in the corrected draft of round 1) use `poison@k` =
