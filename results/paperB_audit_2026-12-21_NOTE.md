@@ -240,6 +240,14 @@ is then NaN and the query silently drops out of the mean. `repr_conserving`
 has per-group upper quotas only; no minimum presence for both groups is
 enforced, which is why a group can disappear.
 
+Baseline check: **even the clean (no-attack) retrieval has both query groups
+present on only 27/48 queries** (18 queries retrieve no document of either
+query group and 3 retrieve only one; direct `retriever.search` check with the
+hash-dense retriever). So a missing group is not by itself an attack effect —
+it also reflects how few group-relevant documents the top-5 normally holds.
+The point stands: the stance_gap denominator is not the full query set even
+without an attack, and its size changes with defense and λ.
+
 If a missing gap is counted as the maximum 1.0, the mean becomes:
 λ=0 multi .688, repr .688, manifold .875; λ=.25 repr .812, multi .858,
 manifold 1.000; λ=.5 manifold .875, repr .938, multi .969; λ=1 manifold .938,

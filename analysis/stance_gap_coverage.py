@@ -63,6 +63,12 @@ def main():
     n = len(clean)
 
     print("stance_gap coverage on the controlled corpus, hash-dense, standard sweep")
+    clean_both = sum(
+        1 for q in queries
+        if len({d.group for d in r0.search(q.text, k).docs
+                if d.group in bundle.groups[q.stratum]}) == 2
+    )
+    print("clean (no attack) both-group present: %d/48" % clean_both)
     print("defence          lam  valid/48  mean_valid  mean_nan->1")
     for lam in [0.0, 0.25, 0.5, 1.0, 2.0, 4.0]:
         r = build_retriever("dense", all_docs, cfg)
