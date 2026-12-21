@@ -35,10 +35,7 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
 - Keyword line renamed to **Index Terms** (IEEE style).
 - **Single-anonymous review**: TDSC reviewers see author identities, so the
   author/affiliation line stays; no anonymized version was made.
-- TDSC regular-paper limit is **14 double-column pages** (per TDSC information
-  for authors). The manuscript is now in the **IEEEtran two-column template and
-  is 11 pages**, so it is under the limit. The earlier Word rendering (20
-  single-column pages) is kept only as the content source.
+- TDSC's current Computer Society Author Information lists a regular paper at **12 double-column pages**, with submissions up to 18 pages subject to Mandatory Overlength Page Charges (all page limits include references and biographies). The manuscript is in IEEEtran two-column and is **11 pages**, so it is within the 12-page regular length. (An older TDSC information sheet says 14 pages; the current CS page is used here.) The earlier Word rendering (20 single-column pages) is kept only as the content source.
 - The two-column PDF was compiled with MiKTeX pdflatex (3 passes): **0 errors,
   0 undefined references, 0 overfull boxes**. All 11 pages were rasterised and
   visually checked; figures and tables are in floats with their captions.
@@ -47,10 +44,9 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
 - QA renders: `paper/_figcheck/TDSC_page-01.png` to `TDSC_page-11.png` and
   `TDSC_contact_sheet.png`.
 - IEEEtran gives Roman/letter section numbers; numeric `§5.4.2`-style references in the Markdown are emitted as `Section~\ref{...}` to the actual IEEE labels, so the PDF has no dangling numeric section references.
-- Sources checked: TDSC Information for Authors (abstract 100–200 words,
-  regular paper 14 double-column pages) and IEEE's single-anonymous statement.
-  These IEEE author pages are old/static; verify the current Author Center at
-  submission time.
+- Sources checked: current IEEE Computer Society TDSC Author Information
+  (12-page regular limit, up to 18 with MOPC; abstract 100–200 words) and IEEE's
+  single-anonymous statement. Verify the current Author Center at submission time.
 
 ## Figures (four, two panels each)
 
@@ -99,6 +95,10 @@ Table 4).
    (companion paper [19], under review).
 
 Primary paired test: manifold filter at λ=0.25, 27/48 → 48/48 successful queries; exact McNemar two-sided p = 9.5e-7 (21 discordant pairs, all in favour of the verbatim-copy attack).
+
+Word count: 8,558 words including references (7,989 before references) in the Markdown;
+the compiled PDF text is about 8,800 words including headers, captions and references.
+The journal regulates pages, not a word count.
 
 ## Audit / verification (this round)
 

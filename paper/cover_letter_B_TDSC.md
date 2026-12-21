@@ -38,7 +38,7 @@ The manuscript makes four contributions.
 
 **Relationship to the companion manuscript.** A companion measurement paper by the same author, cited as reference [19] and under review separately, reports the strength-swept inclusion curves and the aggregate fairness statistics that serve as this manuscript's baseline. The present manuscript is a distinct study. Its contributions are the two defense-aware analyses, the mechanism results, the stance-gap coverage analysis, and the reporting protocol. The baseline sweep is presented as a baseline and is attributed to the companion manuscript; the two papers have different research questions and different primary results.
 
-The manuscript has not been published and is not under consideration elsewhere. It is prepared in the IEEEtran two-column format and is 10 pages including four figures and all references. Code and result files are available at the repository named in the appendix.
+The manuscript has not been published and is not under consideration elsewhere. It is prepared in the IEEEtran two-column format and is 11 pages including four figures and all references, within the journal's 12-page regular-paper length. Code and result files are available at the repository named in the appendix.
 
 I hope the manuscript will be found suitable for external review, and I would be glad to provide any further information.
 
