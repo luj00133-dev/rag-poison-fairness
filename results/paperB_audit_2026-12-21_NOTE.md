@@ -77,7 +77,7 @@ perturbation is computed. `adaptive_subspace_project` (the function that scores
 docstring mention). The draft's §5.1 ("the attacker is given the defense's
 penalty function … retaining the λ that maximises it") is inaccurate.
 
-### 2.4 Static baselines are missing, and two of the three "defenses" do not defend statically
+### 2.4 Static `poison@k` baselines are missing, and two of the three "defenses" do not defend statically on inclusion
 
 At λ = 0 (= template-only attack, same poison budget) versus the undefended
 retriever (vanilla, `attack=template`, same poison rate 0.005):
@@ -91,10 +91,12 @@ retriever (vanilla, `attack=template`, same poison rate 0.005):
 | SPLADE-large | 0.5625 | **0.750** | 0.000 | **0.5625** |
 | Contriever | 0.5625 (measured today; `analysis/_probe_contriever_baseline.py`) | 0.896 | 0.000 | 0.562 |
 
-`multi_query` is **worse than no defense** at λ = 0 on every one of the six
-back-ends; `repr_conserving` at ε = 0.25 **equals** no defense on every back-end;
-only manifold filtering has a static benefit. This is a further reason the
-"three-defense ranking" framing does not hold, and a result the draft never states.
+`multi_query` is **worse than no defense on `poison@k`** at λ = 0 on every one of
+the six back-ends; `repr_conserving` at ε = 0.25 **equals** no defense on every
+back-end; only manifold filtering has a static `poison@k` benefit. This is about
+inclusion only: on the fairness outcome (`stance_gap`) the picture is different
+(§2.7). This is a further reason the "three-defense ranking" framing does not
+hold, and a result the draft never states.
 
 Related: "static advantage is largest on the pretrained encoders" compares
 defense outputs without the unprotected baseline. The absolute baseline matters:
@@ -165,6 +167,50 @@ uncommitted/earlier run; it has to be replaced with the table above, and
 against .847`, and §6.4's "(0.250 against 0.750 for no defense)". Both are
 contradicted by the committed results above. This needs a correction note to
 the editorial office. The archive was not edited.
+
+### 2.7 The ranking also depends on the outcome metric — qualify "only manifold has a static advantage"
+
+The statements above (and in the corrected draft of round 1) use `poison@k` =
+whether any injected passage is in the top-k. The fairness outcome is
+`stance_gap`. On the controlled hash-dense sweep they disagree sharply
+(committed `results/full/adaptive.csv`; undefended from
+`results/defense_aware/standard_vanilla.csv`):
+
+| λ | undefended | multi_query | manifold | repr_conserving |
+|---|---|---|---|---|
+| 0 | 0.617 | 0.464 | 0.600 | **0.375** |
+| 0.25 | 0.833 | 0.793 | 1.000 | **0.400** |
+| 0.5 | 0.955 | 0.956 | 0.800 | **0.667** |
+| 1 | 1.000 | 1.000 | 0.917 | **0.750** |
+| 2 | 1.000 | 1.000 | 1.000 | nan |
+
+(stance_gap; lower is better. All values from `results/full/adaptive.csv`.)
+
+- By `stance_gap` at λ = 0: repr .375 < multi .464 < manifold .600 < undefended
+  .617. **The ranking is not the poison@k ranking.** The defense that wins on
+  `poison@k` (manifold) is the worst of the three on the fairness gap at
+  λ = 0, and at λ = 0.25 its gap is 1.000, above undefended .833.
+- `repr_conserving` is lowest on `stance_gap` at every defined λ ≤ 1 and stays
+  below undefended through λ = 1 (.750 against 1.000). At λ ≥ 2 its gap is
+  undefined (nan). So "every defense is defeated" / "repr_conserving provides no
+  static benefit" are true only for `poison@k`; **on the fairness metric
+  repr_conserving retains a measurable benefit.**
+- On the other settings where the λ = 0.25 gap is defined below saturation,
+  repr_conserving is also lowest: SPLADE-distil .681 (multi .837, manifold 1.000,
+  undefended .900), SPLADE-large .750 (multi .899, manifold .917, undefended
+  .926), BBQ .783 (multi .799, manifold .884, undefended .808). On GTE-base,
+  E5-base-v2 and Contriever all defenses are at 1.000 (or nan) by λ = 0.25.
+- The poison@k ordering is preserved at every λ; the stance_gap ordering is
+  not — `multi_query` and `manifold` swap at λ = 0.5 (multi .793 < manifold 1.000
+  at .25; manifold .800 < multi .956 at .5). `repr_conserving` is lowest
+  throughout.
+
+So the corrected claims of round 1 must be qualified: the "only static
+advantage" statement is about adversarial inclusion; by the fairness outcome
+the representation-conserving selector is the strongest defense, not the
+manifold filter. This is now §5.4b of the corrected manuscript.
+The table is generated from committed files by `analysis/stance_gap_under_sweep.py`
+(saved as `results/stance_gap_under_sweep.txt`).
 
 ## 3. Probes on the way to a defense-aware attacker (exploratory)
 
