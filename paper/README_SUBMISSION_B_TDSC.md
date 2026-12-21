@@ -18,6 +18,7 @@ significant component and explicitly puts LLM security out of scope (checked
 | `cover_letter_B_TDSC.pdf` | **upload-ready cover letter PDF (3 pages)** |
 | `cover_letter_B_TDSC.docx` | editable Word version of the cover letter |
 | `cover_letter_B_TDSC.md` | cover-letter source (author must confirm declarations) |
+| `TDSC_SUBMISSION_METADATA.md` | portal metadata to copy: title, abstract length, author, ORCID, corresponding-author and declarations |
 | `manuscript_B_TDSC_submission.md` | clean source (no audit/meta language; four figures embedded) |
 | `figures_B/fig1_stance_gap_coverage.{pdf,png}` | Figure 1: coverage of the fairness outcome (source data `source_data_fig1.csv`) |
 | `figures_B/fig2_reference_poisoning.{pdf,png}` | Figure 2: reference poisoning (source data `source_data_fig2.csv`) |
