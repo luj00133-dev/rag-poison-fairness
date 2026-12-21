@@ -214,7 +214,7 @@ The copy inherits the clean text-side statistics: mean manifold penalty **0.46**
 | token-aligned poison (§5.1) | 0.875 | 0.562 | 0.475 | 1.000 |
 | verbatim-copy poison (§5.5) | 1.000 | **1.000** | **0.800** | 0.583 |
 
-At $\lambda = 0.25$ the defense-aware attack takes the defense that leads on inclusion from 0.562 to complete inclusion (`poison@k` 1.000; Figure 3a) and the poison share from 0.475 to 0.800. The token-aligned attack needs $\lambda = 2$ to reach 1.000 on the same defense.
+At $\lambda = 0.25$ the defense-aware attack takes the defense that leads on inclusion from 0.562 to complete inclusion (`poison@k` 1.000; Figure 3a) and the poison share from 0.475 to 0.800. The token-aligned attack needs $\lambda = 2$ to reach 1.000 on the same defense. At the query level, this is a change from 27/48 to 48/48 successful queries; an exact McNemar test on the 21 discordant pairs gives a two-sided $p = 9.5 \times 10^{-7}$.
 
 ![Figure 3. Two defense-aware effects at the same nominal strength (controlled corpus, hash-dense, 48 queries, k = 5). (a) Off-manifold filter poison@k for the standard token-aligned poison (dashed) and the verbatim-copy defense-aware poison (solid). (b) Both-group coverage of repr_conserving under the standard all-stratum poison (dashed) and the same-budget own-stratum ablation (solid; 36 passages per stratum, §5.4.2). Source data: source_data_fig3.csv.](figures_B/fig3_two_defense_aware_attacks.pdf){width=151mm}
 

@@ -98,6 +98,8 @@ Table 4).
 6. The six-back-end strength sweep is a **baseline**, not a contribution
    (companion paper [19], under review).
 
+Primary paired test: manifold filter at λ=0.25, 27/48 → 48/48 successful queries; exact McNemar two-sided p = 9.5e-7 (21 discordant pairs, all in favour of the verbatim-copy attack).
+
 ## Audit / verification (this round)
 
 `analysis/verify_B_TDSC_submission.py` reads the CSVs and checks the quoted
