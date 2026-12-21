@@ -16,7 +16,7 @@ account password to the assistant.**
 - **ORCID:** 0009-0001-0717-2732
 - **Corresponding author:** Lu Jiang (same person; sole author)
 - **Abstract:** 195 words — copy the abstract from `manuscript_B_TDSC_submission.pdf` / `.md`
-- **Index Terms:** defense-aware attacks; retrieval-augmented generation; data poisoning; fairness defenses; robustness evaluation; threat modeling
+- **Index Terms:** data poisoning; defense-aware attacks; fairness defenses; retrieval-augmented generation; robustness evaluation; threat modeling
 - **Funding:** no external funding
 - **Acknowledgments:** none
 - **Conflict of interest:** the author declares no competing interests

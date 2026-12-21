@@ -149,6 +149,25 @@ Final independent full-manuscript audit (after 8eadd97) caught and we fixed:
   causation; the cross-defense gains are explicitly marked small and measured
   at one strength; the verbatim-copy scope paragraph is aligned with this.
 
+## IEEE Computer Society Word template check (2026-12-21)
+
+The author supplied the official IEEE Computer Society Transactions Word template
+(`Transactions-template-and-instructions-on-how-to-create-your-article-formatted (4).docx`,
+2022). It is the Word authoring template; it explicitly says it can also be used
+as an instruction set for non-Word submissions. We submit the IEEEtran PDF, which
+follows the same layout rules. Checks:
+
+- title in upper/lower case, abstract is one paragraph with no math, citations
+  or footnotes, and is <=200 words; Index Terms are now alphabetical as the
+  template requests;
+- `Acknowledgment` is now spelled as the template's American singular heading;
+- Roman/letter section numbering, 10 pt two-column text, 3.5-in/7.16-in figure
+  widths, table captions above and figure captions below;
+- the template says not to adjust spacing to hit a page count and that page count
+  is an estimate; our 11-page IEEEtran PDF is within the 12-page regular limit;
+- author biographies are optional for journals per current CS author information,
+  so we did not invent one; author names are in upper/lower case as required.
+
 ## What to upload for the initial TDSC submission
 
 1. `manuscript_B_TDSC_submission.pdf` — main manuscript (11 pages, IEEEtran two-column).

@@ -33,7 +33,7 @@ Retrieval-augmented generation (RAG) systems can be poisoned by injected passage
 \end{abstract}
 
 \begin{IEEEkeywords}
- defense-aware attacks, retrieval-augmented generation, data poisoning, fairness defenses, robustness evaluation, threat modeling
+ data poisoning, defense-aware attacks, fairness defenses, retrieval-augmented generation, robustness evaluation, threat modeling
 
 
 \end{IEEEkeywords}
@@ -502,7 +502,9 @@ The fairness outcome is less conclusive. On the queries where \texttt{stance\_ga
 
 The defense-aware result is a pilot: a verbatim copy of a legitimate passage inherits the clean text-side penalty (0.46 against 10.67) and, at \(\lambda = 0.25\), takes the manifold filter from 0.562 to 1.000 inclusion and the poisoned share from 0.475 to 0.800. The practical consequence is that static evaluation overstates the whole family, that a defense-aware attacker is needed to test the defense that leads on inclusion, and that a robustness claim must name both the attack-success metric and the fairness outcome it reports. We propose a six-point reporting protocol built around that distinction.
 
-\textbf{Funding and acknowledgments.} This research received no external funding. The author has no acknowledgments to declare.
+\textbf{Funding.} This research received no external funding.
+
+\textbf{Acknowledgment.} The author has no acknowledgment to declare.
 
 \textbf{Conflict of interest.} The author declares no competing interests.
 

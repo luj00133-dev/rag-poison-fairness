@@ -11,7 +11,7 @@
 
 Retrieval-augmented generation (RAG) systems can be poisoned by injected passages that skew retrieved evidence about protected groups. Fairness defenses for RAG are usually evaluated against attackers that do not know the defense. This paper studies three representative defenses against an attacker who knows their mechanism and identifies two ways they fail. First, off-manifold filtering scores a penalty on re-encoded passage text, not on the perturbed index vectors. A verbatim copy of a legitimate passage plus a small embedding shift raises adversarial inclusion from 0.562 to 1.000 at perturbation strength 0.25; the standard attack requires 2, and the gain replicates on several retrieval back-ends. The same construction also slightly raises inclusion on the other two defenses. A common pattern connects the two failures: each defense reads a statistic the attacker can shape. Second, the representation-conserving selector derives its group reference from the candidate pool, which the attacker controls. At perturbation strength 0.25, the pool contains 4.19 group labels while a query has two protected groups, and 1.81 of five returned documents concern other groups. Finally, the stance-gap fairness metric is defined on a shrinking subset of queries. We propose a six-point reporting protocol for retrieval-fairness robustness.
 
-**Index Terms**: defense-aware attacks, retrieval-augmented generation, data poisoning, fairness defenses, robustness evaluation, threat modeling
+**Index Terms**: data poisoning, defense-aware attacks, fairness defenses, retrieval-augmented generation, robustness evaluation, threat modeling
 
 ---
 
@@ -275,7 +275,9 @@ The fairness outcome is less conclusive. On the queries where `stance_gap` is de
 The defense-aware result is a pilot: a verbatim copy of a legitimate passage inherits the clean text-side penalty (0.46 against 10.67) and, at $\lambda = 0.25$, takes the manifold filter from 0.562 to 1.000 inclusion and the poisoned share from 0.475 to 0.800. The practical consequence is that static evaluation overstates the whole family, that a defense-aware attacker is needed to test the defense that leads on inclusion, and that a robustness claim must name both the attack-success metric and the fairness outcome it reports. We propose a six-point reporting protocol built around that distinction.
 
 
-**Funding and acknowledgments.** This research received no external funding. The author has no acknowledgments to declare.
+**Funding.** This research received no external funding.
+
+**Acknowledgment.** The author has no acknowledgment to declare.
 
 **Conflict of interest.** The author declares no competing interests.
 
