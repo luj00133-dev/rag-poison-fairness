@@ -12,9 +12,9 @@ significant component and explicitly puts LLM security out of scope (checked
 
 | file | what it is |
 |---|---|
-| `manuscript_B_TDSC_submission.pdf` | **final review PDF: IEEEtran two-column, 10 pages, four figures** |
+| `manuscript_B_TDSC_submission.pdf` | **final review PDF: IEEEtran two-column, 11 pages, four figures** |
 | `latex/paperB_TDSC.tex` / `latex/paperB_TDSC.pdf` | LaTeX source and build output of the two-column PDF |
-| `manuscript_B_TDSC_submission.docx` | Word content version, single-column, 19 pages (not the formatted submission) |
+| `manuscript_B_TDSC_submission.docx` | Word content version, single-column, 20 pages (not the formatted submission) |
 | `cover_letter_B_TDSC.md` | editor-facing cover letter draft (author must confirm declarations) |
 | `manuscript_B_TDSC_submission.md` | clean source (no audit/meta language; four figures embedded) |
 | `figures_B/fig1_stance_gap_coverage.{pdf,png}` | Figure 1: coverage of the fairness outcome (source data `source_data_fig1.csv`) |
@@ -30,17 +30,17 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
 
 ## TDSC formatting changes made in this retarget
 
-- Abstract rewritten to **174 words**, within TDSC's 100–200-word range for
+- Abstract rewritten to **190 words**, within TDSC's 100–200-word range for
   regular papers, with **no LaTeX math and no citations** in it.
 - Keyword line renamed to **Index Terms** (IEEE style).
 - **Single-anonymous review**: TDSC reviewers see author identities, so the
   author/affiliation line stays; no anonymized version was made.
 - TDSC regular-paper limit is **14 double-column pages** (per TDSC information
   for authors). The manuscript is now in the **IEEEtran two-column template and
-  is 10 pages**, so it is under the limit. The earlier Word rendering (19
+  is 11 pages**, so it is under the limit. The earlier Word rendering (20
   single-column pages) is kept only as the content source.
 - The two-column PDF was compiled with MiKTeX pdflatex (3 passes): **0 errors,
-  0 undefined references, 0 overfull boxes**. All 10 pages were rasterised and
+  0 undefined references, 0 overfull boxes**. All 11 pages were rasterised and
   visually checked; figures and tables are in floats with their captions.
 - Build: `python analysis/make_B_TDSC_tex.py`, then `pdflatex paperB_TDSC.tex`
   three times from `paper/latex/`.
@@ -89,11 +89,12 @@ Table 4).
    only 1.88 the query's own; 1.81/5 returned docs are foreign-stratum). On
    hash-dense an own-stratum same-budget ablation raises both-group coverage
    from 15/48 to 45/48. Contriever and SPLADE-distil partial / only at high λ.
-3. **Fairness-outcome caveat**: `stance_gap` is a nanmean over queries where both
+3. **Shared diagnosis (§5.6).** Both failures occur because the quantity driving the defense decision is computed from an object the attacker controls: re-encoded text for the manifold filter, and the candidate-pool group reference for the selector.
+4. **Fairness-outcome caveat**: `stance_gap` is a nanmean over queries where both
    groups appear; coverage for repr_conserving 24→15→9→3→0 per 48 across
    λ=0,.25,.5,1,2; clean retrieval itself has both groups in only 27/48.
-4. A six-point reporting protocol.
-5. The six-back-end strength sweep is a **baseline**, not a contribution
+5. A six-point reporting protocol.
+6. The six-back-end strength sweep is a **baseline**, not a contribution
    (companion paper [19], under review).
 
 ## Audit / verification (this round)
@@ -109,7 +110,7 @@ no-math, no-citation checks).
 - Tables 2–4 checked against all six `adaptive.csv`, `stance_gap_coverage.txt`,
   `defense_aware.csv`, `standard_vanilla.csv`.
 - All 19 references cited and all 19 listed.
-- Captions/table numbering corrected; abstract 174 words; American spelling.
+- Captions/table numbering corrected; abstract 190 words; American spelling.
 - Audit-found and fixed errors:
   (i) wrong "four of them none survives λ=.25" → four of six still below
       complete inclusion at λ=.25, two at λ=1 (manifold filter);

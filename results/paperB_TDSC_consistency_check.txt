@@ -6,7 +6,7 @@ PASS absent: 'withdraw'
 PASS absent: 'earlier draft'
 PASS absent: 'Correction.'
 PASS absent: 'Working revision'
-PASS abstract 100-200 whitespace words (got 174)
+PASS abstract 100-200 whitespace words (got 190)
 PASS abstract has no LaTeX math
 PASS abstract has no citations
 PASS controlled manifold λ=0.0 0.250 in text
