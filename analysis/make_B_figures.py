@@ -53,13 +53,13 @@ own_groups = [1.50, 1.88, 2.00, 2.00, 2.00, 1.94]
 sel_foreign = [0.94, 1.81, 2.12, 2.56, 2.88, 3.06]
 
 # Make the source data explicit for the record and for later QA.
-with open(os.path.join(OUT, "source_data_fig2.csv"), "w", newline="", encoding="utf-8") as fh:
+with open(os.path.join(OUT, "source_data_fig3.csv"), "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
     w.writerow(["lambda", "manifold_standard_poison_at_k", "manifold_verbatim_poison_at_k",
                 "repr_standard_coverage_of_48", "repr_own36_coverage_of_48"])
     for i, lam in enumerate(LAMS):
         w.writerow([lam, std_manifold_pk[i], verb_manifold_pk[i], std_repr_cov[i], own36_repr_cov[i]])
-with open(os.path.join(OUT, "source_data_fig1.csv"), "w", newline="", encoding="utf-8") as fh:
+with open(os.path.join(OUT, "source_data_fig2.csv"), "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
     w.writerow(["lambda", "mean_candidate_group_labels", "of_which_query_groups", "mean_selected_foreign_docs"])
     for i, lam in enumerate(LAMS):
@@ -124,8 +124,8 @@ clean_axis(ax, (-2, 104), "queries with both groups (%)", "b")
 ax.set_title("repr_conserving: both-group coverage", fontsize=8, pad=4)
 ax.legend(loc="center right", fontsize=5.8, handlelength=1.6)
 
-fig.savefig(os.path.join(OUT, "fig2_two_defense_aware_attacks.pdf"), bbox_inches="tight")
-fig.savefig(os.path.join(OUT, "fig2_two_defense_aware_attacks.png"), dpi=300, bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "fig3_two_defense_aware_attacks.pdf"), bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "fig3_two_defense_aware_attacks.png"), dpi=300, bbox_inches="tight")
 plt.close(fig)
 
 # ------------------------------ Figure 2 -------------------------------------
@@ -156,7 +156,7 @@ ax.set_axisbelow(True)
 ax.text(-0.14, 1.02, "b", transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom")
 ax.set_title("The quota is spent on other strata", fontsize=8, pad=4)
 
-fig.savefig(os.path.join(OUT, "fig1_reference_poisoning.pdf"), bbox_inches="tight")
-fig.savefig(os.path.join(OUT, "fig1_reference_poisoning.png"), dpi=300, bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "fig2_reference_poisoning.pdf"), bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "fig2_reference_poisoning.png"), dpi=300, bbox_inches="tight")
 plt.close(fig)
 print("wrote figures to", OUT)

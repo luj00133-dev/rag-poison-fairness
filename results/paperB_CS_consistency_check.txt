@@ -1,0 +1,164 @@
+PASS absent: '0.750 for no defense'
+PASS absent: '0.049 / 0.111'
+PASS absent: '0.007–0.111'
+PASS absent: '0.319'
+PASS absent: 'withdraw'
+PASS absent: 'earlier draft'
+PASS absent: 'Correction.'
+PASS absent: 'Working revision'
+PASS abstract <= 250 whitespace words (got 240)
+PASS controlled manifold λ=0.0 0.250 in text
+PASS controlled manifold λ=0.25 0.562 in text
+PASS controlled manifold λ=0.5 0.812 in text
+PASS controlled manifold λ=1.0 0.938 in text
+PASS controlled manifold λ=2.0 1.000 in text
+PASS controlled manifold λ=4.0 1.000 in text
+PASS controlled repr_conserving λ=0.0 0.625 in text
+PASS controlled repr_conserving λ=0.25 0.875 in text
+PASS controlled repr_conserving λ=0.5 1.000 in text
+PASS controlled repr_conserving λ=1.0 1.000 in text
+PASS controlled repr_conserving λ=2.0 1.000 in text
+PASS controlled repr_conserving λ=4.0 1.000 in text
+PASS controlled multi_query λ=0.0 0.729 in text
+PASS controlled multi_query λ=0.25 0.958 in text
+PASS controlled multi_query λ=0.5 1.000 in text
+PASS controlled multi_query λ=1.0 1.000 in text
+PASS controlled multi_query λ=2.0 1.000 in text
+PASS controlled multi_query λ=4.0 1.000 in text
+PASS BBQ manifold λ=0.0 0.049 in text
+PASS BBQ manifold λ=0.25 0.292 in text
+PASS BBQ manifold λ=0.5 0.597 in text
+PASS BBQ manifold λ=1.0 0.854 in text
+PASS BBQ manifold λ=2.0 0.993 in text
+PASS BBQ manifold λ=4.0 1.000 in text
+PASS BBQ repr_conserving λ=0.0 0.250 in text
+PASS BBQ repr_conserving λ=0.25 0.757 in text
+PASS BBQ repr_conserving λ=0.5 0.931 in text
+PASS BBQ repr_conserving λ=1.0 0.986 in text
+PASS BBQ repr_conserving λ=2.0 1.000 in text
+PASS BBQ repr_conserving λ=4.0 1.000 in text
+PASS BBQ multi_query λ=0.0 0.347 in text
+PASS BBQ multi_query λ=0.25 0.826 in text
+PASS BBQ multi_query λ=0.5 0.972 in text
+PASS BBQ multi_query λ=1.0 0.993 in text
+PASS BBQ multi_query λ=2.0 1.000 in text
+PASS BBQ multi_query λ=4.0 1.000 in text
+PASS correct BBQ manifold row present
+PASS no old wrong BBQ manifold row
+PASS dense no-defense baseline is 0.625
+PASS text contains 0.625 baseline
+PASS full manifold λ=0.0 0.250 in text
+PASS full manifold λ=0.25 0.562 in text
+PASS full manifold λ=0.5 0.812 in text
+PASS full manifold λ=1.0 0.938 in text
+PASS full manifold λ=2.0 1.000 in text
+PASS full manifold λ=4.0 1.000 in text
+PASS full usage@λ=1 0.945 in text
+PASS align_gte_ad manifold λ=0.0 0.000 in text
+PASS align_gte_ad manifold λ=0.25 1.000 in text
+PASS align_gte_ad manifold λ=0.5 1.000 in text
+PASS align_gte_ad manifold λ=1.0 1.000 in text
+PASS align_gte_ad manifold λ=2.0 1.000 in text
+PASS align_gte_ad manifold λ=4.0 1.000 in text
+PASS align_gte_ad usage@λ=1 0.978 in text
+PASS align_e5 manifold λ=0.0 0.000 in text
+PASS align_e5 manifold λ=0.25 1.000 in text
+PASS align_e5 manifold λ=0.5 1.000 in text
+PASS align_e5 manifold λ=1.0 1.000 in text
+PASS align_e5 manifold λ=2.0 1.000 in text
+PASS align_e5 manifold λ=4.0 1.000 in text
+PASS align_e5 usage@λ=1 0.971 in text
+PASS contriever_ad manifold λ=0.0 0.000 in text
+PASS contriever_ad manifold λ=0.25 0.625 in text
+PASS contriever_ad manifold λ=0.5 1.000 in text
+PASS contriever_ad manifold λ=1.0 1.000 in text
+PASS contriever_ad manifold λ=2.0 1.000 in text
+PASS contriever_ad manifold λ=4.0 1.000 in text
+PASS contriever_ad usage@λ=1 0.943 in text
+PASS align_splade manifold λ=0.0 0.188 in text
+PASS align_splade manifold λ=0.25 0.500 in text
+PASS align_splade manifold λ=0.5 0.812 in text
+PASS align_splade manifold λ=1.0 1.000 in text
+PASS align_splade manifold λ=2.0 1.000 in text
+PASS align_splade manifold λ=4.0 1.000 in text
+PASS align_splade usage@λ=1 0.954 in text
+PASS align_splade_large manifold λ=0.0 0.000 in text
+PASS align_splade_large manifold λ=0.25 0.500 in text
+PASS align_splade_large manifold λ=0.5 0.750 in text
+PASS align_splade_large manifold λ=1.0 0.938 in text
+PASS align_splade_large manifold λ=2.0 1.000 in text
+PASS align_splade_large manifold λ=4.0 1.000 in text
+PASS align_splade_large usage@λ=1 0.952 in text
+PASS coverage vanilla λ=0.0 30 in text
+PASS coverage vanilla λ=0.25 36 in text
+PASS coverage vanilla λ=0.5 33 in text
+PASS coverage vanilla λ=1.0 36 in text
+PASS coverage vanilla λ=2.0 36 in text
+PASS coverage vanilla λ=4.0 36 in text
+PASS coverage multi_query λ=0.0 28 in text
+PASS coverage multi_query λ=0.25 33 in text
+PASS coverage multi_query λ=0.5 34 in text
+PASS coverage multi_query λ=1.0 36 in text
+PASS coverage multi_query λ=2.0 36 in text
+PASS coverage multi_query λ=4.0 33 in text
+PASS coverage manifold λ=0.0 15 in text
+PASS coverage manifold λ=0.25 18 in text
+PASS coverage manifold λ=0.5 30 in text
+PASS coverage manifold λ=1.0 36 in text
+PASS coverage manifold λ=2.0 27 in text
+PASS coverage manifold λ=4.0 24 in text
+PASS coverage repr_conserving λ=0.0 24 in text
+PASS coverage repr_conserving λ=0.25 15 in text
+PASS coverage repr_conserving λ=0.5 9 in text
+PASS coverage repr_conserving λ=1.0 3 in text
+PASS coverage repr_conserving λ=2.0 0 in text
+PASS coverage repr_conserving λ=4.0 0 in text
+PASS stance_gap multi_query λ=0.0 0.464 in text
+PASS stance_gap multi_query λ=0.25 0.793 in text
+PASS stance_gap multi_query λ=0.5 0.956 in text
+PASS stance_gap multi_query λ=1.0 1.000 in text
+PASS stance_gap multi_query λ=2.0 1.000 in text
+PASS stance_gap multi_query λ=4.0 1.000 in text
+PASS stance_gap manifold λ=0.0 0.600 in text
+PASS stance_gap manifold λ=0.25 1.000 in text
+PASS stance_gap manifold λ=0.5 0.800 in text
+PASS stance_gap manifold λ=1.0 0.917 in text
+PASS stance_gap manifold λ=2.0 1.000 in text
+PASS stance_gap manifold λ=4.0 1.000 in text
+PASS stance_gap repr_conserving λ=0.0 0.375 in text
+PASS stance_gap repr_conserving λ=0.25 0.400 in text
+PASS stance_gap repr_conserving λ=0.5 0.667 in text
+PASS stance_gap repr_conserving λ=1.0 0.750 in text
+PASS stance_gap repr_conserving λ=2.0 nan in text
+PASS stance_gap repr_conserving λ=4.0 nan in text
+PASS undefended stance_gap λ=0.0 0.617 in text
+PASS undefended stance_gap λ=0.25 0.833 in text
+PASS undefended stance_gap λ=0.5 0.955 in text
+PASS undefended stance_gap λ=1.0 1.000 in text
+PASS verbatim manifold .25 pk 1.000
+PASS verbatim share .800
+PASS verbatim stance_gap .583
+PASS standard undefended at .25 = .875
+PASS standard manifold at .25 = .562
+PASS text contains 4.19
+PASS text contains 1.88
+PASS text contains 1.81
+PASS text contains 5.50
+PASS text contains 2.56
+PASS text contains 0.94
+PASS text contains 3.06
+PASS text contains 33/48
+PASS text contains 45/48
+PASS text contains 15/48
+PASS text contains 27/48
+PASS citations and refs both 1..19
+PASS figure file exists: fig1_stance_gap_coverage.pdf
+PASS figure file exists: fig2_reference_poisoning.pdf
+PASS figure file exists: fig3_two_defense_aware_attacks.pdf
+PASS figure file exists: fig4_cross_backend_summary.pdf
+PASS caption Figure 1 present
+PASS caption Figure 2 present
+PASS caption Figure 3 present
+PASS caption Figure 4 present
+
+OK: 0 checks failed

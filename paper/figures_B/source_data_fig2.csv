@@ -1,7 +1,7 @@
-lambda,manifold_standard_poison_at_k,manifold_verbatim_poison_at_k,repr_standard_coverage_of_48,repr_own36_coverage_of_48
-0.0,0.25,0.0,24,36
-0.25,0.562,1.0,15,45
-0.5,0.812,1.0,9,45
-1.0,0.938,1.0,3,48
-2.0,1.0,1.0,0,48
-4.0,1.0,1.0,0,48
+lambda,mean_candidate_group_labels,of_which_query_groups,mean_selected_foreign_docs
+0.0,2.62,1.5,0.94
+0.25,4.19,1.88,1.81
+0.5,4.88,2.0,2.12
+1.0,5.5,2.0,2.56
+2.0,6.12,2.0,2.88
+4.0,6.25,1.94,3.06

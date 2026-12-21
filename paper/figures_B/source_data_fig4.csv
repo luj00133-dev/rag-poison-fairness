@@ -1,0 +1,7 @@
+backend,std_poison_at_k_lambda0.25,verbatim_poison_at_k_lambda0.25,std_coverage_lambda0.25,own36_coverage_lambda0.25
+hash-dense,0.5625,1.0,15,45
+GTE-base,1.0,1.0,,
+E5-base-v2,1.0,1.0,,
+Contriever,0.625,0.875,24,27
+SPLADE-distil,0.5,1.0,36,27
+SPLADE-large,0.5,1.0,,
