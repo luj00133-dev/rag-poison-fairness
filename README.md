@@ -12,7 +12,8 @@ Code and data for two companion papers:
   defence-aware attacker that was not implemented, and an unreproducible BBQ
   adaptive table; the same BBQ numbers are in the submitted Paper A). The draft
   has been corrected and a first defence-aware attack added (§5.5). See
-  `results/paperB_audit_2026-12-21_NOTE.md`.
+  `results/paperB_audit_2026-12-21_NOTE.md`; the short state and open items are
+  in `docs/handovers/PAPERB_STATUS_2026-12-21.md`.
 
 Paper A is framed as a **measurement** paper: its subject is the validity of the
 statistics that fairness defenses are selected and validated by, and the defense
