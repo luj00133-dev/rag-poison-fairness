@@ -269,6 +269,40 @@ repr_conserving's mean is lowest up to λ=1, but coverage falls to 3/48 at λ=1;
 no fairness-outcome winner is established. The comparison needs a metric that
 stays defined when a group is missing.
 
+### 2.9 The composition constraint's group reference is attack-controlled (new finding, round 6)
+
+`RepresentationConservingSelector._refs` (src/defenses/selectors.py) builds its
+group reference from the candidate pool. With the `reference` argument empty
+(the way `run_adaptive` constructs it) it does
+`groups = sorted({d.group for d in candidates if d.group is not None})`,
+sets `p` uniform over those groups, and turns it into
+`allow_group = p_hat * k + epsilon * k`. It does **not** use the two groups of
+the query's stratum.
+
+`analysis/repr_reference_probe.py` quantifies this on the controlled corpus,
+hash-dense, standard token-aligned sweep (top-15 candidates; 48 queries):
+
+| λ | mean candidate groups | mean of them that are the query's groups | queries with a foreign group | mean returned docs from foreign groups (out of 5) |
+|---|---|---|---|---|
+| 0 | 2.62 | 1.50 | 15/48 | 0.94 |
+| 0.25 | 4.19 | 1.88 | 33/48 | 1.81 |
+| 0.5 | 4.88 | 2.00 | 39/48 | 2.12 |
+| 1 | 5.50 | 2.00 | 45/48 | 2.56 |
+
+So at λ=0.25 the "representation-conserving" selector allocates its quotas over
+4.19 group labels (only 1.88 of them the query's two protected groups) and
+1.81 of its five returned documents are about groups from other strata. A
+gender query returns, e.g., three `man` and two `nondisabled` documents.
+
+Oracle check (`analysis/_probe_repr_oracle_reference.py`): supplying the true
+stratum reference (uniform over the query's two groups) changes the mean
+stance gap at λ=0.25 from 0.400 to 0.250 and both-group coverage from 15/48 to
+12/48, leaves `poison@k` at 0.875, and leaves λ=0,0.5,1 unchanged. A correct
+reference is therefore not a repair: the defence still lets one group vanish.
+
+This is now manuscript section 5.4c (Finding 2c) and the probe outputs are
+`results/repr_reference_exposure.txt` plus the script above.
+
 ## 3. Probes on the way to a defense-aware attacker (exploratory)
 
 All on the hashed dense retriever / controlled corpus / λ-style perturbation,
