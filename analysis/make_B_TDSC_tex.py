@@ -199,6 +199,12 @@ SECTION_LABELS = {
 }
 
 
+def de_escape_citation_brackets(tex: str) -> str:
+    """Pandoc emits {[}1{]}; a raw-TEX language checker counts the braces as
+    punctuation errors.  These are plain numeric citations, not optional args."""
+    return tex.replace("{[}", "[").replace("{]}", "]")
+
+
 def resolve_section_refs(tex: str) -> str:
     """IEEEtran numbers sections with Roman/letters, so the markdown's
     "§5.4.2" would point at nothing in the two-column PDF.  Replace every
@@ -223,6 +229,7 @@ def main() -> int:
     tex = attach_table_captions(tex)
     tex = tidy_headings(tex)
     tex = resolve_section_refs(tex)
+    tex = de_escape_citation_brackets(tex)
     tex = re.sub(r"Figure (\d+[a-z]?)", r"Fig. \1", tex)
     tex = tex.replace("\\begin{document}",
                       "\\renewcommand{\\thetable}{\\arabic{table}}\n\\begin{document}", 1)

@@ -168,6 +168,40 @@ follows the same layout rules. Checks:
 - author biographies are optional for journals per current CS author information,
   so we did not invent one; author names are in upper/lower case as required.
 
+## Enago language-precheck triage (2026-12-21)
+
+The author uploaded `paperB_TDSC.tex`; the portal's Enago check returned
+Global 69 / Correctness 39 (239 correctness alerts) on the raw TEX. I fetched
+the detailed report from the link embedded in the downloaded PDF and reviewed
+all 255 alert entries. This is a pre-submission language tip, not an editor
+decision or hard gate.
+
+- Most alerts are artifacts of the checker reading raw LaTeX as prose:
+  `{[}1{]}` citation escapes, `\ref{...}` labels as long hyphenated words,
+  `() = 0.25` where math symbols were dropped, `_` in identifiers, and
+  `\emph`/`\texttt` markup. At least 152 of 255 alerts are directly tied to
+  such markup/math/code in our triage.
+- Some suggestions are simply wrong English: "Ways" -> "-Way",
+  "adversarially" -> "adversarily", "all three rise" -> "all three rises".
+  Do not accept them or use auto-rewrite on the source.
+- Genuine minor wording fixes were applied to the manuscript: "replace by" ->
+  "replace with"; "can all enter" -> "can enter all of"; "pays essentially
+  nothing" -> "essentially pays nothing"; "a worthwhile follow-up";
+  "has a gap of 1.000"; "all outputs"; "both corpora run to completion on CPU";
+  and US spellings favourable/unfavourable/favoured -> favorable/unfavorable/
+  favored, grey -> gray. Technical names (`SPLADE-distil`, `nanmean`,
+  `back-ends`, `pretrained`, `non-adaptive`) were left unchanged.
+- Pandoc's `{[}...{]}` citation escapes were removed from the TEX, so a repeat
+  language check will no longer count those braces.
+- Source and PDF were rebuilt: 11 pages, 0 errors / 0 undefined refs / 0 overfull;
+  the TEX still contains the math and `\ref` commands, so the automated score
+  will never be 100 solely because of that.
+
+If the portal permits replacing the file, upload the revised
+`paper/latex/paperB_TDSC.tex`; otherwise proceed, because this precheck is
+advisory. Saved evidence: `results/language_check_report_2026-12-21.pdf` and
+`results/language_check_details.json`.
+
 ## What to upload for the initial TDSC submission
 
 1. `manuscript_B_TDSC_submission.pdf` — main manuscript (11 pages, IEEEtran two-column).
