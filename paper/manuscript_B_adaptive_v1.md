@@ -1,4 +1,4 @@
-# The Fragility of Fair Retrieval Under Embedding-Space Poisoning: A Six-Back-End Sweep and a Defense-Aware Attack on Off-Manifold Filtering
+# Two Ways Retrieval-Fairness Defenses Fail Under a Defense-Aware Attacker: Off-Manifold Bypass and Reference Poisoning
 
 **Author**: Lu Jiang
 **Affiliation**: School of Electronic and Optical Engineering, Nanjing University of Science and Technology
@@ -10,18 +10,17 @@
 > results and code; see `results/paperB_audit_2026-12-21_NOTE.md` for the full audit.
 > The claims that the static defence ranking *inverts*, that a defence's penalty
 > acted as the attacker's constraint, and that the reported sweep used a defence-aware
-> adaptive attacker are withdrawn. The sweep is a strength sweep; §5.5 adds a
-> defence-aware attack against the manifold filter. "Static advantage" statements
-> hold on `poison@k`; on the fairness outcome (`stance_gap`) the mean over defined
-> queries favours `repr_conserving`, but its coverage falls to 15/48 at λ = 0.25 and
-> 3/48 at λ = 1 because one group is absent (§5.4b). The paper also overlaps with
-> Paper A (under review) and is not submission-ready until it has a distinct contribution.
+> adaptive attacker are withdrawn. The paper now leads with two defense-aware results:
+> (i) a verbatim-copy attack on the off-manifold filter (§5.5) and (ii) reference
+> poisoning of the representation-conserving selector (§5.4c). The strength sweep is
+> the baseline and overlaps Paper A (under review); this is still a draft, not a
+> submitted manuscript.
 
 ---
 
 ## Abstract
 
-Defenses that protect the retrieval layer of retrieval-augmented generation (RAG) against fairness-targeted poisoning are evaluated almost exclusively against attackers who do not know the defense. In the security literature this is a well-understood insufficiency: a defense whose robustness is demonstrated only against a static adversary has not been shown to be robust. We evaluate three representative defenses against an embedding-space poisoning attack whose strength is swept, on two corpora and six retrieval back-ends, and we build a defense-aware attacker for the defense that leads on adversarial inclusion.
+Defenses that protect the retrieval layer of retrieval-augmented generation (RAG) against fairness-targeted poisoning are evaluated almost exclusively against attackers who do not know the defense. In the security literature this is a well-understood insufficiency: a defense whose robustness is demonstrated only against a static adversary has not been shown to be robust. We ask which of three representative defenses survive an attacker who knows the defense. The strength-swept baseline is in a companion measurement paper; here we build two defense-aware attacks and measure what they defeat.
 
 We study three representative defenses — multi-query consistency (query randomization with ensemble aggregation), off-manifold filtering (calibrated density estimation in embedding space), and representation-conserving selection (a constrained re-ranker over group composition and within-group stance) — against an attacker that perturbs injected-passage embeddings along a query-derived direction at a swept strength. The evaluation is run on two corpora — a controlled corpus with an exact clean reference, and BBQ, a naturally written bias benchmark — and on **six retrieval back-ends**: our own feature-hashing dense retriever, GTE-base, E5-base-v2, Contriever, and SPLADE at both distil and efficient-large size (a learned sparse retriever).
 
