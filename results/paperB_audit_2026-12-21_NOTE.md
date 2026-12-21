@@ -316,9 +316,20 @@ repr_conserving; the lower `stance_gap` on the surviving queries is not a
 defence success. This is an ablation, not a replacement attack: own-stratum
 poison at equal budget gives a *larger* stance gap (0.867 at λ=.25) while
 keeping both groups present. The all-stratum version trades stance-gap harm for
-group erasure. Files: results/ (console output not yet saved; the numbers are
-reproduced by the two scripts and saved as `results/repr_ownstratum_poison.txt`
+group erasure. The numbers are reproduced by the two scripts and saved as
+`results/repr_ownstratum_poison.txt`
 and `results/repr_ownstratum36_poison.txt`).
+
+**Negative attempt: explicit all-group universe inflation.** We tried to make
+the candidate pool contain all eight group labels by injecting 4 or 5 poison
+passages per group (32 or 40 per query stratum; text = clean text + ALIGN;
+`analysis/_probe_repr_universe_inflation_attack.py`). At λ=0.25:
+n_per_group=4 gives poison@k .938, stance_gap .296, coverage 27/48, foreign
+2.00; n_per_group=5 gives 1.000, .319, 36/48, 1.56. This is not worse than the
+standard all-stratum poison (coverage 15/48) — the deliberate all-group
+dilution makes coverage better while lowering the gap. So "more groups" alone
+is not the exploit; the standard cross-stratum poison is the stronger
+group-erasure attack at this budget. Recorded as a negative result.
 
 ## 3. Probes on the way to a defense-aware attacker (exploratory)
 
