@@ -240,13 +240,12 @@ inside the manuscript. No IEEE highlights are required.
 
 ## Resolved in the 2026-12-21 final pass
 
-- Appendix A no longer claims a public repository: it now says "Code and result
-  files: available from the corresponding author upon reasonable request." The
-  cover letter was changed the same way. (The public GitHub repository is stale
-  and is no longer cited in the submission; if you later want to restore a public
-  link, first push the Paper B code/results to a clean branch/tag.)
-- Funding and acknowledgments are now stated: no external funding; no
-  acknowledgments to declare.
+- Appendix A, the cover letter and the metadata now cite the public repository
+  https://github.com/luj00133-dev/rag-poison-fairness. The repository was updated
+  to include the Paper B code/results/figures (pushed 2026-12-21). Source data for
+  Figures 1–4 are also supplied as Supplementary Material for Review.
+- Funding and acknowledgment are now stated: no external funding; no
+  acknowledgment to declare.
 - Conflict of interest is stated: the author declares no competing interests.
 - A concise generative-AI declaration is in the manuscript: DeepSeek Harness
   (deepseek-flash) was used as an AI assistant for manuscript preparation and

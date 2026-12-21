@@ -20,7 +20,7 @@ account password to the assistant.**
 - **Funding:** no external funding
 - **Acknowledgments:** none
 - **Conflict of interest:** the author declares no competing interests
-- **Data/code availability:** available from the corresponding author upon reasonable request
+- **Data/code availability:** https://github.com/luj00133-dev/rag-poison-fairness ; source data for Figures 1–4 are also supplied as Supplementary Material
 - **Generative-AI declaration:** included in the manuscript (DeepSeek Harness / deepseek-flash; author reviewed and takes responsibility)
 
 ## What only the author can do in the IEEE system

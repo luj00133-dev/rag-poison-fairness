@@ -359,7 +359,7 @@ python analysis/defense_aware_attack.py \
     --label "controlled corpus, Contriever, k=5"
 ```
 
-Code and result files: available from the corresponding author upon reasonable request.
+Code, source data, and result files: **https://github.com/luj00133-dev/rag-poison-fairness**.
 
 No GPU is required; both corpora run to completion on CPU in under three minutes.
 The six-back-end adaptive sweep of §5.2.1 is reproduced by:
