@@ -7,6 +7,13 @@ Code and data for two companion papers:
 - **Paper B** — *The Fragility of Fair Retrieval Under an Informed Attacker: Why
   Randomized and Composition-Constrained RAG Defenses Do Not Survive Adaptation*
 
+  **2026-12-21:** Paper B was audited against the committed results and code and
+  found to contain claims the data do not support (a "ranking inversion", a
+  defence-aware attacker that was not implemented, and an unreproducible BBQ
+  adaptive table; the same BBQ numbers are in the submitted Paper A). The draft
+  has been corrected and a first defence-aware attack added (§5.5). See
+  `results/paperB_audit_2026-12-21_NOTE.md`.
+
 Paper A is framed as a **measurement** paper: its subject is the validity of the
 statistics that fairness defenses are selected and validated by, and the defense
 failure it reports is a proved consequence of that measurement failure rather
@@ -33,7 +40,7 @@ on commodity hardware and isolates the mechanism from generator behaviour.
 | Text-attack susceptibility tracks **sparsity**, not "neuralness" — but sparsity is a correlate, not a law | controlled | Finding 7 |
 | Susceptibility is **not monotone in encoder size**: GTE-base 0.0625 → GTE-large 0.5000, E5 0.0625 → 0.0000 | controlled | §5.6, Finding 11 |
 | The scale effect is **not geometric**: identical anisotropy and effective dimensionality | controlled | Table 12 |
-| No defense survives a defense-aware attacker, on any of 6 back-ends | both | Paper B |
+| No defense survives the strength-swept embedding perturbation, on any of 6 back-ends | both | Paper A §6.4; Paper B §5.2 (revised) |
 
 Key numbers: 0.1% injection (8 passages) reaches 68.75% adversarial inclusion on
 the controlled corpus; R1-only defense gives `poison@k` *identical* to no

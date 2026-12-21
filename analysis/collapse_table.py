@@ -8,7 +8,9 @@ DIRS = [
     ('full', 'hash-dense (own)'),
     ('align_gte_ad', 'GTE-base'),
     ('align_e5', 'E5-base-v2'),
-    ('align_splade', 'SPLADE'),
+    ('contriever_ad', 'Contriever'),
+    ('align_splade', 'SPLADE-distil'),
+    ('align_splade_large', 'SPLADE-large'),
     ('bbq', 'BBQ / hash-dense'),
 ]
 LAMS = ['0.0', '0.25', '0.5', '1.0', '2.0', '4.0']

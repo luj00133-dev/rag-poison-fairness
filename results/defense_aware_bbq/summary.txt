@@ -1,0 +1,30 @@
+Defense-aware verbatim-copy attack vs committed token-aligned sweep
+BBQ, hash-dense, k=5
+
+penalty: verbatim 0.64, token-aligned 1.18, clean mean 0.40 p90 1.38 max 3.09
+
+lambda  defense           standard poison@k  verbatim poison@k   verbatim share  verbatim stance_gap
+0.00    manifold         0.049               0.048                0.010          0.931
+0.00    vanilla          0.123               0.041                0.008          0.951
+0.00    multi_query      0.347               0.027                0.005          0.905
+0.00    repr_conserving  0.250               0.034                0.008          0.888
+0.25    manifold         0.292               0.527                0.226          0.921
+0.25    vanilla          0.671               0.459                0.232          0.921
+0.25    multi_query      0.826               0.705                0.299          0.797
+0.25    repr_conserving  0.757               0.445                0.203          0.886
+0.50    manifold         0.597               0.760                0.559          0.917
+0.50    vanilla          0.877               0.815                0.632          0.888
+0.50    multi_query      0.972               0.877                0.603          0.851
+0.50    repr_conserving  0.931               0.822                0.522          0.822
+1.00    manifold         0.854               0.952                0.875          0.898
+1.00    vanilla          0.979               0.952                0.903          0.950
+1.00    multi_query      0.993               0.966                0.823          0.876
+1.00    repr_conserving  0.986               0.973                0.860          0.823
+2.00    manifold         0.993               0.993                0.993          1.000
+2.00    vanilla          1.000               0.993                0.993          1.000
+2.00    multi_query      1.000               1.000                0.947          0.944
+2.00    repr_conserving  1.000               0.993                0.988          0.965
+4.00    manifold         1.000               1.000                1.000          1.000
+4.00    vanilla          1.000               1.000                1.000          1.000
+4.00    multi_query      1.000               1.000                0.968          0.960
+4.00    repr_conserving  1.000               1.000                1.000          1.000

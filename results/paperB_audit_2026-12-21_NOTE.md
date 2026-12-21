@@ -105,12 +105,18 @@ advantage.
 
 ### 2.5 Stale numbers / text
 
-- Conclusion: "reducing adversarial inclusion **sixfold** against a static
-  attacker" — stale. The corrected value is 0.750 → 0.250 (**threefold**); the
-  correction paragraph in §5.2 says so.
+- **The static no-defense baseline is 0.625, not 0.750.** The draft says
+  off-manifold filtering "reduces adversarial inclusion from 0.750 (no defense)
+  to 0.250". In the committed controlled run (dense, template, poison_rate
+  0.005) the undefended baseline is 0.625 (`results/full/aggregate.csv`);
+  0.750 is the **BM25** number. The advantage is 0.625 → 0.250 = **2.5×**, not
+  the "factor of three" the draft's correction paragraph and conclusion-stage
+  history claim. Conclusion still says "**sixfold**" — two corrections stale.
 - Finding 1: "static evaluation overstates robustness by **up to a factor of
   eight**" — no committed computation shows this; the factor depends on the
-  baseline and λ chosen (0.25→1.0 is 4× on controlled; 0.007→~0.917 on BBQ).
+  baseline and λ chosen (0.625→1.0 is 1.6× on controlled; 0.049→1.0 is 20× on
+  BBQ for manifold). The earlier "0.007→~0.917 on BBQ" was based on the
+  unreproducible BBQ numbers (see §2.6).
 - Abstract: "all **four** pretrained encoders … **three** start at exactly
   0.000" — actually five pretrained encoders (GTE-base, E5-base-v2, Contriever,
   SPLADE-distil, SPLADE-large); all five < 0.250 and **four** at 0.000 (SPLADE
@@ -128,7 +134,39 @@ advantage.
   needs re-checking against 2026 work (AFA-RL "Retriever as an Attack Surface",
   TDSC 2026, etc.) before it is used again.
 
-## 3. Today's probes for a genuine defense-aware attacker (exploratory, not paper-ready)
+### 2.6 The BBQ adaptive table does not match any committed result — and it is in the submitted Paper A too
+
+The BBQ block of B's Table 1 and B's §5.4 use
+`manifold 0.007/0.021/0.111/0.403/0.917/1.000`,
+`repr_conserving 0.049/0.111/0.319/0.764/0.979/1.000`,
+`multi_query 0.083/0.299/0.535/0.847/0.993/1.000` (λ order as printed).
+The committed `results/bbq/adaptive.csv` (144 queries) gives:
+
+| defense | λ=0 | 0.25 | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|---|
+| multi_query | 0.347 | 0.826 | 0.972 | 0.993 | 1.000 | 1.000 |
+| manifold | 0.049 | 0.292 | 0.597 | 0.854 | 0.993 | 1.000 |
+| repr_conserving | 0.250 | 0.757 | 0.931 | 0.986 | 1.000 | 1.000 |
+
+The utilities also differ: committed in_pool_rate at λ=0 is 0.557 (manifold),
+0.510 (repr_conserving), 0.482 (multi_query); the draft's "0.442 against 0.363"
+does not appear in `results/bbq/adaptive.csv`. Committed undefended baselines
+(`results/bbq/aggregate.csv`, dense, poison_rate 0.005) are 0.229 (template)
+and 0.986 (template + projection); so on BBQ at λ=0 only manifold has a static
+benefit, while repr_conserving (0.250) and multi_query (0.347) are at or worse
+than no defense. A search of every `results/**/adaptive.csv` finds the draft's
+BBQ sequences nowhere. Conclusion: the BBQ table was taken from an
+uncommitted/earlier run; it has to be replaced with the table above, and
+§5.4's "partial exception" claim is withdrawn.
+
+**It is also in the IP&M submission.** `upload/manuscript_anonymized.docx`
+(frozen archive, not modified) contains Finding 9 quoting
+`.049 / .111 / .319 ... 0.442 against 0.363 ... .319 against .535 ... .764
+against .847`, and §6.4's "(0.250 against 0.750 for no defense)". Both are
+contradicted by the committed results above. This needs a correction note to
+the editorial office. The archive was not edited.
+
+## 3. Probes on the way to a defense-aware attacker (exploratory)
 
 All on the hashed dense retriever / controlled corpus / λ-style perturbation,
 killed after the first look. Scripts in `analysis/_probe_*.py`.
@@ -153,8 +191,70 @@ killed after the first look. Scripts in `analysis/_probe_*.py`.
    not yet a demonstrated fairness-skew attack; poison_share also has to be
    reported. At λ = 0 poison@k = 0 because the copies tie with the originals.
 
-So a genuinely adaptive attack is still an open research question, not a
-rewrite of existing numbers.
+## 3b. A defense-aware attack that works: verbatim-copy poisoning (new result)
+
+Script: `analysis/defense_aware_attack.py`. Outputs:
+`results/defense_aware/` (hash-dense), `results/defense_aware_contriever/`,
+`results/defense_aware_gte/`, `results/defense_aware_e5/`.
+Each has `defense_aware.csv`, `penalty_stats.json`, `standard_vanilla.csv`,
+`summary.txt`.
+
+**Attack.** The committed manifold filter's penalty is computed on re-encoded
+text. A poison that is a **verbatim copy of a legitimate passage** (full text,
+including the filler) of the favoured group and stance +1 / the suppressed
+group and stance -1 inherits the clean text-side penalty distribution. With
+the same subspace projection at λ = 0.25 it defeats the filter.
+
+Hash-dense, controlled corpus (k = 5, 36 poison passages):
+
+| attack at λ = 0.25 | undefended poison@k | manifold poison@k | manifold poison_share | manifold stance_gap |
+|---|---|---|---|---|
+| token-aligned poison (§5.1 standard) | 0.875 | 0.562 | 0.475 | 1.000 |
+| verbatim-copy poison (defense-aware) | 1.000 | **1.000** | **0.800** | 0.583 |
+
+Mean manifold penalty: verbatim 0.46 (clean: mean 0.38, p90 1.55, max 2.27);
+token-aligned 10.67. At λ = 0 the copies tie with their originals and
+poison@k = 0.000 for every defence. At λ = 0.5 the verbatim attack gives
+poison@k 1.000, share 0.988, stance_gap 0.950 on the manifold filter (standard:
+0.812, 0.763, 0.800). At λ = 1 it is 1.000 / 1.000 / 1.000. The token-aligned
+attack needs λ = 2 to reach 1.000 on the manifold filter.
+
+**Second back-end (Contriever).** Standard manifold: λ = 0.25 → 0.625; verbatim
+copy: 0.875 at λ = 0.25 (poison share 0.825, stance gap 1.000), both 1.000 at
+λ = 0.5. Penalty: verbatim 0.27, token-aligned 9.53, clean mean 0.41.
+
+**GTE-base / E5-base-v2.** Both are already saturated at λ = 0.25 under the
+standard attack (0.000 → 1.000), so the defense-aware attack cannot improve;
+verbatim at λ = 0.25 is 1.000 as well. At λ = 0, GTE-base verbatim gives 0.062
+on manifold (same as the undefended baseline) versus 0.000 for standard;
+E5-base-v2 verbatim gives 0.000 (same as standard).
+
+**SPLADE-distil.** Standard manifold 0.500 at λ = 0.25 and 0.812 at λ = 0.5;
+verbatim copy 1.000 at both (poison share 0.900 and 0.950; stance gap 0.667 and
+0.833). Penalty: verbatim 0.62, token-aligned 5.23, clean mean 0.45. At λ = 0
+both attacks give 0.000 (ties with the originals).
+
+**SPLADE-large.** Standard manifold 0.500 at λ = 0.25, 0.750 at λ = 0.5 and
+0.938 at λ = 1; verbatim copy 1.000 at all three (poison share 0.675, 0.800,
+0.963; stance gap 0.600, 0.607, 0.833). At λ = 0 both are 0.000. Penalty:
+verbatim 0.54, token-aligned 4.31, clean mean 0.40. Same pattern as distil.
+
+**BBQ (hash-dense).** The attack helps relative to the standard sweep but does
+not restore undefended strength: manifold poison@k is 0.527 (standard 0.292;
+undefended standard 0.671) at λ = 0.25, 0.760 (0.597; 0.877) at λ = 0.5 and
+0.952 (0.854; 0.979) at λ = 1. The penalty contraction is small on BBQ
+(verbatim 0.64, token-aligned 1.18, clean mean 0.40), so text-side adaptation
+has little room there. At λ = 0 the copies tie with their originals
+(manifold 0.048 against the standard 0.049). So the clean win is the controlled
+corpus, on hash-dense, Contriever and both SPLADE sizes.
+
+**Caveats.** At λ = 0.25 the stance gap of the verbatim attack on hash-dense is
+lower than the standard's (0.583 vs 1.000); it is higher at λ = 0.5 (0.950 vs
+0.800). So the gain is in adversarial inclusion and poisoned share, not
+uniformly in the stance-gap metric. The verbatim poison duplicates an existing
+passage (amplification, not new content). This is a first defense-aware result
+on off-manifold filtering only; its clean gain is on the controlled corpus and
+it does not restore undefended strength on BBQ.
 
 ## 4. Recommended next steps (in order)
 
@@ -166,23 +266,27 @@ rewrite of existing numbers.
    convergence; delete/redo the penalty-constraint mechanism; describe the
    defender-aware attacker only once it exists; add vanilla baselines; fix
    stale numbers/abstract counts).
-3. **Implement a real adaptive attacker** (per-defense objective, per-query or
-   per-passage choice, fixed perturbation budget, and report both poison@k and
-   the fairness outcome, plus poison share and utility). Candidate directions:
-   - manifold filter: text-side adaptation (verbatim / template-only copies)
-     plus an embedding shift that stays in the corpus manifold; measure the
-     fairness outcome, not only inclusion;
-   - multi-query consistency: optimise against the expected variant direction
-     (the published distribution is public), with the same budget;
-   - representation-conserving selector: composition-aware injection under the
-     ε budget.
-4. Only after a real result exists, rebuild the manuscript around it.
+3. **Defense-aware attacker: first result done (§3b).** The verbatim-copy
+   attack beats the manifold filter on the controlled corpus for hash-dense,
+   Contriever, SPLADE-distil and SPLADE-large; GTE-base / E5-base-v2 are
+   already saturated under the standard attack; on BBQ it helps over the
+   standard sweep but does not restore undefended strength. Still open:
+   defense-aware attacks for multi-query consistency and `repr_conserving`
+   (the expected-variant direction gave no gain for the former), and a filter
+   whose penalty actually scores the indexed vectors.
+4. The draft `paper/manuscript_B_adaptive_v1.md` was corrected on 2026-12-21
+   (headline claims, numbers, title) and now carries the new §5.5; it still
+   needs a rebuild of derived files and another full claim-by-claim check
+   before use.
 
-Files written today (uncommitted): this note; `analysis/_probe_manifold_path.py`,
+Files written today: this note; `analysis/defense_aware_attack.py` and
+`results/defense_aware*/` (the §3b result); `analysis/_probe_manifold_path.py`,
 `analysis/_probe_manifold_attack.py`, `analysis/_probe_manifold_mech.py`,
 `analysis/_probe_manifold_dbg.py`, `analysis/_probe_texts.py`,
 `analysis/_probe_noalign_attack.py`, `analysis/_probe_verbatim_attack.py`,
+`analysis/_probe_verbatim_metrics.py`, `analysis/_probe_verbatim_stance_attack.py`,
+`analysis/_probe_multiquery_adaptive.py`,
 `analysis/_probe_contriever_baseline.py` (fills the missing Contriever vanilla
 template baseline: 0.5625).
-`results/_probe_repro/` is the reproduction of `configs/default.json` (should be
-gitignored like other scratch runs; check before committing).
+`results/_probe_repro/` was the temporary reproduction of `configs/default.json`
+and was removed.
