@@ -4,7 +4,7 @@
 **Affiliation**: School of Electronic and Optical Engineering, Nanjing University of Science and Technology
 **Corresponding author**: Lu Jiang (lujiang12@njust.edu.cn; luj00133@gmail.com). ORCID: 0009-0001-0717-2732.
 
-**Target venue**: IEEE Transactions on Dependable and Secure Computing / IEEE Transactions on Information Forensics and Security
+**Target venue**: IEEE Transactions on Dependable and Secure Computing (TDSC), primary; IEEE Transactions on Information Forensics and Security (TIFS), alternative.
 
 > **Working revision, 2026-12-21.** This draft has been corrected against the committed
 > results and code; see `results/paperB_audit_2026-12-21_NOTE.md` for the full audit.
@@ -54,12 +54,12 @@ We therefore evaluate three representative defenses from this family against an 
 
 **Contributions.**
 
-1. A six-back-end robustness evaluation of three retrieval-fairness defenses under a strength-swept embedding-space poisoning attack, with the undefended baseline reported alongside each defense (§5).
-2. The demonstration that **the `poison@k` ordering is preserved while every defense is driven to complete adversarial inclusion**, and that only off-manifold filtering has a static `poison@k` advantage. On `stance_gap` the mean over defined queries is lowest for `repr_conserving` up to λ = 1, but coverage falls to 15/48 at λ = 0.25 and 3/48 at λ = 1, so no fairness-outcome winner is claimed (§5.2, §5.4b).
-3. A defense-aware attacker against off-manifold filtering: a verbatim passage copy plus a small embedding shift reaches `poison@k` 1.000 at λ = 0.25 against the filter, where the standard attack reaches 0.562 and needs λ = 2 to reach 1.000. Controlled corpus, hash-dense back-end, pilot (§5.5).
-4. What public randomisation can and cannot buy against an attacker that knows the distribution (§4), and the observation that the committed manifold-filter penalty is computed on re-encoded text, so the perturbed index vectors are never scored by it (§5.3).
-5. Evidence that the representation-conserving selector's group reference is attack-controlled: at λ = 0.25 its candidate pool contains 4.19 group labels per query, only 1.88 of them the query's own groups, and 1.81 of its five returned documents are about groups outside the query's stratum (§5.4c).
-6. A concrete reporting protocol for the evaluation of retrieval-fairness defenses (§6).
+1. **A defense-aware attack on off-manifold filtering.** The filter's penalty is computed on re-encoded text, not on the perturbed index vectors. Replacing the token-aligned poison by a verbatim copy of a legitimate passage (plus a small subspace shift) raises `poison@k` on the filter from 0.562 to 1.000 at λ = 0.25 on the controlled corpus; the standard attack needs λ = 2 for the same. The gain replicates on Contriever and both SPLADE sizes; GTE-base and E5-base-v2 are already saturated; on BBQ the attack beats the standard sweep but not the undefended baseline (§5.5).
+2. **Reference poisoning of the representation-conserving selector.** Its group reference is derived from the candidate pool: at λ = 0.25 that pool has 4.19 group labels per query (only 1.88 are the query's own) and 1.81 of the five returned documents are about groups outside the query's stratum. On hash-dense, an own-stratum same-budget ablation raises both-group coverage from 15/48 to 45/48; Contriever and SPLADE-distil replicate partially or only at high λ (§5.4c).
+3. **A fairness-outcome measurement result.** `stance_gap` is undefined when a protected group is absent; for `repr_conserving` its coverage falls from 24/48 to 15/48, 9/48 and 3/48 at λ = 0.25, 0.5 and 1 (clean retrieval: 27/48). A missing gap is not a defense success; no fairness-outcome winner is claimed (§5.4b).
+4. A concrete reporting protocol for the evaluation of retrieval-fairness defenses (§6).
+
+**Relation to the companion paper.** The companion measurement paper [19] establishes that the aggregate fairness statistics are adversarially invariant and reports the strength-swept inclusion curves that this paper uses as its baseline. We do not re-claim that sweep as a contribution: it is the baseline that the two defense-aware attacks are measured against. The new claims are the attacks, the mechanism results behind them, and the fairness-outcome caveats.
 
 ---
 
@@ -113,7 +113,7 @@ with $\bar{q}$ the mean query direction. The attacker sweeps $\lambda \in \{0, 0
 
 **Strength sweep.** For each defense we report `poison@k` at every $\lambda$ in the same grid. The perturbation direction and size are the same for all three defenses, and the same block of injected passages is perturbed; no parameter is chosen using the defense's scoring function. This is a strength sweep of one attack direction, not a defense-aware attacker. Section 5.5 constructs a defense-aware attacker for the one defense with a static `poison@k` advantage. Robustness is reported as `poison@k` as a function of $\lambda$; a defense is robust to the extent that this curve stays low as $\lambda$ grows. The fairness outcome is a separate metric, reported in §5.4b.
 
-### 5.2 Every defense reaches complete inclusion; the static `poison@k` ordering is preserved
+### 5.2 Baseline: every defense reaches complete inclusion; the static `poison@k` ordering is preserved
 
 **Table 1.** `poison@k` under the strength-swept embedding perturbation. Best (lowest) value per column in bold. The undefended baseline at $\lambda = 0$ (the same template attack without a defense) is 0.625 on the controlled corpus and 0.229 on BBQ; `multi_query` is scored after its own aggregation and is worse than undefended at $\lambda = 0$.
 
@@ -143,7 +143,7 @@ The natural corpus shows the same pattern. Here too only off-manifold filtering 
 
 **Finding 1.** No defense in this family prevents adversarial inclusion under a strength-swept embedding perturbation. The failure point is reached within $\lambda \le 2$ on the controlled corpus (within $\lambda \le 4$ on BBQ), and the defenses converge to identical complete failure on `poison@k`. Only off-manifold filtering has a static `poison@k` advantage, and it is gone by $\lambda = 2$; `multi_query` is worse than no defense at $\lambda = 0$ and `repr_conserving` equals it. On `poison@k`, static evaluation overstates the robustness of the whole family but does not *invert* the ordering: the static order is preserved at every $\lambda$ until saturation. The fairness outcome (`stance_gap`) is defined on a varying subset of queries (§5.4b): on the defined ones `repr_conserving` is lowest up to $\lambda = 1$, but coverage falls from 24/48 at $\lambda = 0$ to 3/48 at $\lambda = 1$, so this is not a verified fairness-outcome advantage.
 
-### 5.2b Collapse abruptness varies across encoders without a single predictor
+### 5.2b Baseline across back-ends: collapse abruptness varies without a single predictor
 
 The results above use our own feature-hashing dense retriever. Because we expected the *shape* of the collapse — not merely its endpoint — to depend on the encoder, we repeated the sweep on five further back-ends: **GTE-base** (used by the closest prior work on fairness-aware retrieval optimisation [5]), **E5-base-v2** [4, 6], **Contriever** [8], and **SPLADE** at distil and efficient-large size, a learned *sparse* retriever. Including SPLADE is what makes the comparison diagnostic: it is a trained neural encoder, like GTE and E5, but its representation is sparse, like BM25's.
 

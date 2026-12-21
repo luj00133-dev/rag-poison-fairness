@@ -2,6 +2,24 @@
 
 Status: working plan, not a submission document.
 
+## Decisions (made 2026-12-21, delegated by the author)
+
+- **Keep Paper B as a standalone paper; do not fold it into Paper A.**
+- **Primary venue: IEEE TDSC. Alternative: IEEE TIFS.** The paper is framed as
+  a security evaluation of two defense-aware attacks, not as a measurement
+  paper (that is the companion A).
+- **Foreground the two defense-aware results** (§5.5 verbatim-copy attack on
+  the manifold filter; §5.4c reference poisoning / cross-stratum group
+  erasure). The six-back-end strength sweep is a baseline only; its detailed
+  tables stay in the current draft for reproducibility but are not claimed as
+  contributions. Its overlap with companion Paper A is acknowledged in the
+  introduction ("Relation to the companion paper").
+- **Titles/abstract/contributions changed accordingly**; the cut of the
+  detailed sweep into a compact baseline section (and final check of the
+  references to the companion) remains a copy-editing step.
+- Do not contact the IP&M editorial office without the author; the correction
+  draft and the corrected Paper A working source only exist locally.
+
 ## What is left after the audit
 
 The original Paper B story ("the static ranking of defenses inverts under
