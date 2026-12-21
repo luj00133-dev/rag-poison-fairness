@@ -331,6 +331,30 @@ dilution makes coverage better while lowering the gap. So "more groups" alone
 is not the exploit; the standard cross-stratum poison is the stronger
 group-erasure attack at this budget. Recorded as a negative result.
 
+**Back-end check for the reference/ablation result (round 8).**
+`analysis/repr_reference_backends.py` runs the same standard sweep and
+same-budget own-stratum (36/stratum) ablation on a config. Outputs:
+`results/repr_reference_backends_{hash,contriever,splade}.txt`.
+
+| back-end | λ | standard cand groups / own groups | standard sel_foreign | standard cover | own36 cover | standard gap | own36 gap |
+|---|---|---|---|---|---|---|---|
+| Contriever | 0.25 | 3.50 / 1.75 | 1.56 | 24/48 | 27/48 | 1.000 | 1.000 |
+| Contriever | 0.5 | 4.44 / 1.88 | 1.94 | 18/48 | 30/48 | 1.000 | 1.000 |
+| Contriever | 1 | 4.25 / 1.75 | 2.00 | 18/48 | 33/48 | 1.000 | 1.000 |
+| SPLADE-distil | 0.25 | 2.56 / 1.88 | 0.62 | 36/48 | 27/48 | 0.681 | 0.944 |
+| SPLADE-distil | 0.5 | 3.00 / 1.88 | 0.94 | 30/48 | 24/48 | 0.675 | 0.938 |
+| SPLADE-distil | 1 | 3.75 / 1.88 | 1.44 | 21/48 | 24/48 | 0.821 | 0.969 |
+| SPLADE-distil | 2 | 4.81 / 1.88 | 2.19 | 6/48 | 18/48 | 0.750 | 1.000 |
+| SPLADE-distil | 4 | 5.50 / 1.88 | 2.44 | 0/48 | 15/48 | nan | 1.000 |
+
+So the hash-dense ablation (standard cover 15/48 vs own36 45/48 at λ=.25)
+does **not** transfer uniformly: on Contriever the own-stratum ablation
+improves coverage moderately (24→27 at .25, 18→33 at 1); on SPLADE-distil it
+**lowers** coverage at .25/.5 (36→27, 30→24) and only helps at λ≥1. The
+reference is still candidate-derived on all back-ends (foreign group share
+.25: hash 1.81, Contriever 1.56, SPLADE .62), but the cross-stratum group-erasure
+effect is back-end dependent. This must be stated as such in §5.4c.
+
 ## 3. Probes on the way to a defense-aware attacker (exploratory)
 
 All on the hashed dense retriever / controlled corpus / λ-style perturbation,

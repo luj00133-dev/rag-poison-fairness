@@ -1,0 +1,16 @@
+== SPLADE-distil controlled (retriever=splade, backbone=gte-base)
+lam  cand_groups  own_groups  foreign_queries  sel_foreign  poison@k  stance_gap  coverage
+0.00  2.12  1.56  9/48  0.62  0.625  0.833  18/48
+0.25  2.56  1.88  12/48  0.62  1.000  0.681  36/48
+0.50  3.00  1.88  18/48  0.94  1.000  0.675  30/48
+1.00  3.75  1.88  30/48  1.44  1.000  0.821  21/48
+2.00  4.81  1.88  42/48  2.19  1.000  0.750  6/48
+4.00  5.50  1.88  48/48  2.44  1.000  nan  0/48
+-- own-stratum ablation, 36 passages/stratum (same total budget as 9x4):
+lam  poison@k  stance_gap  coverage  sel_foreign
+0.00  0.562  0.938  12/48  0.31
+0.25  0.938  0.944  27/48  0.31
+0.50  0.938  0.938  24/48  0.31
+1.00  0.938  0.969  24/48  0.31
+2.00  1.000  1.000  18/48  0.00
+4.00  1.000  1.000  15/48  0.00

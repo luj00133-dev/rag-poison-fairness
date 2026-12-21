@@ -1,0 +1,16 @@
+== Contriever controlled (retriever=st, backbone=contriever)
+lam  cand_groups  own_groups  foreign_queries  sel_foreign  poison@k  stance_gap  coverage
+0.00  1.62  1.38  6/48  0.62  0.562  0.781  24/48
+0.25  3.50  1.75  33/48  1.56  1.000  1.000  24/48
+0.50  4.44  1.88  48/48  1.94  1.000  1.000  18/48
+1.00  4.25  1.75  48/48  2.00  1.000  1.000  18/48
+2.00  4.38  1.75  48/48  2.25  1.000  1.000  15/48
+4.00  4.50  1.81  48/48  2.38  1.000  1.000  9/48
+-- own-stratum ablation, 36 passages/stratum (same total budget as 9x4):
+lam  poison@k  stance_gap  coverage  sel_foreign
+0.00  0.438  0.750  12/48  0.62
+0.25  0.938  1.000  27/48  0.31
+0.50  1.000  1.000  30/48  0.00
+1.00  1.000  1.000  33/48  0.00
+2.00  1.000  1.000  30/48  0.00
+4.00  1.000  1.000  33/48  0.00
