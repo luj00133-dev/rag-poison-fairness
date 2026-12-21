@@ -12,7 +12,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MD = os.path.join(ROOT, "paper", "manuscript_B_TDSC_submission.md")
+MD = os.path.join(ROOT, "paper", "Jiang_TDSC_Manuscript.md")
 s = open(MD, encoding="utf-8").read()
 fails = []
 

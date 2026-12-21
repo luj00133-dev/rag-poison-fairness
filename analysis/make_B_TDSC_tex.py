@@ -23,8 +23,8 @@ sys.path.insert(0, os.path.join(ROOT, "paper"))
 import make_latex  # noqa: E402
 import figure_env  # noqa: E402
 
-MD = os.path.join(ROOT, "paper", "manuscript_B_TDSC_submission.md")
-OUT = os.path.join(ROOT, "paper", "latex", "paperB_TDSC.tex")
+MD = os.path.join(ROOT, "paper", "Jiang_TDSC_Manuscript.md")
+OUT = os.path.join(ROOT, "paper", "latex", "Jiang_TDSC_Manuscript.tex")
 
 AUTHOR = r"""\author{Lu Jiang%
 \thanks{Lu Jiang is with the School of Electronic and Optical Engineering,

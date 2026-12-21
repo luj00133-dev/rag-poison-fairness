@@ -12,14 +12,14 @@ significant component and explicitly puts LLM security out of scope (checked
 
 | file | what it is |
 |---|---|
-| `manuscript_B_TDSC_submission.pdf` | **final review PDF: IEEEtran two-column, 11 pages, four figures** |
-| `latex/paperB_TDSC.tex` / `latex/paperB_TDSC.pdf` | LaTeX source and build output of the two-column PDF |
-| `manuscript_B_TDSC_submission.docx` | Word content version, single-column, 20 pages (not the formatted submission) |
-| `cover_letter_B_TDSC.pdf` | **upload-ready cover letter PDF (3 pages)** |
-| `cover_letter_B_TDSC.docx` | editable Word version of the cover letter |
-| `cover_letter_B_TDSC.md` | cover-letter source (author must confirm declarations) |
+| `Jiang_TDSC_Manuscript.pdf` | **final review PDF: IEEEtran two-column, 11 pages, four figures** |
+| `latex/Jiang_TDSC_Manuscript.tex` / `latex/Jiang_TDSC_Manuscript.pdf` | LaTeX source and build output of the two-column PDF |
+| `Jiang_TDSC_Manuscript.docx` | Word content version, single-column, 20 pages (not the formatted submission) |
+| `Jiang_TDSC_CoverLetter.pdf` | **upload-ready cover letter PDF (3 pages)** |
+| `Jiang_TDSC_CoverLetter.docx` | editable Word version of the cover letter |
+| `Jiang_TDSC_CoverLetter.md` | cover-letter source (author must confirm declarations) |
 | `TDSC_SUBMISSION_METADATA.md` | portal metadata to copy: title, abstract length, author, ORCID, corresponding-author and declarations |
-| `manuscript_B_TDSC_submission.md` | clean source (no audit/meta language; four figures embedded) |
+| `Jiang_TDSC_Manuscript.md` | clean source (no audit/meta language; four figures embedded) |
 | `figures_B/fig1_stance_gap_coverage.{pdf,png}` | Figure 1: coverage of the fairness outcome (source data `source_data_fig1.csv`) |
 | `figures_B/fig2_reference_poisoning.{pdf,png}` | Figure 2: reference poisoning (source data `source_data_fig2.csv`) |
 | `figures_B/fig3_two_defense_aware_attacks.{pdf,png}` | Figure 3: the two attack curves (source data `source_data_fig3.csv`) |
@@ -42,7 +42,7 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
 - The two-column PDF was compiled with MiKTeX pdflatex (3 passes): **0 errors,
   0 undefined references, 0 overfull boxes**. All 11 pages were rasterised and
   visually checked; figures and tables are in floats with their captions.
-- Build: `python analysis/make_B_TDSC_tex.py`, then `pdflatex paperB_TDSC.tex`
+- Build: `python analysis/make_B_TDSC_tex.py`, then `pdflatex Jiang_TDSC_Manuscript.tex`
   three times from `paper/latex/`.
 - QA renders: `paper/_figcheck/TDSC_page-01.png` to `TDSC_page-11.png` and
   `TDSC_contact_sheet.png`.
@@ -170,7 +170,7 @@ follows the same layout rules. Checks:
 
 ## Enago language-precheck triage (2026-12-21)
 
-The author uploaded `paperB_TDSC.tex`; the portal's Enago check returned
+The author uploaded `Jiang_TDSC_Manuscript.tex`; the portal's Enago check returned
 Global 69 / Correctness 39 (239 correctness alerts) on the raw TEX. I fetched
 the detailed report from the link embedded in the downloaded PDF and reviewed
 all 255 alert entries. This is a pre-submission language tip, not an editor
@@ -198,14 +198,14 @@ decision or hard gate.
   will never be 100 solely because of that.
 
 If the portal permits replacing the file, upload the revised
-`paper/latex/paperB_TDSC.tex`; otherwise proceed, because this precheck is
+`paper/latex/Jiang_TDSC_Manuscript.tex`; otherwise proceed, because this precheck is
 advisory. Saved evidence: `results/language_check_report_2026-12-21.pdf` and
 `results/language_check_details.json`.
 
 ## What to upload for the initial TDSC submission
 
-1. `manuscript_B_TDSC_submission.pdf` — main manuscript (11 pages, IEEEtran two-column).
-2. `cover_letter_B_TDSC.pdf` — cover letter (3 pages).
+1. `Jiang_TDSC_Manuscript.pdf` — main manuscript (11 pages, IEEEtran two-column).
+2. `Jiang_TDSC_CoverLetter.pdf` — cover letter (3 pages).
 3. Optional source files (LaTeX `.tex` + figures, or the Word content copy) only
    if the portal asks for them; the review PDF is the primary file.
 4. No separate title page is needed: TDSC is single-anonymous, and the author

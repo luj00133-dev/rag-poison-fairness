@@ -15,7 +15,7 @@ account password to the assistant.**
 - **Secondary e-mail:** luj00133@gmail.com
 - **ORCID:** 0009-0001-0717-2732
 - **Corresponding author:** Lu Jiang (same person; sole author)
-- **Abstract:** 195 words — copy the abstract from `manuscript_B_TDSC_submission.pdf` / `.md`
+- **Abstract:** 195 words — copy the abstract from `Jiang_TDSC_Manuscript.pdf` / `.md`
 - **Index Terms:** data poisoning; defense-aware attacks; fairness defenses; retrieval-augmented generation; robustness evaluation; threat modeling
 - **Funding:** no external funding
 - **Acknowledgments:** none
@@ -38,7 +38,7 @@ account password to the assistant.**
    AI-use questions consistently with the statements above. The companion paper
    is a separate manuscript under review; it is disclosed in the cover letter and
    reference [19].
-6. Upload `manuscript_B_TDSC_submission.pdf` and `cover_letter_B_TDSC.pdf`; upload
+6. Upload `Jiang_TDSC_Manuscript.pdf` and `Jiang_TDSC_CoverLetter.pdf`; upload
    source files only if the portal requests them. Then complete the final author
    approval/submit action.
 
