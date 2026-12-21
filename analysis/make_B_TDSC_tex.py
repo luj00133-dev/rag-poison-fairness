@@ -26,10 +26,10 @@ import figure_env  # noqa: E402
 MD = os.path.join(ROOT, "paper", "manuscript_B_TDSC_submission.md")
 OUT = os.path.join(ROOT, "paper", "latex", "paperB_TDSC.tex")
 
-AUTHOR = r"""\author{Jiang~Lu%
-\thanks{Jiang Lu is with the School of Electronic and Optical Engineering,
+AUTHOR = r"""\author{Lu Jiang%
+\thanks{Lu Jiang is with the School of Electronic and Optical Engineering,
 Nanjing University of Science and Technology, Nanjing, China
-(e-mail: lujiang12@njust.edu.cn; luj00133@gmail.com).}}"""
+(e-mail: lujiang12@njust.edu.cn; luj00133@gmail.com). ORCID: 0009-0001-0717-2732.}}"""
 
 # figure environments span the two columns, at the full text width
 figure_env.WIDTHS = [r"\textwidth"] * 4
