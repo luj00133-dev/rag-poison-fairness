@@ -185,10 +185,11 @@ Final independent full-manuscript audit (after 8eadd97) caught and we fixed:
 - Funding and acknowledgments are now stated: no external funding; no
   acknowledgments to declare.
 - Conflict of interest is stated: the author declares no competing interests.
-- A generative-AI declaration was added to the manuscript, mirroring Paper A:
-  DeepSeek Harness (deepseek-flash) assisted with literature checking, drafting
-  and editing, analysis code, and figures; the author reviewed and edited all
-  output and takes full responsibility.
+- A concise generative-AI declaration is in the manuscript: DeepSeek Harness
+  (deepseek-flash) was used as an AI assistant for manuscript preparation and
+  analysis; the author reviewed and edited all output and takes full
+  responsibility. It intentionally does not claim "language editing only",
+  because AI assistance also covered analysis code and figures.
 - Cover letter regenerated as DOCX/PDF after these changes, still 3 pages.
 
 ## Scientific caveats stated in the paper

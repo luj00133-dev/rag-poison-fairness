@@ -279,7 +279,7 @@ The defense-aware result is a pilot: a verbatim copy of a legitimate passage inh
 
 **Conflict of interest.** The author declares no competing interests.
 
-**Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used DeepSeek Harness (deepseek-flash) to assist with literature checking, drafting and editing prose, writing analysis code, and generating figures. The author reviewed and edited all output and takes full responsibility for the content of the publication.
+**Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used DeepSeek Harness (deepseek-flash) as an AI assistant for manuscript preparation and analysis. The author reviewed and edited all output and takes full responsibility for the content of the publication.
 
 ---
 
