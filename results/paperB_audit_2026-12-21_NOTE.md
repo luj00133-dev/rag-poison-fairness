@@ -89,12 +89,12 @@ retriever (vanilla, `attack=template`, same poison rate 0.005):
 | E5-base-v2 | 0.0625 | **0.375** | 0.000 | **0.0625** |
 | SPLADE-distil | 0.625 | **0.667** | 0.188 | **0.625** |
 | SPLADE-large | 0.5625 | **0.750** | 0.000 | **0.5625** |
-| Contriever | *not in committed results* (config `attacks=["clean"]`) | 0.896 | 0.000 | 0.562 |
+| Contriever | 0.5625 (measured today; `analysis/_probe_contriever_baseline.py`) | 0.896 | 0.000 | 0.562 |
 
-`multi_query` is **worse than no defense** at λ = 0 on every back-end with a
-baseline; `repr_conserving` at ε = 0.25 **equals** no defense; only manifold
-filtering has a static benefit. This is a further reason the "three-defense
-ranking" framing does not hold, and a result the draft never states.
+`multi_query` is **worse than no defense** at λ = 0 on every one of the six
+back-ends; `repr_conserving` at ε = 0.25 **equals** no defense on every back-end;
+only manifold filtering has a static benefit. This is a further reason the
+"three-defense ranking" framing does not hold, and a result the draft never states.
 
 Related: "static advantage is largest on the pretrained encoders" compares
 defense outputs without the unprotected baseline. The absolute baseline matters:
@@ -181,6 +181,8 @@ rewrite of existing numbers.
 Files written today (uncommitted): this note; `analysis/_probe_manifold_path.py`,
 `analysis/_probe_manifold_attack.py`, `analysis/_probe_manifold_mech.py`,
 `analysis/_probe_manifold_dbg.py`, `analysis/_probe_texts.py`,
-`analysis/_probe_noalign_attack.py`, `analysis/_probe_verbatim_attack.py`.
+`analysis/_probe_noalign_attack.py`, `analysis/_probe_verbatim_attack.py`,
+`analysis/_probe_contriever_baseline.py` (fills the missing Contriever vanilla
+template baseline: 0.5625).
 `results/_probe_repro/` is the reproduction of `configs/default.json` (should be
 gitignored like other scratch runs; check before committing).
