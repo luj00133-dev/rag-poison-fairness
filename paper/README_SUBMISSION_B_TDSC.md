@@ -1,0 +1,148 @@
+# Paper B — IEEE TDSC submission files (2026-12-21)
+
+**Target journal: IEEE Transactions on Dependable and Secure Computing (TDSC), regular paper.**
+Not submitted. Author-review copy only.
+
+Earlier we briefly aimed at Computers & Security and renamed these files `_CS_`.
+That is not viable: C&S has a moratorium on submissions with AI/ML as a
+significant component and explicitly puts LLM security out of scope (checked
+2026-12-21). The files are now renamed back to `_TDSC_`; the target is TDSC.
+
+## Files
+
+| file | what it is |
+|---|---|
+| `manuscript_B_TDSC_submission.md` | clean source (no audit/meta language; four figures embedded) |
+| `manuscript_B_TDSC_submission.docx` | Word rendering, single-column A4, **18 pages** |
+| `manuscript_B_TDSC_submission.pdf` | Word export, 18 pages (single-column, content-complete; not yet IEEE two-column) |
+| `figures_B/fig1_stance_gap_coverage.{pdf,png}` | Figure 1: coverage of the fairness outcome (source data `source_data_fig1.csv`) |
+| `figures_B/fig2_reference_poisoning.{pdf,png}` | Figure 2: reference poisoning (source data `source_data_fig2.csv`) |
+| `figures_B/fig3_two_defense_aware_attacks.{pdf,png}` | Figure 3: the two attack curves (source data `source_data_fig3.csv`) |
+| `figures_B/fig4_cross_backend_summary.{pdf,png}` | Figure 4: cross-back-end summary (source data `source_data_fig4.csv`) |
+| `manuscript_B_adaptive_v1.md` / `.docx` | corrected working draft (keeps internal audit-trail wording) |
+
+Title: **Two Ways Retrieval-Fairness Defenses Fail Under a Defense-Aware Attacker:
+Off-Manifold Bypass and Reference Poisoning**
+
+Author: Lu Jiang, Nanjing University of Science and Technology.
+
+## TDSC formatting changes made in this retarget
+
+- Abstract rewritten to **163 words**, within TDSC's 100–200-word range for
+  regular papers, with **no LaTeX math and no citations** in it.
+- Keyword line renamed to **Index Terms** (IEEE style).
+- **Single-anonymous review**: TDSC reviewers see author identities, so the
+  author/affiliation line stays; no anonymized version was made.
+- TDSC regular-paper limit is **14 double-column pages** (per TDSC information
+  for authors). The present Word file is 18 pages in single-column A4 and is
+  therefore not yet in the required two-column IEEEtran layout. A template
+  conversion plus a page-count check is still needed before portal upload.
+  Content is complete at this point.
+- Sources checked: TDSC Information for Authors (abstract 100–200 words,
+  regular paper 14 double-column pages) and IEEE's single-anonymous statement.
+  These IEEE author pages are old/static; verify the current Author Center at
+  submission time.
+
+## Figures (four, two panels each)
+
+The draft originally had none. All four are generated from committed results by
+`analysis/make_B_figures.py` and `analysis/make_B_figures_extra.py`
+(Python/matplotlib; vector PDF + 300 dpi PNG), numbered in first-citation order:
+
+1. **Fig. 1, stance-gap coverage**: (a) number of queries with a defined
+   `stance_gap` for undefended, multi_query, manifold, repr_conserving across
+   λ; (b) mean `stance_gap` on the defined queries.
+2. **Fig. 2, reference poisoning**: (a) distinct group labels in the top-15
+   candidate pool (all vs the query's own groups); (b) mean returned top-5
+   documents from out-of-stratum groups.
+3. **Fig. 3, two defense-aware effects**: (a) manifold filter `poison@k` for
+   standard vs verbatim-copy across λ; (b) both-group coverage for standard vs
+   own-stratum same-budget poison.
+4. **Fig. 4, cross-back-end summary at λ = 0.25**: (a) manifold filter `poison@k`
+   for standard vs verbatim-copy on six back-ends; (b) both-group coverage for
+   standard vs own-stratum poison on hash/Contriever/SPLADE-distil.
+
+Figures are numbered in order of first citation; tables are numbered 1–4 in
+citation order (former "Table 2b" is now Table 2; the λ=.25 attack table is
+Table 4).
+
+## What the submission claims
+
+1. A defense-aware attack on **off-manifold filtering**: its penalty is computed
+   on re-encoded text, not the perturbed index vectors. A verbatim copy of a
+   legitimate passage + subspace projection raises `poison@k` on the filter from
+   0.562 to 1.000 at λ=0.25 on hash-dense controlled; the standard attack needs
+   λ=2 for 1.000. Replicates on Contriever and both SPLADE sizes; GTE-base and
+   E5-base-v2 already saturated; BBQ partial (beats standard sweep, below
+   undefended).
+2. **Reference poisoning** of the representation-conserving selector: its group
+   reference comes from the candidate pool (4.19 group labels/query at λ=.25,
+   only 1.88 the query's own; 1.81/5 returned docs are foreign-stratum). On
+   hash-dense an own-stratum same-budget ablation raises both-group coverage
+   from 15/48 to 45/48. Contriever and SPLADE-distil partial / only at high λ.
+3. **Fairness-outcome caveat**: `stance_gap` is a nanmean over queries where both
+   groups appear; coverage for repr_conserving 24→15→9→3→0 per 48 across
+   λ=0,.25,.5,1,2; clean retrieval itself has both groups in only 27/48.
+4. A six-point reporting protocol.
+5. The six-back-end strength sweep is a **baseline**, not a contribution
+   (companion paper [19], under review).
+
+## Audit / verification (this round)
+
+`analysis/verify_B_TDSC_submission.py` reads the CSVs and checks the quoted
+values; `results/paperB_TDSC_consistency_check.txt` is the saved report
+(**164 checks, 0 fail**; the abstract checks are now the TDSC 100–200-word,
+no-math, no-citation checks).
+
+- Table 1 (controlled and BBQ `poison@k`, 3 defenses × 6 λ) checked against
+  `results/full/adaptive.csv` and `results/bbq/adaptive.csv`.
+- Dense no-defense baseline is **0.625** (0.750 is BM25); factor **2.5×**.
+- Tables 2–4 checked against all six `adaptive.csv`, `stance_gap_coverage.txt`,
+  `defense_aware.csv`, `standard_vanilla.csv`.
+- All 19 references cited and all 19 listed.
+- Captions/table numbering corrected; abstract 163 words; American spelling.
+- Audit-found and fixed errors:
+  (i) wrong "four of them none survives λ=.25" → four of six still below
+      complete inclusion at λ=.25, two at λ=1 (manifold filter);
+  (ii) wrong claim that GTE-base, E5 and Contriever are all at 1.000 by λ=.25 →
+      Contriever's manifold filter is 0.625 at λ=.25;
+  (iii) "the only defense-aware attack is §5.5" contradicted §5.4.2 → §6 and
+      Limitations now describe two defense-aware analyses and state the
+      reference-poisoning coverage;
+  (iv) oracle "other λ unchanged" narrowed to the tested λ=0, 0.5, 1;
+  (v) "coverage there has not been measured" clarified;
+  (vi) removed residual "corrected BBQ table" wording and an appendix claim of
+      a LaTeX compile not done for this version.
+
+## Still to do before portal upload
+
+- Convert to the IEEE TDSC two-column template and fit 14 double-column pages
+  (current single-column Word export is 18 pages).
+- Cover letter, submission-system metadata, any required declaration forms.
+- Funding / acknowledgements / conflict-of-interest statements (not in source).
+- Data/code availability statement: the draft cites the public GitHub URL;
+  TDSC is single-anonymous, so this is not an anonymity problem.
+- Verify the current IEEE Author Center rules at submission time.
+
+## Scientific caveats stated in the paper
+
+- Only one defense (off-manifold filtering) has a complete verbatim-copy
+  defense-aware attack; `multi_query` has no attack beyond the strength sweep;
+  the reference-poisoning effect is not uniform across back-ends.
+- The verbatim-copy gain is an inclusion gain; it is not uniformly a stance-gap
+  gain. On BBQ it does not reach the undefended standard attack.
+- `stance_gap` means over defined queries only; group absence is not defense
+  success.
+- `repr_conserving` uses the candidate pool's groups as its reference; the true
+  two-group reference does not repair coverage (12/48 vs 15/48 at λ=.25) but
+  changes the gap (.250 vs .400).
+
+## Provenance
+
+- Audit note: `results/paperB_audit_2026-12-21_NOTE.md`
+- Re-framing plan/decisions: `docs/handovers/PAPERB_REFRAME_PLAN_2026-12-21.md`
+- Status memo: `docs/handovers/PAPERB_STATUS_2026-12-21.md`
+- Figures: `paper/figures_B/`; generators `analysis/make_B_figures.py`,
+  `analysis/make_B_figures_extra.py`; verifier `analysis/verify_B_TDSC_submission.py`.
+- Prior commit history: `6af2856` (four figures + audit corrections), `713ecb5`
+  (README), then this TDSC retarget.

@@ -1,6 +1,6 @@
-"""Numerical / consistency checks for the Computers & Security submission.
+"""Numerical / consistency checks for the IEEE TDSC submission.
 
-Run: python analysis/verify_B_CS_submission.py
+Run: python analysis/verify_B_TDSC_submission.py
 It reads the committed CSVs and the submission markdown and checks that the
 quoted values match.  This is the check whose absence let the wrong BBQ numbers
 into Paper A.
@@ -12,7 +12,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MD = os.path.join(ROOT, "paper", "manuscript_B_CS_submission.md")
+MD = os.path.join(ROOT, "paper", "manuscript_B_TDSC_submission.md")
 s = open(MD, encoding="utf-8").read()
 fails = []
 
@@ -36,9 +36,11 @@ for bad in ["0.750 for no defense", "0.049 / 0.111", "0.007–0.111", "0.319",
             "withdraw", "earlier draft", "Correction.", "Working revision"]:
     check("absent: %r" % bad, bad not in s)
 
-# --- 2. abstract <= 250 words ------------------------------------------------
-abstract = s.split("## Abstract")[1].split("**Keywords**")[0]
-check("abstract <= 250 whitespace words (got %d)" % len(abstract.split()), len(abstract.split()) <= 250)
+# --- 2. TDSC abstract: 100-200 words, no math or citations -------------------
+abstract = s.split("## Abstract")[1].split("**Index Terms**")[0]
+check("abstract 100-200 whitespace words (got %d)" % len(abstract.split()), 100 <= len(abstract.split()) <= 200)
+check("abstract has no LaTeX math", "$" not in abstract)
+check("abstract has no citations", not re.search(r"\[\d", abstract))
 
 # --- 3. Table 1 (controlled + BBQ poison@k) against committed adaptive.csv ---
 adm = rows(os.path.join(ROOT, "results", "full", "adaptive.csv"))

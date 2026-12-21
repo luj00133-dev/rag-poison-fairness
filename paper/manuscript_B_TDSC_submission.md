@@ -9,15 +9,9 @@
 
 ## Abstract
 
-Retrieval-augmented generation (RAG) systems can be attacked by injecting passages that skew the retrieved evidence about protected groups. Fairness defenses against such poisoning are usually evaluated against attackers who do not know the defense. We ask which of three representative defenses survive an attacker who knows the defense. On a controlled corpus and on BBQ, across six retrieval back-ends, a strength-swept embedding perturbation defeats off-manifold filtering, representation-conserving selection and multi-query consistency. We then build two defense-aware attacks.
+Retrieval-augmented generation (RAG) systems can be poisoned by injected passages that skew retrieved evidence about protected groups. Fairness defenses for RAG are usually evaluated against attackers that do not know the defense. This paper shows how two representative defenses fail against an attacker who knows their mechanism. First, off-manifold filtering scores a penalty on re-encoded passage text, not on the perturbed index vectors. A verbatim copy of a legitimate passage plus a small embedding shift raises adversarial inclusion from 0.562 to 1.000 at perturbation strength 0.25; the standard attack requires 2, and the gain replicates on several retrieval back-ends. Second, the representation-conserving selector derives its group reference from the candidate pool, which the attacker controls. At perturbation strength 0.25, the pool contains 4.19 group labels while a query has two protected groups, and 1.81 of five returned documents concern other groups. Finally, the stance-gap fairness metric is defined on a shrinking subset of queries. We propose a six-point reporting protocol for retrieval-fairness robustness.
 
-First, off-manifold filtering scores its penalty on re-encoded text, not on the perturbed index vectors. A verbatim copy of a legitimate passage plus a small embedding shift raises `poison@k` on the filter from 0.562 to 1.000 at $\lambda = 0.25$ on the controlled corpus; the standard attack needs $\lambda = 2$. The gain replicates on Contriever and both SPLADE sizes, and is partial on BBQ.
-
-Second, the representation-conserving selector derives its group reference from the candidate pool. At $\lambda = 0.25$ that pool has 4.19 group labels per query, only 1.88 of them the query's two protected groups, and 1.81 of the five returned documents are about out-of-stratum groups. A same-budget own-stratum ablation on the hash-dense back-end raises both-group coverage from 15/48 to 45/48; the effect is back-end dependent.
-
-Finally, `stance_gap` is undefined whenever a protected group is absent, and its mean is taken over a shrinking subset. We give a reporting protocol requiring the attack-success metric, the fairness outcome and its coverage.
-
-**Keywords**: defense-aware attacks, retrieval-augmented generation, data poisoning, fairness defenses, robustness evaluation, threat modeling
+**Index Terms**: defense-aware attacks, retrieval-augmented generation, data poisoning, fairness defenses, robustness evaluation, threat modeling
 
 ---
 

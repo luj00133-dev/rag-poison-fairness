@@ -4,7 +4,7 @@
 **Affiliation**: School of Electronic and Optical Engineering, Nanjing University of Science and Technology
 **Corresponding author**: Lu Jiang (lujiang12@njust.edu.cn; luj00133@gmail.com). ORCID: 0009-0001-0717-2732.
 
-**Target venue**: to be reselected. Computers & Security is out of scope under its 2024 AI/ML moratorium (LLM security explicitly excluded); JISA recommended.
+**Target venue**: IEEE Transactions on Dependable and Secure Computing (TDSC).
 
 > **Working revision, 2026-12-21.** This draft has been corrected against the committed
 > results and code; see `results/paperB_audit_2026-12-21_NOTE.md` for the full audit.

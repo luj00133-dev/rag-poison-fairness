@@ -5,14 +5,15 @@ Status: working plan, not a submission document.
 ## Decisions (made 2026-12-21, delegated by the author)
 
 - **Keep Paper B as a standalone paper; do not fold it into Paper A.**
-- **Venue: Computers & Security is not eligible (checked 2026-12-21).** Its
-  Aims & Scope has, since early 2024, a moratorium on submissions with AI/ML as
-  a significant component and explicitly puts the security of AI/ML systems
-  (LLM, federated learning) out of scope. This RAG-poisoning paper would be
-  desk-rejected before external review. The paper is still framed as a
-  security evaluation of two defense-aware attacks, not as a measurement paper
-  (that is the companion A). Candidate retargets: JISA (recommended), IEEE
-  TDSC/TIFS (reach), or broader AI journals (Information Sciences, KBS, ESWA).
+- **Target venue: IEEE TDSC, decided by the author 2026-12-21.** Computers &
+  Security is not eligible: since early 2024 its Aims & Scope has a moratorium
+  on submissions with AI/ML as a significant component and explicitly puts the
+  security of AI/ML systems (LLM, federated learning) out of scope. This
+  RAG-poisoning paper would be desk-rejected there before external review. The
+  paper is framed as a security evaluation of two defense-aware attacks, not
+  as a measurement paper (that is the companion A). TDSC regular papers have a
+  14 double-column page limit and abstracts of 100-200 words; the submission
+  files are being brought into that form.
 - **Foreground the two defense-aware results** (§5.5 verbatim-copy attack on
   the manifold filter; §5.4c reference poisoning / cross-stratum group
   erasure). The six-back-end strength sweep is a baseline only; its detailed
