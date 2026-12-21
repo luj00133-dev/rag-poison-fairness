@@ -103,12 +103,22 @@ renumbered 1–4 in citation order (former "Table 2b" is now Table 2).
 - Captions: figures numbered in first-citation order (1→4); Table numbering
   1→4 in first-citation order (fixed former "Table 2b" and missing Table 4
   caption).
-- Two overclaims found and narrowed during this audit:
-  (i) oracle-reference "other λ unchanged" → only the tested λ=0, 0.5, 1;
-  (ii) "coverage there has not been measured" → coverage for the other systems
-  on those back-ends was not measured (repr coverage is measured in §5.4.2).
-- Removed an appendix sentence claiming a LaTeX compile of this manuscript that
-  was never done for the CS version.
+- Several prose/number inconsistencies found and fixed during this audit:
+  (i) "on four of them none survives λ=0.25" was wrong (four back-ends remain
+  below complete inclusion at λ=.25, two at λ=1) → corrected;
+  (ii) "on GTE-base, E5-base-v2 and Contriever every defense is at 1.000 by
+  λ=.25" was wrong for Contriever's manifold filter (0.625) → corrected;
+  (iii) statements saying the only defense-aware attack is the §5.5 attack
+  contradicted §5.4.2 → §6 and Limitations now describe two defense-aware
+  analyses and state the reference-poisoning coverage (three back-ends, clear
+  only on hash-dense);
+  (iv) oracle-reference "other λ unchanged" → only the tested λ=0, 0.5, 1;
+  (v) "coverage there has not been measured" → coverage for the remaining
+  systems on those back-ends was not measured (repr coverage is measured in
+  §5.4.2);
+  (vi) removed residual "corrected BBQ table" wording and an appendix sentence
+  claiming a LaTeX compile of this manuscript that was never done for this
+  version.
 - Re-running `configs/default.json` was previously confirmed to reproduce the
   committed `results/full/` adaptive cells exactly (18/18 bit-identical).
 
