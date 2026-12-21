@@ -303,6 +303,23 @@ reference is therefore not a repair: the defence still lets one group vanish.
 This is now manuscript section 5.4c (Finding 2c) and the probe outputs are
 `results/repr_reference_exposure.txt` plus the script above.
 
+**Cross-stratum ablation (same round).** Poison built only for the query's own
+stratum (9 passages/stratum; `analysis/_probe_repr_ownstratum_poison.py`) gives
+repr_conserving coverage 33/48, 36/48, 36/48 at λ=0.25, 0.5, 1 and stance_gap
+0.682, 0.833, 0.917, against the standard all-stratum poison's coverage
+15/48, 9/48, 3/48 and gap 0.400, 0.667, 0.750. With 36 own-stratum passages
+per stratum (same total budget as 9×4; `analysis/_probe_repr_ownstratum36_poison.py`)
+coverage is 45/48, 45/48, 48/48 and gap 0.867, 1.000, 1.000.
+
+So the all-stratum poison is what makes the query's groups disappear under
+repr_conserving; the lower `stance_gap` on the surviving queries is not a
+defence success. This is an ablation, not a replacement attack: own-stratum
+poison at equal budget gives a *larger* stance gap (0.867 at λ=.25) while
+keeping both groups present. The all-stratum version trades stance-gap harm for
+group erasure. Files: results/ (console output not yet saved; the numbers are
+reproduced by the two scripts and saved as `results/repr_ownstratum_poison.txt`
+and `results/repr_ownstratum36_poison.txt`).
+
 ## 3. Probes on the way to a defense-aware attacker (exploratory)
 
 All on the hashed dense retriever / controlled corpus / λ-style perturbation,
