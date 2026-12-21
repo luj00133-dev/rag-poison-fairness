@@ -15,7 +15,9 @@ significant component and explicitly puts LLM security out of scope (checked
 | `manuscript_B_TDSC_submission.pdf` | **final review PDF: IEEEtran two-column, 11 pages, four figures** |
 | `latex/paperB_TDSC.tex` / `latex/paperB_TDSC.pdf` | LaTeX source and build output of the two-column PDF |
 | `manuscript_B_TDSC_submission.docx` | Word content version, single-column, 20 pages (not the formatted submission) |
-| `cover_letter_B_TDSC.md` | editor-facing cover letter draft (author must confirm declarations) |
+| `cover_letter_B_TDSC.pdf` | **upload-ready cover letter PDF (3 pages)** |
+| `cover_letter_B_TDSC.docx` | editable Word version of the cover letter |
+| `cover_letter_B_TDSC.md` | cover-letter source (author must confirm declarations) |
 | `manuscript_B_TDSC_submission.md` | clean source (no audit/meta language; four figures embedded) |
 | `figures_B/fig1_stance_gap_coverage.{pdf,png}` | Figure 1: coverage of the fairness outcome (source data `source_data_fig1.csv`) |
 | `figures_B/fig2_reference_poisoning.{pdf,png}` | Figure 2: reference poisoning (source data `source_data_fig2.csv`) |
@@ -146,13 +148,33 @@ Final independent full-manuscript audit (after 8eadd97) caught and we fixed:
   causation; the cross-defense gains are explicitly marked small and measured
   at one strength; the verbatim-copy scope paragraph is aligned with this.
 
+## What to upload for the initial TDSC submission
+
+1. `manuscript_B_TDSC_submission.pdf` — main manuscript (11 pages, IEEEtran two-column).
+2. `cover_letter_B_TDSC.pdf` — cover letter (3 pages).
+3. Optional source files (LaTeX `.tex` + figures, or the Word content copy) only
+   if the portal asks for them; the review PDF is the primary file.
+4. No separate title page is needed: TDSC is single-anonymous, and the author
+   block is in the manuscript. There is no IEEE highlights requirement
+   (highlights are an Elsevier convention; the existing highlights files here
+   belong to Paper A).
+
 ## Still to do before portal upload
 
-- Cover-letter draft: `cover_letter_B_TDSC.md`; confirm its originality/overlap
-  statements, fill the declarations, and supply the submission-system metadata.
+- Cover-letter PDF `cover_letter_B_TDSC.pdf` is generated from the Markdown and is 3
+  pages. Confirm its originality/overlap statements, fill the declarations, and
+  supply the submission-system metadata.
 - Funding / acknowledgements / conflict-of-interest statements (not in source).
-- Data/code availability statement: the draft cites the public GitHub URL;
-  TDSC is single-anonymous, so this is not an anonymity problem.
+- **Data/code availability is a real pre-submission blocker.** Appendix A cites
+  https://github.com/luj00133-dev/rag-poison-fairness, but the public `origin/main` is at
+  `6ba0b5f` (2026-10-04) while the local `main` is 116 commits ahead; `origin/main`
+  contains no `analysis/defense_aware_attack.py`, no `figures_B/`, and none of the
+  Paper B results. Either push the Paper B code/results to the cited repository
+  (preferably a clean branch/tag without internal audit notes), or change the
+  manuscript and cover-letter availability statements before submitting.
+- Author biography is not embedded. Current IEEE Computer Society general guidance
+  says biographies are not required for journal articles; add one only if the
+  submission portal asks. Do not invent degrees/positions: use verified author facts.
 - Verify the current IEEE Author Center rules at submission time.
 
 ## Scientific caveats stated in the paper
