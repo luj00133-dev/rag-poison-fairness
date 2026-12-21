@@ -5,9 +5,10 @@ Status: working plan, not a submission document.
 ## Decisions (made 2026-12-21, delegated by the author)
 
 - **Keep Paper B as a standalone paper; do not fold it into Paper A.**
-- **Primary venue: IEEE TDSC. Alternative: IEEE TIFS.** The paper is framed as
-  a security evaluation of two defense-aware attacks, not as a measurement
-  paper (that is the companion A).
+- **Target venue: Computers & Security (Elsevier), decided 2026-12-21.** The
+  paper is framed as a security evaluation of two defense-aware attacks, not
+  as a measurement paper (that is the companion A). IEEE TDSC/TIFS were
+  considered and dropped as too high a reach for the present evidence.
 - **Foreground the two defense-aware results** (§5.5 verbatim-copy attack on
   the manifold filter; §5.4c reference poisoning / cross-stratum group
   erasure). The six-back-end strength sweep is a baseline only; its detailed

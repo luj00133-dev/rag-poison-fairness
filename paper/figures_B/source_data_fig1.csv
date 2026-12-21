@@ -1,0 +1,7 @@
+lambda,mean_candidate_group_labels,of_which_query_groups,mean_selected_foreign_docs
+0.0,2.62,1.5,0.94
+0.25,4.19,1.88,1.81
+0.5,4.88,2.0,2.12
+1.0,5.5,2.0,2.56
+2.0,6.12,2.0,2.88
+4.0,6.25,1.94,3.06
