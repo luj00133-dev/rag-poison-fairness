@@ -363,6 +363,13 @@ it does not restore undefended strength on BBQ.
    (headline claims, numbers, title) and now carries the new §5.5; it still
    needs a rebuild of derived files and another full claim-by-claim check
    before use.
+5. **Outcome metric: open (§2.8).** `stance_gap` is NaN when only one query
+   group is retrieved; coverage for `repr_conserving` falls 24/48 → 15/48 →
+   9/48 → 3/48 → 0/48 over λ=0,.25,.5,1,2. The defense has per-group upper
+   quotas only (no minimum presence), so a protected group can disappear
+   (33/48 queries at λ=.25). Needed for Paper B: a fairness-outcome metric
+   that stays defined when a group is missing, and a decision whether group
+   disappearance is itself the harm. Without it no fairness-outcome ranking.
 
 Files written today: this note; `analysis/defense_aware_attack.py` and
 `results/defense_aware*/` (the §3b result); `analysis/_probe_manifold_path.py`,
