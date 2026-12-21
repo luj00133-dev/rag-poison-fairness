@@ -321,7 +321,7 @@ The defense-aware result is a pilot: a verbatim copy of a legitimate passage inh
 
 [18] P. Pathmanathan, M.-A. Panaitescu-Liess, C.-Y. J. Chiang, et al. RAGPart & RAGMask: Retrieval-stage defenses against corpus poisoning. *arXiv:2512.24268*, 2025.
 
-[19] L. Jiang. Adversarially invariant fairness statistics: Why aggregate retrieval-fairness metrics cannot detect pairwise poisoning. *Under review*, 2026.
+[19] L. Jiang. Adversarially invariant fairness statistics: Why aggregate retrieval-fairness metrics cannot detect pairwise poisoning. Submitted for publication, 2026.
 
 ---
 
