@@ -88,7 +88,7 @@ def postprocess(tex: str) -> str:
     tex = tex.replace("\\begin{figure}[!htbp]", "\\begin{figure*}[t]")
     tex = tex.replace("\\end{figure}", "\\end{figure*}")
     # graphics live in paper/figures_B relative to paper/latex
-    tex = tex.replace("\\begin{document}", "\\graphicspath{{../figures_B/}}\n\\begin{document}", 1)
+    tex = tex.replace("\\begin{document}", "\\graphicspath{{./}{../figures_B/}}\n\\begin{document}", 1)
     # wide tables as full-width floats
     tex, n = longtable_to_table_star(tex)
     print("  table* conversion:", n, "(expected 5: Table1 controlled/BBQ + Table2 + Table3 + Table4)")

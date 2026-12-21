@@ -202,16 +202,26 @@ If the portal permits replacing the file, upload the revised
 advisory. Saved evidence: `results/language_check_report_2026-12-21.pdf` and
 `results/language_check_details.json`.
 
-## What to upload for the initial TDSC submission
+## What to upload for the TDSC portal (fields seen 2026-12-21)
 
-1. `Jiang_TDSC_Manuscript.pdf` — main manuscript (11 pages, IEEEtran two-column).
-2. `Jiang_TDSC_CoverLetter.pdf` — cover letter (3 pages).
-3. Optional source files (LaTeX `.tex` + figures, or the Word content copy) only
-   if the portal asks for them; the review PDF is the primary file.
-4. No separate title page is needed: TDSC is single-anonymous, and the author
-   block is in the manuscript. There is no IEEE highlights requirement
-   (highlights are an Elsevier convention; the existing highlights files here
-   belong to Paper A).
+The current portal asks for editable source in the `Manuscript file` field and
+shows several optional upload fields.
+
+| Portal field | Upload | Why |
+|---|---|---|
+| Manuscript file (`DOC, DOCX or TEX`) | `latex/Jiang_TDSC_Manuscript.tex` | the source of the 11-page IEEEtran PDF |
+| Cover letter / Comments | `Jiang_TDSC_CoverLetter.pdf` | already uploaded in the screenshot |
+| LaTeX Supplementary File | `Jiang_TDSC_LaTeX_Supplementary.zip` | four figure PDFs needed by the TEX to compile |
+| Supplementary Material for Review | `Jiang_TDSC_Source_Data.zip` | four source-data CSVs named in the figure captions |
+| Main Document - Tracked Changes | **skip** | initial submission, not a revision; no tracked-changes version exists |
+| Image | **skip** | figures are supplied as LaTeX supplementary files; they are embedded in the PDF |
+| Previously Published - Statement / Files | **skip** | nothing previously published; the companion is separate and under review |
+| Supplementary Material not for Review | **skip** | no other regulatory/context files |
+
+The `Jiang_TDSC_Manuscript.pdf` is the reading/review copy and should not be put
+in the portal's Manuscript file slot (it accepts only DOC/DOCX/TEX).
+No separate title page is needed: TDSC is single-anonymous and the author block is
+inside the manuscript. No IEEE highlights are required.
 
 ## Still to do before portal upload
 
