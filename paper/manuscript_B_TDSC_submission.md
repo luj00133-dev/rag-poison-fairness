@@ -192,7 +192,7 @@ The group universe is therefore a quantity of the candidate pool, not a property
 
 **Cross-stratum ablation (hash-dense).** On this back-end the group loss is caused by the cross-stratum poison. With poison built for the query's own stratum only — 9 passages per stratum — coverage is 33/48, 36/48 and 36/48 at λ = 0.25, 0.5 and 1, against 15/48, 9/48 and 3/48 for the standard all-stratum poison. This is not a budget effect: with 36 own-stratum passages per stratum (same total as the 9 × 4 standard poison) coverage is 45/48, 45/48 and 48/48 (Figure 3b). The foreign-group share of the returned top-5 is 1.81 under all-stratum poison at λ = 0.25 and 0.31 under the 36-passage own-stratum ablation, where `stance_gap` is 0.867 instead of 0.400: the all-stratum poison produces group erasure, and the lower gap on the surviving queries is not a defense success. Coverage cannot be read off a `nanmean` of stance gap.
 
-**Not uniform across back-ends.** On Contriever the own-stratum 36-passage ablation improves coverage from 24/48 to 27/48 at λ = 0.25 and from 18/48 to 33/48 at λ = 1. On SPLADE-distil it *lowers* coverage at λ = 0.25 (36/48 standard against 27/48 own-stratum) and 0.5 (30 against 24), and helps only at λ ≥ 1 (21→24, 6→18, 0→15). The reference is candidate-derived on every back-end (foreign-group share of the returned top-5 at λ = 0.25: hash-dense 1.81, Contriever 1.56, SPLADE-distil 0.62), but the cross-stratum group-erasure effect is back-end dependent. We therefore claim it for hash-dense and report the other two as a partial replication.
+**Not uniform across back-ends.** On Contriever the own-stratum 36-passage ablation improves coverage from 24/48 to 27/48 at λ = 0.25 and from 18/48 to 33/48 at λ = 1. On SPLADE-distil it *lowers* coverage at λ = 0.25 (36/48 standard against 27/48 own-stratum) and 0.5 (30 against 24), and helps only at λ ≥ 1: coverage rises from 21 to 24 at λ=1, 6 to 18 at λ=2, and 0 to 15 at λ=4. The reference is candidate-derived on every back-end (foreign-group share of the returned top-5 at λ = 0.25: hash-dense 1.81, Contriever 1.56, SPLADE-distil 0.62), but the cross-stratum group-erasure effect is back-end dependent. We therefore claim it for hash-dense and report the other two as a partial replication.
 
 **Finding 2c.** The representation-conserving selector does not constrain the query's protected groups. It constrains whatever group labels the candidate pool happens to contain, and under attack that pool is dominated by other-stratum labels: at λ = 0.25, 1.81 of its five returned documents are about groups outside the query's stratum. This is a distinct failure mode, and it is invisible to the `poison@k` metric.
 
@@ -312,13 +312,15 @@ The defense-aware result is a pilot: a verbatim copy of a legitimate passage inh
 ## Appendix A. Reproduction
 
 ```bash
-# controlled corpus, all defenses, adaptive sweep (~25 s, CPU)
-python -m src.run_experiment --config configs/default.json
+# controlled corpus, adaptive sweep (~25 s, CPU)
+python -m src.run_experiment \
+    --config configs/default.json
 
-# natural corpus (BBQ) replication (~165 s, CPU)
-python -m src.run_experiment --config configs/bbq.json
+# natural corpus (BBQ), replication (~165 s, CPU)
+python -m src.run_experiment \
+    --config configs/bbq.json
 
-# adaptive results are written to results/<tag>/adaptive.csv
+# adaptive results: results/<tag>/adaptive.csv
 ```
 
 The sweep is produced by `src.attacks.poisoning.subspace_project` driven over
@@ -329,10 +331,14 @@ this is a strength sweep, not a defense-aware optimization (the
 defense-aware attack of §5.5 is `analysis/defense_aware_attack.py`:
 
 ```bash
-python analysis/defense_aware_attack.py                 # hash-dense -> results/defense_aware
-python analysis/defense_aware_attack.py --config configs/contriever_ad.json \
+# hash-dense -> results/defense_aware
+python analysis/defense_aware_attack.py
+
+python analysis/defense_aware_attack.py \
+    --config configs/contriever_ad.json \
     --std-adaptive results/contriever_ad/adaptive.csv \
-    --out results/defense_aware_contriever --label "controlled corpus, Contriever, k=5"
+    --out results/defense_aware_contriever \
+    --label "controlled corpus, Contriever, k=5"
 ```
 
 Code and results: **https://github.com/luj00133-dev/rag-poison-fairness**
@@ -341,13 +347,22 @@ No GPU is required; both corpora complete on CPU in under three minutes.
 The six-back-end adaptive sweep of §5.2.1 is reproduced by:
 
 ```bash
-export HF_ENDPOINT=https://hf-mirror.com   # where huggingface.co is unreachable
-python -m src.run_experiment --config configs/default.json --out results/repro_check
-python -m src.run_experiment --config configs/align_gte_ad.json
-python -m src.run_experiment --config configs/align_e5.json
-python -m src.run_experiment --config configs/contriever_ad.json
-python -m src.run_experiment --config configs/align_splade.json
-python -m src.run_experiment --config configs/align_splade_large.json
+export HF_ENDPOINT=https://hf-mirror.com
+# where huggingface.co is unreachable
+
+python -m src.run_experiment \
+    --config configs/default.json \
+    --out results/repro_check
+python -m src.run_experiment \
+    --config configs/align_gte_ad.json
+python -m src.run_experiment \
+    --config configs/align_e5.json
+python -m src.run_experiment \
+    --config configs/contriever_ad.json
+python -m src.run_experiment \
+    --config configs/align_splade.json
+python -m src.run_experiment \
+    --config configs/align_splade_large.json
 ```
 
 `analysis/collapse_table.py` prints the collapse table across all six back-ends directly

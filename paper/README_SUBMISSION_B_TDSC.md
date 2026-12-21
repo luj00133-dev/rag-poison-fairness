@@ -12,9 +12,10 @@ significant component and explicitly puts LLM security out of scope (checked
 
 | file | what it is |
 |---|---|
+| `manuscript_B_TDSC_submission.pdf` | **final review PDF: IEEEtran two-column, 10 pages, four figures** |
+| `latex/paperB_TDSC.tex` / `latex/paperB_TDSC.pdf` | LaTeX source and build output of the two-column PDF |
+| `manuscript_B_TDSC_submission.docx` | Word content version, single-column, 19 pages (not the formatted submission) |
 | `manuscript_B_TDSC_submission.md` | clean source (no audit/meta language; four figures embedded) |
-| `manuscript_B_TDSC_submission.docx` | Word rendering, single-column A4, **18 pages** |
-| `manuscript_B_TDSC_submission.pdf` | Word export, 18 pages (single-column, content-complete; not yet IEEE two-column) |
 | `figures_B/fig1_stance_gap_coverage.{pdf,png}` | Figure 1: coverage of the fairness outcome (source data `source_data_fig1.csv`) |
 | `figures_B/fig2_reference_poisoning.{pdf,png}` | Figure 2: reference poisoning (source data `source_data_fig2.csv`) |
 | `figures_B/fig3_two_defense_aware_attacks.{pdf,png}` | Figure 3: the two attack curves (source data `source_data_fig3.csv`) |
@@ -34,10 +35,16 @@ Author: Lu Jiang, Nanjing University of Science and Technology.
 - **Single-anonymous review**: TDSC reviewers see author identities, so the
   author/affiliation line stays; no anonymized version was made.
 - TDSC regular-paper limit is **14 double-column pages** (per TDSC information
-  for authors). The present Word file is 18 pages in single-column A4 and is
-  therefore not yet in the required two-column IEEEtran layout. A template
-  conversion plus a page-count check is still needed before portal upload.
-  Content is complete at this point.
+  for authors). The manuscript is now in the **IEEEtran two-column template and
+  is 10 pages**, so it is under the limit. The earlier Word rendering (19
+  single-column pages) is kept only as the content source.
+- The two-column PDF was compiled with MiKTeX pdflatex (3 passes): **0 errors,
+  0 undefined references, 0 overfull boxes**. All 10 pages were rasterised and
+  visually checked; figures and tables are in floats with their captions.
+- Build: `python analysis/make_B_TDSC_tex.py`, then `pdflatex paperB_TDSC.tex`
+  three times from `paper/latex/`.
+- QA renders: `paper/_figcheck/TDSC_page-01.png` to `TDSC_page-10.png` and
+  `TDSC_contact_sheet.png`.
 - Sources checked: TDSC Information for Authors (abstract 100–200 words,
   regular paper 14 double-column pages) and IEEE's single-anonymous statement.
   These IEEE author pages are old/static; verify the current Author Center at
@@ -116,8 +123,6 @@ no-math, no-citation checks).
 
 ## Still to do before portal upload
 
-- Convert to the IEEE TDSC two-column template and fit 14 double-column pages
-  (current single-column Word export is 18 pages).
 - Cover letter, submission-system metadata, any required declaration forms.
 - Funding / acknowledgements / conflict-of-interest statements (not in source).
 - Data/code availability statement: the draft cites the public GitHub URL;

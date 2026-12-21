@@ -29,14 +29,14 @@ import subprocess
 import sys
 
 try:
-    from figure_env import convert_figures
-except ImportError:  # when run from another directory
-    from .figure_env import convert_figures
-
-try:
     from figure_env import normalise_graphic_includes
 except ImportError:  # when run from another directory
     from .figure_env import normalise_graphic_includes
+
+# The old pipeline called convert_figures first and normalise_graphic_includes
+# again at the end.  figure_env now exposes only the deterministic
+# normalise_graphic_includes entry point; keep the old name as an alias.
+convert_figures = normalise_graphic_includes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "latex")
@@ -72,6 +72,7 @@ IEEE_PREAMBLE = r"""\documentclass[journal]{IEEEtran}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{array}
 \usepackage{calc}
 \usepackage{url}
@@ -273,7 +274,8 @@ def postprocess(tex: str) -> str:
         "\\subsection{Abstract}\\label{abstract}", "\\begin{abstract}"
     )
     for kw in ("\\textbf{Keywords}:", "\\textbf{Keyword}:",
-               "\\textbf{Key words}:", "\\textbf{Key\\ words}:"):
+               "\\textbf{Key words}:", "\\textbf{Key\\ words}:",
+               "\\textbf{Index Terms}:"):
         if kw in tex:
             tex = tex.replace(kw, "\\end{abstract}\n\n\\begin{keyword}\n", 1)
             break
@@ -360,7 +362,12 @@ def _convert_bibliography(tex: str) -> str:
                      "\\label{references}" in tex[i:i + 120] else i)
     if start == -1:
         start = i
-    end = tex.find("\\end{document}", start)
+    # The bibliography ends at the next \section (the Appendix in Paper B),
+    # not at \end{document}: otherwise the Appendix is swallowed into the
+    # final \bibitem.
+    end = tex.find("\\section{", start)
+    if end == -1:
+        end = tex.find("\\end{document}", start)
     if end == -1:
         end = len(tex)
 
