@@ -232,6 +232,33 @@ and rebuilt as the separate `Jiang_TDSC_Appendices.pdf` (2 pages). The main
 manuscript is 11 pages without it. Resubmit with the main manuscript file plus
 the appendix as a separate supplementary file.
 
+## Portal Final Review check (2026-12-23)
+
+I checked the portal-generated Reviewer PDF
+`fed72350-9297-43e4-931b-b613413e0606.pdf` (13 pages = 2 cover pages + 11
+manuscript pages). The main manuscript is correctly the version WITHOUT
+Appendix A, has the GitHub link at Data and code availability, and the cover
+sheet lists the right title, author, ORCID and the single selected data-sharing
+sub-option "I have included a link in my manuscript".
+
+Two uploaded-file problems must be fixed before clicking **Complete my
+submission**:
+
+1. The Appendices file is `Jiang_TDSC_Appendices.md` (2.3 KB), shown as
+   "Not converted to PDF". Remove it and upload `Jiang_TDSC_Appendices.pdf`
+   (137.9 KB, 2 pages) as the Appendices/Supplementary Material for Review file.
+   After rebuilding the Reviewer PDF, page 2 should list the appendices PDF with
+   a page link, not "Not converted to PDF".
+2. The uploaded Cover letter is still the old 101.5 KiB version. Downloading it
+   from the portal confirmed it says "available from the corresponding author
+   upon reasonable request" and omits the separate-appendix sentence. Replace it
+   with the current `Jiang_TDSC_CoverLetter.pdf` (101.7 KiB, 104,090 bytes).
+
+`Jiang_TDSC_Supplementary_Material.zip` is a combined alternative containing
+`Jiang_TDSC_Appendices.pdf` plus the four source-data CSVs if the portal's
+one-bundle limit is inconvenient. The direct appendices PDF is preferred for
+compliance with the admin's "two separate files" instruction.
+
 ## Still to do before portal upload
 
 - Author confirmation of the cover-letter statements (originality and the separate

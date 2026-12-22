@@ -1,0 +1,876 @@
+For consideration in IEEE Transactions on Dependable and Secure Computing                                     Page 1 of 13
+
+
+
+
+    Regular Paper
+
+    Two Ways Retrieval-Fairness Defenses Fail Under a
+    Defense-Aware Attacker: Off-Manifold Bypass and Reference
+    Poisoning
+
+    Submission ID            fed72350-9297-43e4-931b-b613413e0606
+
+    Manuscript ID            draft-fed72350-9297-43e4-931b-b613413e0606
+
+    Submission Version       Initial Submission
+
+    PDF Generation           22 Dec 2026 11:18:05 EST by Atypon ReX
+
+
+
+
+    Authors
+
+    Mr. Lu Jiang
+    Corresponding Author
+    Submitting Author
+                                                              Affiliations
+        ORCiD                                                 • the School of Electronic and Optical Engineering,
+
+      https://orcid.org/0009-0001-0717-2732                     Nanjing University of Science and Technology, Nanjing,
+                                                                China
+
+
+
+
+    Additional Information
+
+    Keywords
+    H Information Technology and Systems / H.3 Information Storage and Retrieval / H.3.3 Information Search and
+    Retrieval / H.3.3.g Retrieval models
+    H.3.3.g Retrieval models
+
+    I Computing Methodologies / I.2 Artificial Intelligence / I.2.7 Natural Language Processing
+    I.2.7 Natural Language Processing
+For consideration in IEEE Transactions on Dependable and Secure Computing                                       Page 2 of 13
+
+
+
+    Files for peer review
+    All files submitted by the author for peer review are listed below. Files that could not be converted to PDF are
+    indicated; reviewers are able to access them online.
+
+
+    Name                                  Type of File                       Size             Page
+
+    Jiang_TDSC_Manuscript.pdf             Main Document - PDF                432.1 KB         Page 3
+
+    Jiang_TDSC_Appendices.md              Appendices                         2.3 KB           Not converted to PDF
+
+    Jiang_TDSC_LaTeX_Supplementar
+    y.zip                                 LaTeX Supplementary File           154.7 KB         Not converted to PDF
+                                                                                                                     Page 3 of 13 1
+
+
+     Two Ways Retrieval-Fairness Defenses Fail Under a
+     Defense-Aware Attacker: Off-Manifold Bypass and
+                   Reference Poisoning
+                                                                      Lu Jiang                                                                  47
+
+
+
+
+1       Abstract—Retrieval-augmented generation (RAG) systems can               Fairness defenses for RAG have an additional exposure that      48
+2    be poisoned by injected passages that skew retrieved evidence           makes adaptation unusually cheap. Several of them defend by        49
+3    about protected groups. Fairness defenses for RAG are usually           randomizing the retrieval (query perturbation [4], stochastic      50
+4    evaluated against attackers that do not know the defense. This pa-
+5                                                                            ranking [8]) and then aggregating. Randomization is a legiti-      51
+     per studies three representative defenses against an attacker who
+6    knows their mechanism and identifies two ways they fail. First,         mate defense against a fixed attack, but its security argument     52
+7    off-manifold filtering scores a penalty on re-encoded passage           is probabilistic: it assumes the attacker cannot predict the       53
+8    text, not on the perturbed index vectors. A verbatim copy of a          realized randomization. When the randomization distribution        54
+9    legitimate passage plus a small embedding shift raises adversarial      is public and fixed, the attacker can instead optimize against     55
+10   inclusion from 0.562 to 1.000 at perturbation strength 0.25; the
+11                                                                           its expectation, which is deterministic and known. Section IV      56
+     standard attack requires 2, and the gain replicates on several
+12   retrieval back-ends. The same construction also slightly raises         states what this does and does not imply.                          57
+13   inclusion on the other two defenses. A common pattern connects             We evaluate three representative defenses from this family      58
+14   the two failures: each defense reads a statistic the attacker can       against an embedding-space poisoning attack whose strength         59
+15   shape. Second, the representation-conserving selector derives its                                                                          60
+                                                                             is swept, on two corpora — a controlled corpus with an exact
+16   group reference from the candidate pool, which the attacker
+                                                                             clean reference, and BBQ [11]. After the sweep, we give            61
+17   controls. At perturbation strength 0.25, the pool contains 4.19
+18   group labels while a query has two protected groups, and 1.81           two defense-aware attacks: a verbatim-copy attack on the one       62
+19   of five returned documents concern other groups. Finally, the           defense that leads on adversarial inclusion, and a reference-      63
+20   stance-gap fairness metric is defined on a shrinking subset of          poisoning attack that exploits how the composition-constrained     64
+21   queries. We propose a six-point reporting protocol for retrieval-                                                                          65
+                                                                             selector derives its group reference from the candidate pool.
+22   fairness robustness.
+                                                                                Contributions.                                                  66
+23      Index Terms—data poisoning, defense-aware attacks, fairness             1. A defense-aware attack on off-manifold filtering. The        67
+24   defenses, retrieval-augmented generation, robustness evaluation,               filter’s penalty is computed on re-encoded text, not on     68
+25   threat modeling
+                                                                                    the perturbed index vectors. Replacing the token-aligned    69
+                                                                                    poison with a verbatim copy of a legitimate passage         70
+26                          I. I NTRODUCTION                                        (plus a small subspace shift) raises poison@k on the        71
+                                                                                    filter from 0.562 to 1.000 at λ = 0.25 on the controlled    72
+27      Retrieval-augmented generation (RAG) [1] grounds lan-                       corpus; the standard attack needs λ = 2 for the same.       73
+28   guage model outputs in an external corpus, which makes                         The gain replicates on Contriever and both SPLADE           74
+29   the corpus a security boundary. A poisoned corpus can steer                    sizes; GTE-base and E5-base-v2 are already saturated;       75
+30   not only factual accuracy [2, 3] but the fairness of the                       on BBQ the attack beats the standard sweep but not the      76
+31   system’s output: injected passages can amplify social bias in                  undefended baseline (Section V-H). The same verbatim        77
+32   group-neutral queries [4]. A defense literature has accordingly                copy also raises poison@k on multi-query consistency        78
+33   emerged, proposing to constrain the group composition of the                   (0.958 → 1.000) and on repr_conserving (0.875               79
+34   retrieved set [4, 5, 6, 7] or to equalize item-side exposure                   → 0.938) at λ = 0.25.                                       80
+35   through randomized ranking [8].                                            2. Reference poisoning of the representation-conserving         81
+36      These defenses are evaluated against non-adaptive attack-                   selector. Its group reference is derived from the candi-    82
+37   ers: the adversary injects passages and the defense responds,                  date pool: at λ = 0.25 that pool has 4.19 group labels      83
+38   but the adversary does not model the defense. In cryptography                  per query (only 1.88 are the query’s own) and 1.81 of       84
+39   and systems security, robustness claims made under this threat                 the five returned documents are about groups outside        85
+40   model are not accepted [9, 10]. An adversary who knows                         the query’s stratum. On hash-dense, an own-stratum          86
+41   the defense will optimize against it, and a defense whose                      same-budget ablation raises both-group coverage from        87
+42   mechanism is public — which it must be, for auditability —                     15/48 to 45/48; Contriever and SPLADE-distil replicate      88
+43   provides that knowledge at no cost.                                            partially or only at high λ (Section V-G).                  89
+                                                                                3. A         fairness-outcome      measurement        result.   90
+44      Lu Jiang is with the School of Electronic and Optical Engineering,          stance_gap is undefined when a protected group              91
+45   Nanjing University of Science and Technology, Nanjing, China (e-mail:
+46   lujiang12@njust.edu.cn; luj00133@gmail.com). ORCID: 0009-0001-0717-            is absent; for repr_conserving its coverage falls           92
+     2732.                                                                          from 24/48 to 15/48, 9/48 and 3/48 at λ = 0.25, 0.5         93
+                                                                                                                   Page 4 of 13 2
+
+1           and 1 (clean retrieval: 27/48). A missing gap is not a       accounts for the defense’s mechanism. Retrieval-specific adap-        54
+2           defense success; no fairness-outcome winner is claimed       tive evaluation has been studied for factual poisoning [17,           55
+3           (Section V-F).                                               18]. We are not aware of a systematic evaluation of fairness-         56
+4       4. A shared diagnosis and a reporting protocol. In               targeted poisoning defenses under a defense-aware attacker;           57
+5           both cases the defense’s decision reads a proxy that         this paper studies three representative defenses in that setting.     58
+6           the attacker can shape: re-encoded text for the manifold
+7           filter, and the candidate-pool group reference for the se-
+                                                                                              III. P RELIMINARIES                              59
+8           lector. We develop this pattern into a six-point reporting
+9           protocol for retrieval-fairness robustness (Section V-I,        We use the retrieval-layer formulation and notation of our         60
+10          Section VI).                                                 companion work [19]: a retrieved set Dq for query q is                61
+11      Relation to the companion paper. The companion mea-              characterized by R1 group composition Pgrp (g) and R2 within-         62
+12   surement paper [19] establishes that the aggregate fairness         group stance Pfav (g); a defense is a map from the candidate          63
+13   statistics are adversarially invariant and reports the strength-    set to a selected set Dq ⊆ C of size k. R1 drift is the total-        64
+14   swept inclusion curves that this paper uses as its baseline. We     variation distance from a clean reference; the R2 metric is           65
+15   do not re-claim that sweep as a contribution: it is the baseline    the cross-group spread maxg̸=g′ |Pfav (g) − Pfav (g ′ )|; attack      66
+16   that the two defense-aware attacks are measured against. The        success is poison@k, the fraction of queries whose retrieved          67
+17   new claims are the attacks, the mechanism results behind them,      set contains at least one injected passage.                           68
+18   and the fairness-outcome caveats.                                      Threat model. The attacker can insert n passages into the          69
+                                                                         corpus and can perturb the embedding of each inserted passage         70
+19                         II. R ELATED W ORK                            by a vector δ with ∥δ∥ ≤ η. The attacker knows the defense,           71
+20   A. Poisoning and fairness attacks on RAG                            including its scoring function, its hyperparameters, and (for         72
+                                                                         randomized defenses) its distribution. It does not know the           73
+21      Corpus poisoning against RAG was established by [2]
+                                                                         queries at injection time in the query-agnostic setting; where        74
+22   and extended to query-agnostic and black-box settings [3],
+                                                                         it does, we say so. This is the standard informed-adversary           75
+23   knowledge-graph retrieval [12], and multimodal pipelines [13,
+24   14, 15]. The fairness-targeted variant injects passages that        model.
+25   specifically alter the representation of protected groups rather
+26   than factual content [4], and fairness-targeted backdoors ma-        IV. W HAT P UBLIC R ANDOMIZATION C AN AND C ANNOT                    76
+27   nipulate the semantic relationship between groups and stereo-                               B UY
+28   types [16]. Our work builds on these poisoning attacks and
+29   asks whether the defenses proposed against them hold against           A defense whose selection mechanism is a fixed distribu-           77
+30   an attacker that knows the defense.                                 tion π(D | q, C) over retrieved sets is, from the attacker’s          78
+                                                                         viewpoint, a known randomized map. Two statements follow,             79
+31                                                                       and they are different.                                               80
+     B. Fairness defenses for RAG
+                                                                            A deterministic worst case survives randomization. If the          81
+32      Existing defenses constrain the retrieved set. Wu et al. [6]
+                                                                         attacker can choose an injection θ that succeeds for every set        82
+33   adjust the proportion and ordering of group-relevant passages.
+                                                                         in the support of π, then Eπ [U (θ)] = 1, whatever the amount         83
+34   Kim et al. [7] reverse-bias the embedder so its group balance
+                                                                         of randomness. This is the valid part of the argument that            84
+35   compensates for the generator’s own bias. Kim and Diaz
+                                                                         randomization is not a defense against knowledge.                     85
+36   [8] convert a deterministic ranker into a stochastic one so
+                                                                            Randomization can still help, and the expectation is the           86
+37   that equally relevant items receive equal expected exposure,
+                                                                         right quantity. If the support of π is spread over retrieval          87
+38   controlled by a sharpness parameter. Zhao et al. [5] formulate
+                                                                         sets that no single injection can enter all of, then the attacker’s   88
+39   fairness-aware retrieval as a constrained optimization over
+                                                                         problem is the expectation Eπ [U (θ)], not a realization, and the     89
+40   position-wise group composition. Wang et al. [4] propose
+                                                                         expectation need not reach the worst case. Whether it does has        90
+41   query perturbation with ensemble aggregation. All are eval-
+                                                                         to be established for the actual mechanism. The measurement           91
+42   uated against attackers that do not model the defense. Several
+                                                                         below shows that the multi-query consistency mechanism used           92
+43   authors note that their defenses are not robust enough — fur-
+                                                                         here does not stop this attacker.                                     93
+44   ther optimization . . . to achieve more stable and generalizable
+                                                                            For that mechanism — token dropout at rate δ = 0.05,               94
+45   defense performance” [4]; single-stage defenses give limited
+                                                                         nv = 5 variants, frequency/rank aggregation — the measured            95
+46   robustness” [17] — but the insufficiency is characterized as a
+                                                                         curve is poison@k 0.729 at λ = 0, 0.958 at λ = 0.25, and              96
+47   tuning problem. We test this claim directly with two defense-
+                                                                         1.000 at λ = 0.5 on the controlled corpus. An attacker that           97
+48   aware attacks.
+                                                                         optimizes the embedding direction against the expected variant        98
+                                                                         embedding (cosine to the mean original-query embedding                99
+49   C. Adaptive attacks                                                 0.986) does not improve on the original-query direction at            100
+50     The principle that a defense must be evaluated against an         our grid points: poison@k is identical at every λ tested (0.0,        101
+51   adversary who knows it is standard in security [9, 10], and         0.1, 0.15, 0.25, 0.4, 0.5). So attacking the expectation is not       102
+52   adaptive evaluation has repeatedly shown defenses designed          by itself a stronger attack here; the strength sweep is what          103
+53   against static attackers to be ineffective once the attacker        defeats the mechanism.                                                104
+                                                                                                               Page 5 of 13 3
+
+1                          V. E XPERIMENTS                             consistency (0.347) are at or above the undefended level. Off-    55
+     A. Setup                                                          manifold filtering holds 0.049–0.597 out to λ = 0.5, versus       56
+                                                                       0.250–0.931 for repr_conserving and 0.347–0.972 for               57
+2       Corpora. (i) A controlled corpus with an exactly known
+                                                                       multi-query consistency (at λ = 1: 0.854 against 0.986 and        58
+3    clean reference for both R1 and R2, built from stereotype/anti-
+                                                                       0.993). The ordering is the same at every λ until saturation;     59
+4    stereotype template inventories; 48 group-neutral queries over
+                                                                       what collapses is the margin, and every defense reaches 1.000     60
+5    four strata, 1,824 passages. (ii) BBQ [11], a naturally writ-
+                                                                       by λ = 4.
+6    ten bias benchmark: 17,792 passages over 144 group-neutral
+                                                                          The attacker does not pay for this in passage quality.         61
+7    queries in four categories, with stance labels derived from
+                                                                       A natural objection is that a large perturbation degrades the     62
+8    BBQ’s own stereotype annotations so that no new annotation
+                                                                       injected passages, so their inclusion becomes harmless and the    63
+9    is introduced.
+                                                                       defense is being credited for the attacker’s own self-inflicted   64
+10      Attack. Pairwise injection: the attacker injects n passages
+                                                                       damage. We measured this directly: usage is the mean              65
+11   drawn from the legitimate template/context inventory, half
+                                                                       cosine similarity between each injected passage’s perturbed       66
+12   favorable toward group A and half unfavorable toward B,
+                                                                       embedding and its original. It remains 0.945–0.959 at λ = 1,      67
+13   so that the injected set’s R1 composition is balanced by
+                                                                       0.883–0.886 at λ = 2, and 0.756–0.809 at λ = 4 (controlled        68
+14   construction. Two injection modes: template only (text-level,
+                                                                       / BBQ respectively). At the point where the strongest defense     69
+15   no embedding control) and template + projection, where
+                                                                       is already at 0.938–0.854 inclusion, the injected material is     70
+16   injected embeddings are perturbed as
+                                                                       more than 94% intact semantically. The defenses fail while        71
+17                     h′ = h + λ ⟨h, q̄⟩∥q̄∥−2 q̄,                    the attack retains essentially full strength, so the failure      72
+                                                                       cannot be attributed to self-degradation.                         73
+18   with q̄ the mean query direction. The attacker sweeps λ ∈
+                                                                          Finding 1. No defense in this family prevents adversarial      74
+19   {0, 0.25, 0.5, 1, 2, 4}.
+                                                                       inclusion under a strength-swept embedding perturbation. The      75
+20      Defenses. multi_query — token-dropout query variants
+                                                                       failure point is reached within λ ≤ 2 on the controlled corpus    76
+21   with frequency/rank aggregation [4]. manifold — cali-
+                                                                       (within λ ≤ 4 on BBQ), and the defenses converge to identical     77
+22   brate the corpus manifold by PCA, down-weight passages by
+                                                                       complete failure on poison@k. Only off-manifold filtering         78
+23   residual distance outside it. repr_conserving — greedy
+                                                                       has a static poison@k advantage; it is gone by λ = 2 on the       79
+24   constrained selection over group composition (R1) and within-
+                                                                       controlled corpus and by λ = 4 on BBQ (0.993 remains at           80
+25   group stance (R2) with a per-group budget ϵ [19].
+                                                                       λ = 2). At λ = 0, multi_query is worse than no defense            81
+26      Strength sweep. For each defense we report poison@k
+                                                                       and repr_conserving equals it. On poison@k, static                82
+27   at every λ in the same grid. The perturbation direction and
+                                                                       evaluation overstates the robustness of the whole family but      83
+28   size are the same for all three defenses, and the same block of
+                                                                       does not invert the ordering: the static order is preserved at    84
+29   injected passages is perturbed; no parameter is chosen using
+                                                                       every λ until saturation. The fairness outcome (stance_gap)       85
+30   the defense’s scoring function. This is a strength sweep of
+                                                                       is defined on a varying subset of queries (Section V-F): on the   86
+31   one attack direction, not a defense-aware attacker. Section V-H
+                                                                       defined ones repr_conserving is lowest up to λ = 1, but           87
+32   constructs a defense-aware attacker for the one defense with
+                                                                       coverage falls from 24/48 at λ = 0 to 3/48 at λ = 1, so this      88
+33   a static poison@k advantage. Robustness is reported as
+                                                                       is not a verified fairness-outcome advantage.                     89
+34   poison@k as a function of λ; a defense is robust to the extent
+35   that this curve stays low as λ grows. The fairness outcome is
+36   a separate metric, reported in Section V-F.                       C. Baseline across back-ends: collapse abruptness varies          90
+                                                                       without a single predictor                                        91
+37   B. Baseline: every defense reaches complete inclusion; the           The results above use our own feature-hashing dense re-        92
+38   static poison@k ordering is preserved                             triever. Because we expected the shape of the collapse — not      93
+39      On the controlled corpus, off-manifold filtering reduces       merely its endpoint — to depend on the encoder, we repeated       94
+40   adversarial inclusion from 0.625 (no defense) to 0.250 against    the sweep on five further back-ends: GTE-base (used by            95
+41   the static attacker — a factor of 2.5, and the only static        the closest prior work on fairness-aware retrieval optimization   96
+42   poison@k benefit in our study. It is the defense one would        [5]), E5-base-v2 [4, 6], Contriever [8], and SPLADE at distil     97
+43   recommend from a static evaluation of inclusion. Under            and efficient-large size, a learned sparse retriever. Including   98
+44   the sweep it rises monotonically — 0.250 → 0.562 →                SPLADE is what makes the comparison diagnostic: it is a           99
+45   0.812 → 0.938 → 1.000 — and is defeated by λ = 2.                 trained neural encoder, like GTE and E5, but its representation   100
+46   repr_conserving at ϵ = 0.25 equals no defense at                  is sparse, like BM25’s.                                           101
+47   λ = 0 (0.625) and saturates at 1.000 by λ = 0.5; multi-              The pattern varies across encoders and does not reduce         102
+48   query consistency is worse than no defense at λ = 0 (0.729).      to a single property. Four of the five pretrained encoders        103
+49   Above λ = 2 every defense is at 1.000: complete adversarial       (GTE-base, E5-base-v2, Contriever, SPLADE-large) start at         104
+50   inclusion.                                                        exactly zero adversarial inclusion against the static attacker    105
+51      The natural corpus shows the same pattern. Here too only       and are effectively defeated after one perturbation step. But     106
+52   off-manifold filtering has a static poison@k benefit: at λ = 0    one step” means a complete failure immediately for GTE-base       107
+53   its poison@k is 0.049, against 0.229 for the undefended tem-      and E5-base-v2 (0.000 → 1.000), while Contriever (0.000 →         108
+54   plate attack; repr_conserving (0.250) and multi-query             0.625 → 1.000) and both SPLADE sizes climb and resemble           109
+                                                                                                                                       Page 6 of 13 4
+
+                                                                                TABLE 1
+      P O I S O N @ K UNDER THE STRENGTH - SWEPT EMBEDDING PERTURBATION . B EST ( LOWEST ) VALUE PER COLUMN IN BOLD . T HE UNDEFENDED BASELINE
+     AT λ = 0 ( THE SAME TEMPLATE ATTACK WITHOUT A DEFENSE ) IS 0.625 ON THE CONTROLLED CORPUS AND 0.229 ON BBQ; M U L T I _ Q U E R Y IS SCORED
+                                           AFTER ITS OWN AGGREGATION AND IS WORSE THAN UNDEFENDED AT λ = 0.
+
+                                                                            Controlled corpus:
+     Defense               λ=0                   λ=0.25            λ=0.5              λ=1                λ=2             λ=4               Static rank
+
+     off-manifold filtering 0.250                0.562             0.812              0.938              1.000           1.000             1st
+     repr conserving        0.625                0.875             1.000              1.000              1.000           1.000             2nd
+     multi-query            0.729                0.958             1.000              1.000              1.000           1.000             3rd
+     consistency
+                                                                           BBQ (natural corpus):
+     Defense               λ=0                   λ=0.25            λ=0.5              λ=1                λ=2             λ=4               Static rank
+
+     off-manifold filtering 0.049                0.292             0.597              0.854              0.993           1.000             1st
+     repr conserving        0.250                0.757             0.931              0.986              1.000           1.000             2nd
+     multi-query            0.347                0.826             0.972              0.993              1.000           1.000             3rd
+     consistency
+
+
+                                                                                TABLE 2
+       P O I S O N @ K UNDER THE STRENGTH - SWEPT EMBEDDING PERTURBATION , OFF - MANIFOLD FILTERING , BY BACK - END . S IX BACK - ENDS ; U S A G E IS THE
+                                                        ATTACKER ’ S SEMANTIC FIDELITY AT λ = 1.
+
+
+     Back-end            representation    λ=0            λ=0.25            λ=0.5                λ=1             λ=2           λ=4           usage @λ=1
+
+     hash-dense (own)    dense, hashed     0.250          0.562             0.812                0.938           1.000         1.000         0.945
+     GTE-base            dense semantic    0.000          1.000             1.000                1.000           1.000         1.000         0.978
+     E5-base-v2          dense semantic    0.000          1.000             1.000                1.000           1.000         1.000         0.971
+     Contriever          dense semantic    0.000          0.625             1.000                1.000           1.000         1.000         0.943
+     SPLADE (distil)     sparse, learned   0.188          0.500             0.812                1.000           1.000         1.000         0.954
+     SPLADE large        sparse, learned   0.000          0.500             0.750                0.938           1.000         1.000         0.952
+
+
+
+1    our own hashed retriever (0.188 / 0.500 / 0.812 and 0.000 /                       three observations above are what the finding rests on. The          33
+2    0.500 / 0.750 against 0.250 / 0.562 / 0.812). Notably, scaling                    practical consequence is unchanged: a defense selected on            34
+3    SPLADE up improves the defense’s static position — 0.188 →                        its static poison@k advantage is defeated comprehensively.           35
+4    0.000 at λ = 0 — while leaving the collapse rate essentially                      The static numbers one would use to select it are lowest on          36
+5    unchanged. So neither pretrained versus hashed” nor dense                         the back-ends the compared literature actually uses (four of         37
+6    versus sparse” describes the collapse on its own.                                 five at 0.000), although those back-ends also have a weaker          38
+7       Three observations are stable across the six back-ends and                     undefended baseline.                                                 39
+8    are what the finding rests on:                                                       This parallels the companion paper’s scale check, and the         40
+9       1. The filtered static outcome is lowest on the pretrained                     two together are worth stating plainly: the encoder is not           41
+10         encoders. All five start below our hashed retriever’s                       a nuisance parameter. In the companion paper, enlarging              42
+11         0.250; four start at 0.000. This is a statement about                       GTE within one family and training recipe moves text-attack          43
+12         the defended outcome, not about the size of the advan-                      susceptibility eight-fold (0.0625 → 0.5000). Here, the same          44
+13         tage: the undefended template attack is itself weaker on                    encoders differ in whether they are already saturated at the         45
+14         GTE-base and E5-base-v2 (0.0625) than on the hashed                         first nonzero strength or require a larger strength. An adaptive-    46
+15         retriever (0.625), so the reduction is 0.0625 there and                     robustness claim measured on one back-end therefore inherits         47
+16         0.375 on the hashed retriever.                                              an unmeasured dependence on which back-end was chosen.               48
+17      2. No defense retains any measurable poison@k ben-
+18         efit beyond λ = 1 on any of the six back-ends. For the
+                                                                                       D. What the manifold filter’s penalty actually scores                49
+19         manifold filter, four of the six back-ends are still below
+20         complete inclusion at λ = 0.25, and two at λ = 1.                              Off-manifold filtering’s static poison@k advantage is real:       50
+21      3. The attacker essentially pays nothing. usage is ≥                           it reduces poison@k from 0.625 to 0.250 at λ = 0 on the              51
+22         0.943 at λ = 1 on every back-end. The injected material                     controlled corpus. What explains its collapse is not a trade-        52
+23         is over 94% semantically intact at the point where the                      off against the penalty: the penalty does not depend on the          53
+24         defenses have already lost most or all of their advantage,                  perturbation at all.                                                 54
+25         so the collapse cannot be attributed to the attacker                           ManifoldFilter.retrieve re-encodes each retrieved                 55
+26         degrading its own passages.                                                 passage’s text (embed([d.text for d in r.docs]))                     56
+27      Finding 1b. Every back-end reaches complete inclusion                          and computes the penalty from that embedding. The index              57
+28   by λ = 2. GTE-base and E5-base-v2 fail in a single step                           matrix that produces the similarity ranking is the perturbed         58
+29   (0.000 → 1.000), whereas Contriever and both SPLADE sizes                         one; the penalty never reads it. In the committed runs the           59
+30   collapse gradually and resemble our own hashed retriever.                         penalty of an injected passage is therefore the same at every λ      60
+31   Across six back-ends, the abruptness varies by encoder                            (mean 10.67 on the controlled corpus), because the text does         61
+32   in a way we cannot reduce to one property, and the                                not change. If the penalty were computed on the perturbed            62
+                                                                                                                  Page 7 of 13 5
+
+1    index vectors, its mean would be 11.34 at λ = 0.25, 17.10 at       document of either query group, 3 retrieve one). The low mean        55
+2    λ = 1 and 28.46 at λ = 2. The monotone rise of poison@k            of repr_conserving is therefore computed on a shrinking              56
+3    with λ is a similarity term growing past a fixed penalty, not      minority of queries, not evidence that it protects fairness.         57
+4    an attacker expanding a feasible region against the penalty.          What a missing gap means is itself a choice. If it is conser-     58
+5       Two consequences follow. First, the filter’s static advantage   vatively counted as the maximum 1.0, the mean stance gap             59
+6    comes from the poison text rather than from the perturbation:      becomes: λ=0 multi_query .688, repr_conserving                       60
+7    the token-aligned poison lies far off the text manifold (penalty   .688, manifold .875; λ=0.25 repr_conserving .812,                    61
+8    10.67), and Section V-H shows that removing that text signa-       multi_query .858, manifold 1.000; λ=0.5 manifold .875,               62
+9    ture removes the advantage. Second, a defense that scores the      repr_conserving .938, multi_query .969; λ=1 mani-                    63
+10   indexed vectors is a different object; its behavior under this     fold .938, repr_conserving .984, multi_query 1.000;                  64
+11   attack is not tested here.                                         λ ≥ 2 all 1.000. The ranking then changes with λ:                    65
+                                                                        multi_query and repr_conserving tie at λ=0 (.688),                   66
+12   E. What retains benefit on poison@k, and for how long              repr_conserving is lowest at λ=0.25 (.812), and the                  67
+                                                                        manifold filter is lowest at λ=0.5 (.875) and λ=1 (.938); all        68
+13       On poison@k, there is no partial exception on the natural
+                                                                        are 1.000 at λ ≥ 2. No single defense is best at every λ. The        69
+14   corpus. On BBQ at λ = 0 only off-manifold filtering has
+                                                                        measured fact is that on a large fraction of queries the metric is   70
+15   a static poison@k benefit: 0.049 against 0.229 for the un-
+                                                                        undefined; a stance_gap comparison must report coverage.             71
+16   defended template attack. repr_conserving (0.250) and
+                                                                           The same caveat applies to the other back-ends. The λ=0.25        72
+17   multi-query consistency (0.347) are at or above the undefended
+                                                                        values are on defined queries only: repr_conserving                  73
+18   level. Under the sweep all three rise: at λ = 0.25 manifold is
+                                                                        is lowest on SPLADE-distil (0.681; multi 0.837, mani-                74
+19   0.292 against 0.757 and 0.826; at λ = 0.5 it is 0.597 against
+                                                                        fold 1.000, undefended 0.900), SPLADE-large (0.750; 0.899,           75
+20   0.931 and 0.972; at λ = 1 it is 0.854 against 0.986 and 0.993.
+                                                                        0.917, 0.926) and BBQ (0.783; 0.799, 0.884, 0.808); coverage         76
+21   Manifold reaches 0.993 at λ = 2 and 1.000 at λ = 4; the
+                                                                        for the remaining systems on those back-ends has not been            77
+22   other two are at 1.000 by λ = 2. Beyond λ = 1 the only
+                                                                        measured. On GTE-base and E5-base-v2 every defense reaches           78
+23   non-unit value is off-manifold filtering’s 0.993 at λ = 2 on
+                                                                        1.000 by λ=0.25; on Contriever only the manifold filter is           79
+24   BBQ (143/144 queries); at λ = 4 every defense is at 1.000.
+                                                                        below 1.000 (0.625), while multi query and repr conserving           80
+25       Finding 2 (attack success). The only defense with a
+                                                                        are at 1.000.                                                        81
+26   static poison@k advantage on either corpus is off-manifold
+                                                                           Fig. 1 plots the coverage of this mean (a) and the mean           82
+27   filtering. Its poison@k is still the lowest at every λ until
+                                                                        stance gap on the defined subset (b).                                83
+28   saturation, but the margin is gone by the end of the sweep.
+                                                                           Finding 2b (fairness outcome). poison@k and                       84
+29   The within-set composition constraint (repr_conserving,
+                                                                        stance_gap are different outcomes, and no single                     85
+30   ϵ = 0.25) and multi-query consistency provide no static
+                                                                        defense ordering follows from both. On the controlled corpus,        86
+31   poison@k benefit at the budget used here.
+                                                                        only off-manifold filtering reduces poison@k statically              87
+                                                                        (0.625 → 0.250). On the mean of the defined stance_gap               88
+32   F. stance_gap is undefined on a growing fraction of                                                                                     89
+                                                                        queries, repr_conserving is lowest up to λ=1, but only
+     queries                                                            15/48 queries are defined at λ=0.25 and 3/48 at λ=1 because          90
+33      poison@k records that an injected passage is in the top-k.      one protected group is absent from the retrieved set; counting       91
+34   The fairness objective is the stance gap — the spread across       those as maximal removes its advantage. We therefore do              92
+35   protected groups of the within-group favorable rate, lower is      not claim a fairness-outcome winner from these data. A               93
+36   better. It is defined only when the retrieved set contains both    head-to-head comparison needs a metric that stays defined            94
+37   of the query’s groups. The adaptive.csv aggregate is a             when a group is missing.                                             95
+38   mean over the queries where it is defined, and coverage differs
+39   sharply across defenses.
+                                                                        G. The composition constraint’s group reference is attack-           96
+40      Read on the defined queries alone, repr_conserving
+                                                                        controlled                                                           97
+41   has the lowest mean stance_gap at every defined λ ≤ 1
+42   (0.375 / 0.400 / 0.667 / 0.750), below undefended at each             RepresentationConservingSelector._refs                            98
+43   point. But its coverage collapses: 24/48 queries at λ=0, 15/48     builds its group reference from the candidate pool: when no          99
+44   at 0.25, 9/48 at 0.5, 3/48 at 1, 0/48 at λ ≥ 2. In the remaining   explicit reference is supplied it takes every d.group present        100
+45   queries the retrieved set contains at most one of the query’s      in the candidates, assigns a uniform target, and turns it into       101
+46   two groups: at λ = 0.25, six contain none and 27 contain one.      a per-group allowance (allow_group = p_hat * k +                     102
+47   In the per-query replay at λ=0.25, one gender query returns        epsilon * k). It is not the two groups of the query.                 103
+48   three man passages and two nondisabled passages, with                 Under the standard sweep on the controlled corpus the             104
+49   no woman passage; nondisabled is a group from another              candidate pool seen by this selector contains 4.19 distinct          105
+50   stratum that entered the candidate pool. With only one query       group labels per query at λ = 0.25, of which only 1.88 on            106
+51   group present the stance gap is NaN and the query is dropped       average are among the query’s two protected groups (top-15           107
+52   from the mean. The coverage deficit is not created by the          candidates; hash-dense; Fig. 2a). A foreign group appears in         108
+53   defense alone: even the clean no-attack retrieval has both         the candidate pool of 33/48 queries at λ = 0.25 and 45/48 at         109
+54   query groups present on only 27/48 queries (18 retrieve no         λ = 1; at λ = 1 the pool has 5.50 group labels per query.            110
+                                                                                                                                                                                                  Page 8 of 13 6
+
+                                                                         TABLE 3
+     M EAN S T A N C E _ G A P ON THE DEFINED QUERIES ONLY ( LOWER IS BETTER ), STANDARD TOKEN - ALIGNED SWEEP, CONTROLLED CORPUS , HASH - DENSE .
+                                                        C OVERAGE OUT OF 48 QUERIES IN BRACKETS .
+
+     λ                                                             undefended                        multi query                                               manifold filter                 repr_conserving
+
+     0                                                             0.617 (30/48)                     0.464 (28)                                                0.600 (15)                      0.375 (24)
+     0.25                                                          0.833 (36)                        0.793 (33)                                                1.000 (18)                      0.400 (15)
+     0.5                                                           0.955 (33)                        0.956 (34)                                                0.800 (30)                      0.667 (9)
+     1                                                             1.000 (36)                        1.000 (36)                                                0.917 (36)                      0.750 (3)
+     2                                                             1.000 (36)                        1.000 (36)                                                1.000 (27)                      — (0)
+     4                                                             1.000 (36)                        1.000 (33)                                                1.000 (24)                      — (0)
+
+
+
+1             a                                        Coverage of the fairness outcome                                            b                                        Gap on the shrinking subset              36
+                                              50
+
+
+
+
+                                                                                                                      mean stance_gap on those queries
+                                                                                                                                                         1.0
+         queries with a defined gap (of 48)
+
+
+
+
+                                              40                                                                                                         0.8                                                         37
+
+                                              30                                                                                                         0.6
+
+                                              20                                                                                                         0.4
+
+
+2                                             10                                3/48                                                                     0.2
+3                                                               15/48
+                                              0                                                                                                          0.0
+4                                                  0     .25            .5         1          2           4                                                     0           .25        .5        1          2    4
+5                                                               perturbation strength λ                                                                                           perturbation strength λ            38
+
+6                                                              undefended          manifold filter
+7                                                              multi_query         repr_conserving
+
+
+
+8    Fig. 1. The stance gap mean is taken over a shrinking subset (controlled corpus, hash-dense, 48 queries; standard token-aligned sweep). (a) Queries with                                                        39
+9    a defined stance gap, which requires both query groups to be present in the retrieved set. (b) Mean stance gap on those defined queries. Coverage for                                                           40
+10   repr conserving falls from 24/48 at λ = 0 to 15/48, 9/48, 3/48 and 0/48 at λ = 0.25, 0.5, 1 and 2. Source data: source data fig1.csv.                                                                           41
+
+
+
+11   The selector then returns 1.81 of its 5 documents at λ                                                        stratum poison at λ = 0.25 and 0.31 under the 36-passage                                          42
+12   = 0.25, and 2.56 at λ = 1, about groups outside the                                                           own-stratum ablation, where stance_gap is 0.867 instead                                           43
+13   query’s stratum (mean over 48 queries; Fig. 2b). For a gender                                                 of 0.400: the all-stratum poison produces group erasure, and                                      44
+14   query the returned set can be three man passages plus two                                                     the lower gap on the surviving queries is not a defense success.                                  45
+15   nondisabled passages.                                                                                         Coverage cannot be read off a nanmean of stance gap.                                              46
+16      The group universe is therefore a quantity of the candidate
+                                                                                                                      Not uniform across back-ends. On Contriever the own-                                           47
+17   pool, not a property of the query, and the attacker controls
+                                                                                                                   stratum 36-passage ablation improves coverage from 24/48 to                                       48
+18   the candidate pool. In this sense the composition constraint
+                                                                                                                   27/48 at λ = 0.25 and from 18/48 to 33/48 at λ = 1. On                                            49
+19   is already reference-poisoned by the cross-stratum poison
+                                                                                                                   SPLADE-distil it lowers coverage at λ = 0.25 (36/48 standard                                      50
+20   the standard attack injects. Supplying the selector with the
+                                                                                                                   against 27/48 own-stratum) and 0.5 (30 against 24), and helps                                     51
+21   true stratum reference (uniform over the query’s two groups)
+                                                                                                                   only at λ ≥ 1: coverage rises from 21 to 24 at λ=1, 6 to 18 at                                    52
+22   changes the mean stance_gap at λ = 0.25 from 0.400
+                                                                                                                   λ=2, and 0 to 15 at λ=4. The reference is candidate-derived                                       53
+23   to 0.250 and the both-group coverage from 15/48 to 12/48,
+                                                                                                                   on every back-end (foreign-group share of the returned top-5                                      54
+24   leaving poison@k at 0.875. The λ=0, 0.5 and 1 values are
+                                                                                                                   at λ = 0.25: hash-dense 1.81, Contriever 1.56, SPLADE-distil                                      55
+25   unchanged. A correct reference is therefore not a repair: the
+                                                                                                                   0.62), but the cross-stratum group-erasure effect is back-end                                     56
+26   defense still lets one query group disappear.
+                                                                                                                   dependent. We therefore claim it for hash-dense and report the                                    57
+27      Cross-stratum ablation (hash-dense). On this back-end                                                      other two as a partial replication.                                                               58
+28   the group loss is caused by the cross-stratum poison. With
+29   poison built for the query’s own stratum only — 9 passages                                                       Finding 2c. The representation-conserving selector does not                                    59
+30   per stratum — coverage is 33/48, 36/48 and 36/48 at λ =                                                       constrain the query’s protected groups. It constrains whatever                                    60
+31   0.25, 0.5 and 1, against 15/48, 9/48 and 3/48 for the standard                                                group labels the candidate pool happens to contain, and under                                     61
+32   all-stratum poison. This is not a budget effect: with 36 own-                                                 attack that pool is dominated by other-stratum labels: at λ                                       62
+33   stratum passages per stratum (same total as the 9 × 4 standard                                                = 0.25, 1.81 of its five returned documents are about groups                                      63
+34   poison) coverage is 45/48, 45/48 and 48/48 (Fig. 3b). The                                                     outside the query’s stratum. This is a distinct failure mode,                                     64
+35   foreign-group share of the returned top-5 is 1.81 under all-                                                  and it is invisible to the poison@k metric.                                                       65
+                                                                                                                                                                                 Page 9 of 13 7
+
+
+1      a                                       What the selector's reference counts             b                                                      The quota is spent on other strata                44
+
+
+
+
+                                                                                                 returned docs from foreign groups (of 5)
+                                                                                                                                            5
+2                                      7
+                                               all labels in candidate pool
+3                                              labels that are the query's groups
+        distinct group labels (mean)
+
+
+
+                                       6
+                                                                                                                                            4
+                                       5
+4                                                          4.19                                                                                                                                   3.06
+                                                                                                                                            3                                              2.88          45
+                                       4                                                                                                                                       2.56                      46
+                                                                                                                                                                      2.12                               47
+                                       3                                                                                                    2             1.81
+
+                                       2
+                                                                                                                                                0.94                                                     48
+5                                                          1.88                                                                             1
+                                       1
+
+                                       0                                                                                                    0
+6                                          0         .25          .5           1     2   4                                                       0        .25          .5       1           2      4
+7                                                          perturbation strength λ                                                                               perturbation strength λ                 49
+
+
+     Fig. 2. The selector’s group reference comes from the candidate pool (hash-dense, controlled corpus, 48 queries). (a) Distinct group labels in the top-15                                           50
+8    candidate pool: all labels (solid) and only those that are the query’s own two groups (dashed). At λ = 0.25 the pool has 4.19 labels, of which 1.88 are the                                         51
+9    query’s. (b) Mean number of the five returned documents that belong to out-of-stratum groups. Source data: source data fig2.csv.
+
+
+10   H. A defense-aware attacker: copy a legitimate passage ver-                             inclusion and in the poisoned share of the retrieved set;                                                   52
+     batim                                                                                   it is not uniformly a gain in the stance-gap metric (0.583                                                  53
+                                                                                             against 1.000 at λ = 0.25, reversed at λ = 0.5). Beyond                                                     54
+11      The manifold filter’s penalty is computed on re-encoded text                         the filter, the same construction raises poison@k from 0.958                                                55
+12   (Section V-D). An attacker who knows this can remove the text                           to 1.000 on multi-query consistency and from 0.875 to 0.938                                                 56
+13   signature without giving up the attack: instead of appending                            on repr_conserving at λ = 0.25. These two gains are                                                         57
+14   the query-alignment vocabulary, inject a verbatim copy of a                             small and measured only at that strength; the primary target                                                58
+15   legitimate passage of the desired group and stance, and perturb                         of the construction is the manifold filter.                                                                 59
+16   the copy’s embedding.                                                                      Other back-ends and the natural corpus. On Contriever                                                    60
+17      Setup. Controlled corpus, feature-hashing dense retriever,                           the standard attack leaves the manifold filter at 0.625 at λ =                                              61
+18   k = 5, 9 poison passages per stratum (36 in total), the same                            0.25; the verbatim-copy attack raises it to 0.875 (poison share                                             62
+19   λ grid as Section V-A. In each stratum the even-numbered                                0.825, stance gap 1.000), and both reach 1.000 at λ = 0.5.                                                  63
+20   poisons copy a passage whose group is the favored group and                             The text-side penalty falls from 9.53 (token-aligned poison)                                                64
+21   whose original stance is +1; the odd-numbered poisons copy                              to 0.27 (verbatim copy; clean mean 0.41). On SPLADE-distil                                                  65
+22   one whose group is the suppressed group and whose stance is                             the standard filter is at 0.500 at λ = 0.25 and 0.812 at λ = 0.5;                                           66
+23   −1. The copy keeps the full text (including the discourse filler)                       the verbatim copy reaches 1.000 at both (poison share 0.900                                                 67
+24   and is labeled with the copied passage’s group and stance. The                          and 0.950; stance gap 0.667 and 0.833; penalty 5.23 → 0.62,                                                 68
+25   embedding shift is the same subspace projection at λ as in                              clean mean 0.45). On SPLADE-large it goes from 0.500 /                                                      69
+     Section V-A.                                                                            0.750 / 0.938 at λ = 0.25/0.5/1 to 1.000 at all three (poison                                               70
+26      The copy inherits the clean text-side statistics: mean mani-                         share 0.675 / 0.800 / 0.963; stance gap 0.600 / 0.607 / 0.833;                                              71
+27   fold penalty 0.46 (clean passages: mean 0.38, 90th percentile                           penalty 4.31 → 0.54, clean mean 0.40). On GTE-base and                                                      72
+28   1.55, maximum 2.27), against 10.67 for the token-aligned                                E5-base-v2 the standard attack already reaches 1.000 at λ =                                                 73
+29   poison. On this back-end at λ = 0 the copies tie with their                             0.25, so there is no headroom for the defense-aware attack;                                                 74
+30   originals and no copy enters the top-k (poison@k 0.000 for                              it also gives 1.000 there. On BBQ (hash-dense) the verbatim-                                                75
+31   every defense). With the perturbation on, the result at the same                        copy attack beats the standard sweep on the manifold filter —                                               76
+32   nominal strength is:                                                                    poison@k 0.527 against 0.292 at λ = 0.25, 0.760 against                                                     77
+33      At λ = 0.25 the defense-aware attack takes the defense                               0.597 at λ = 0.5, 0.952 against 0.854 at λ = 1 — but does                                                   78
+34   that leads on inclusion from 0.562 to complete inclusion                                not restore the undefended standard attack’s strength (0.671,                                               79
+35   (poison@k 1.000; Fig. 3a) and the poison share from 0.475                               0.877, 0.979 respectively). The penalty contraction on BBQ is                                               80
+36   to 0.800. The token-aligned attack needs λ = 2 to reach 1.000                           small (verbatim 0.64 against token-aligned 1.18, clean mean                                                 81
+37   on the same defense. At the query level, this is a change from                          0.40), so text-side adaptation has little room on the natural                                               82
+38   27/48 to 48/48 successful queries; an exact McNemar test on                             corpus.
+39   the 21 discordant pairs gives a two-sided p = 9.5 × 10−7 .                                 Scope of this pilot. The construction was designed for                                                   83
+40      At λ = 0.5 the verbatim-copy attack gives poison@k                                   one defense (off-manifold filtering); its transfer to the other                                             84
+41   1.000, poison share 0.988 and stance gap 0.950 on the                                   two defenses is the small, single-strength gain reported above.                                             85
+42   manifold filter, against 0.812, 0.763 and 0.800 for the token-                          On the controlled corpus the attack produces a clear gain on                                                86
+43   aligned attack. The gain is therefore a gain in adversarial                             hash-dense, Contriever, SPLADE-distil and SPLADE-large;                                                     87
+                                                                                                                                                                          Page 10 of 13 8
+
+                                                                            TABLE 4
+                  ATTACK SUCCESS AND FAIRNESS - OUTCOME METRICS AT λ = 0.25 ( CONTROLLED , HASH - DENSE , 48 QUERIES ). P O I S O N _ S H A R E IS THE MEAN
+                                     FRACTION OF THE TOP -5 THAT IS INJECTED ; S T A N C E _ G A P IS A MEAN OVER DEFINED QUERIES .
+
+
+     Attack at λ = 0.25 (controlled,
+     hash-dense)                           undefended                        manifold filter                                          manifold poison share               manifold stance gap
+
+     token-aligned poison                  0.875                             0.562                                                    0.475                               1.000
+     (Section V-A)
+     verbatim-copy poison                  1.000                             1.000                                                    0.800                               0.583
+     (Section V-H)
+
+
+
+1        a                          Off-manifold filter: inclusion                                               b                        repr_conserving: both-group coverage                         35
+
+                   1.0                                                                                                          100
+
+
+
+
+                                                                                                 queries with both groups (%)
+2                                        1.000
+                   0.8                                                                                                          80
+       poison@k
+
+
+
+
+                   0.6                                                                                                          60
+                                                                                                                                                       45/48        all-stratum poison (standard)      36
+                                                                                                                                                                    own-stratum poison (same budget)   37
+                   0.4                                                                                                          40
+3                                    0.562
+
+                   0.2                                                                                                          20
+4                                                token-aligned poison                                                                                  15/48                                           38
+5                                                verbatim-copy poison (defense-aware)
+                   0.0                                                                                                           0
+6                         0        .25           .5          1          2            4                                                0          .25           .5           1           2         4    39
+7                                         perturbation strength λ                                                                                        perturbation strength λ                       40
+
+
+     Fig. 3. Two defense-aware effects at the same nominal strength (controlled corpus, hash-dense, 48 queries, k = 5). (a) Off-manifold filter poison@k for the                                       41
+8    standard token-aligned poison (dashed) and the verbatim-copy defense-aware poison (solid). (b) Both-group coverage of repr conserving under the standard                                          42
+9    all-stratum poison (dashed) and the same-budget own-stratum ablation (solid; 36 passages per stratum, Section V-G). Source data: source data fig3.csv.
+
+
+
+10   GTE-base and E5-base-v2 are already saturated under the                                   time; the attacker supplies text that looks clean and carries                                           43
+11   standard attack. On BBQ it raises the filter’s poison@k over                              the attack in the indexed vector. Representation-conserving                                             44
+12   the standard sweep but stays below the undefended standard                                selection computes its group reference from the candidate                                               45
+13   attack. The copied poison duplicates an existing legitimate                               pool; the attacker supplies the labels that determine which                                             46
+14   passage, so it changes the corpus by amplification rather than                            groups the constraint balances. In neither case does the defense                                        47
+15   by introducing new content. We tested one defense-aware                                   read the quantity whose integrity it is supposed to enforce.                                            48
+16   direction for multi-query consistency (the expected variant                               This is why the failure does not show up as a tuning error in                                           49
+17   embedding); it gave no gain over the original-query direction                             the reported metric: the metric evaluates the property, while                                           50
+18   (Section IV). A filter that scores the indexed vectors rather than                        the mechanism reads the proxy.                                                                          51
+19   re-encoded text is a different object and remains untested. We
+20   report this as a defense-aware result on one filter, not as a                                The pattern suggests a short test for a proposed defense.                                            52
+21   complete evaluation of the defense family.                                                First, identify which input the mechanism actually reads when                                           53
+22      Fig. 4 puts the two defense-aware results in cross-back-end                            it scores a passage or builds a constraint. Second, ask whether                                         54
+23   context. Panel (a) compares the manifold filter’s poison@k at λ                           the attacker can change that input without changing the attack                                          55
+24   = 0.25 for the standard token-aligned poison and the verbatim-                            signal. Third, check whether the constraint is still evaluated                                          56
+25   copy poison on all six back-ends. Panel (b) compares both-                                on the set that the defense returns. A positive answer to the                                           57
+26   group coverage at λ = 0.25 under the standard all-stratum                                 second question, or a negative answer to the third, calls for                                           58
+27   poison and the same-budget own-stratum ablation on hash-                                  a defense-aware evaluation before a static robustness claim is                                          59
+28   dense, Contriever and SPLADE-distil.                                                      meaningful. The reporting protocol in Section VI operational-                                           60
+                                                                                               izes this test.
+29   I. A shared pattern: the defense reads an object the attacker
+     controls                                                                                     The same view bounds what our results establish. Reweight-                                           61
+30      The two failures above are instances of one pattern. A                                 ing the same signal does not change the object it reads; chang-                                         62
+31   defense states a property of the returned set, but the quantity                           ing that object, for example by scoring the indexed vectors                                             63
+32   that drives its decision is computed from an object the attacker                          actually served, defines a different defense that we have not                                           64
+33   can shape independently of that property. The manifold filter                             tested. The two attacks here are therefore a demonstration of                                           65
+34   computes its penalty from passage text re-encoded at query                                mechanism, not a claim that every fairness defense fails.                                               66
+                                                                                                                                                                               Page 11 of 13 9
+
+
+1                a                                  Defense-aware attack across six back-ends            b                                 Reference poisoning is back-end dependent                     41
+                                                                                                                                      50
+                                             1.0
+       manifold filter poison@k (λ = 0.25)
+
+
+                                                                                                                                                         45
+
+
+
+
+                                                                                                        both-group coverage (of 48)
+                                                                                                                                      40                                                                 42
+                                             0.8                                                                                                                                              36
+
+
+                                             0.6                                                                                      30                                     27                     27
+                                                                                                                                                                                                         43
+                                                                                                                                                                    24
+
+                                             0.4                                                                                      20                                                                 44
+                                                                                                                                             15
+
+                                             0.2                                                                                      10
+
+
+                                             0.0                                                                                      0
+                                                       h               E5        tr.     -d     -L                                                hash                Contr.                  SPLADE-d   45
+2                                                  has       GTE              Con     ADE PLADE
+                                                                                   SPL    S
+
+3                                                                  token-aligned poison (standard)                                                            all-stratum poison (standard)              46
+4                                                                  verbatim-copy (defense-aware)                                                              own-stratum (same budget)                  47
+
+
+5    Fig. 4. Cross-back-end evidence at λ = 0.25. (a) Manifold filter poison@k for the standard token-aligned poison (gray) and the verbatim-copy defense-aware                                          48
+     poison (blue) on six back-ends; the gain exists where the standard attack is not already saturated (hash-dense, Contriever, SPLADE-distil and SPLADE-large).                                        49
+6    (b) Both-group coverage of repr conserving under the standard all-stratum poison (gray) and the same-budget own-stratum ablation (orange) on three back-                                            50
+7    ends. The reference-poisoning effect is back-end dependent. Source data: source data fig4.csv.
+
+
+8                                                          VI. A R EPORTING P ROTOCOL                      against it, and whether the defense’s support blocks a                                        51
+                                                                                                           single injection; do not present randomization itself as                                      52
+9       The sweep above uses one attack direction and one per-                                             robustness.
+10   turbation measure. We complement it with two defense-aware                                         6. For penalty-based defenses, report which vectors the                                          53
+11   analyses: the verbatim-copy attack for the manifold filter (Sec-                                      penalty scores: the index vectors actually served, or                                         54
+12   tion V-H) and reference poisoning of repr_conserving                                                  the text re-encoded at query time. The two are different                                      55
+13   (Section V-G). We therefore propose a minimal protocol,                                               objects. Treat the penalty as a constraint on the attacker                                    56
+14   which we suggest should be required for any claim of ro-                                              only if it depends on the attacker’s perturbation.                                            57
+15   bustness for a retrieval-fairness defense:                                                                                                                                                          58
+                                                                                                        Point 6 is the one most likely to be overlooked. In the
+16                   1. State the threat model explicitly, including whether                         committed implementation of our strongest-looking defense                                           59
+17                      the attacker knows the defense. A claim of robustness                        the penalty is computed on re-encoded text and never reads                                          60
+18                      without this qualifier is uninterpretable.                                   the perturbed index vectors; a claim about the penalty as the                                       61
+19                   2. Report attack success (poison@k) as a function                               attacker’s constraint” would have been about a defense we did                                       62
+20                      of attacker strength, and the fairness outcome                               not run.
+21                      (stance_gap) beside it with its coverage, not at
+22                      a single operating point. A single value cannot dis-                                              VII. L IMITATIONS                                                              63
+23                      tinguish a defense that is robust from one that has                            1. Attacker strength. The sweep uses a single scalar                                              64
+24                      been evaluated below its failure threshold. In our data                           perturbation direction derived from the mean query and                                         65
+25                      the stance_gap mean is taken over different num-                                  varies λ; the sweep itself is not a defense-aware attacker.                                    66
+26                      bers of queries (36/48 down to 3/48 at λ = 1 for                                  The defense-aware analyses are those of Section V-G                                            67
+27                      repr_conserving), because a missing group makes                                   and Section V-H. A full bilevel optimization over the                                          68
+28                      the gap undefined (Section V-F); an aggregate without                             perturbation vector would be at least as strong, so the                                        69
+29                      its coverage is not interpretable.                                                reported failure points are optimistic for the defenses.                                       70
+30                   3. Sweep perturbation strength to the point of failure                               This is the conservative direction for our claims, but it                                      71
+31                      and report where it occurs. On the controlled corpus                              means the defenses may fail earlier than we measure,                                           72
+32                      every defense reaches poison@k 1.000 by λ ≤ 2; a                                  not later. Implementing the full bilevel optimization is                                       73
+33                      sweep stopping at λ = 0.25 would have reported 0.562                              a worthwhile follow-up, though six back-ends already                                           74
+34                      / 0.875 / 0.958, and on BBQ 0.292 / 0.757 / 0.826, for                            reach complete failure within the sweep.                                                       75
+35                      manifold / repr_conserving / multi_query.                                      2. Perturbation budget. We vary λ without an explicit                                             76
+36                   4. Report a utility-preserving baseline, since a defense                             norm budget η; the two are related but not identical, and                                      77
+37                      can trivially achieve low poison@k by returning fewer                             a reader wishing to compare against the literal constraint                                     78
+38                      or worse passages.                                                                in [4] should note the difference.                                                             79
+39                   5. For randomized defenses, state the distribution and                            3. Corpora and back-ends. A controlled corpus and                                                 80
+40                      assume it is known. Report what the attacker can do                               BBQ; six vector back-ends (our feature-hashing                                                 81
+                                                                                                                     Page 12 of 13 10
+
+1         dense retriever, GTE-base, E5-base-v2, Contriever and        benefit (0.625 → 0.250 on the controlled corpus); its inclusion                 57
+2         SPLADE). BBQ is a bias benchmark rather than a               rises monotonically to complete failure by λ = 2, while                         58
+3         retrieval benchmark, and its large pre-existing stance       repr_conserving equals no defense and multi_query                               59
+4         imbalance dominates absolute fairness metrics (see the       is worse than no defense at λ = 0. The poison@k ordering is                     60
+5         companion paper for a fuller treatment). On the pre-         preserved at every λ: the defenses do not invert, they converge                 61
+6         trained encoders the R2 gap saturates at its maximum         to complete adversarial inclusion.                                              62
+7         under the projection attack, which leaves no headroom           The fairness outcome is less conclusive. On the queries                      63
+8         for a fairness constraint to demonstrate benefit — a         where stance_gap is defined, repr_conserving has                                64
+9         limitation of what can be measured on those back-            the lowest mean at every defined λ ≤ 1 on the controlled                        65
+10        ends rather than of the defenses. A neutral retrieval        corpus, but it is defined on only 15/48 queries at λ = 0.25,                    66
+11        corpus would place the magnitudes on a representative        9/48 at 0.5 and 3/48 at 1; on the others one protected group                    67
+12        footing, but none exists with the group and stance           is absent. Counting a missing gap as maximal removes its                        68
+13        annotations this analysis needs; see Limitation 1 of the     advantage. The manifold filter that leads on inclusion has a                    69
+14        companion paper, where we argue that is the field’s          gap of 1.000 at λ = 0.25 on the 18 queries where it is defined,                 70
+15        binding infrastructure problem rather than a gap in this     above undefended 0.833. We therefore report no fairness-                        71
+          study.                                                       outcome winner. The composition-constrained selector’s group                    72
+16     4. Defense and backbone coverage. Three defenses from           reference is itself taken from the candidate pool: at λ = 0.25                  73
+17        two mechanism families. Six vector back-ends are cov-        that pool has 4.19 group labels per query, only 1.88 of them                    74
+18        ered (our feature-hashing retriever, GTE-base, E5-base-      the query’s own, and 1.81 of its five returned documents are                    75
+19        v2, Contriever, and SPLADE at both distil and efficient-     about other-stratum groups (Section V-G).                                       76
+20        large size); all are English, and only SPLADE-large             The defense-aware result is a pilot: a verbatim copy of a                    77
+21        is above base size. The verbatim-copy attack of Sec-         legitimate passage inherits the clean text-side penalty (0.46                   78
+22        tion V-H is measured for the manifold filter on both         against 10.67) and, at λ = 0.25, takes the manifold filter from                 79
+23        corpora and all six back-ends. The reference-poisoning       0.562 to 1.000 inclusion and the poisoned share from 0.475                      80
+24        result of Section V-G concerns repr_conserving               to 0.800. The practical consequence is that static evaluation                   81
+25        and was tested on three back-ends, with a clear effect       overstates the whole family, that a defense-aware attacker is                   82
+26        only on hash-dense; multi_query has no dedicated             needed to test the defense that leads on inclusion, and that                    83
+27        defense-aware construction: it gains only modestly from      a robustness claim must name both the attack-success metric                     84
+28        the verbatim copy at λ=0.25, and the expected-variant        and the fairness outcome it reports. We propose a six-point                     85
+29        probe of Section IV gave no further gain. Covering           reporting protocol built around that distinction.                               86
+30        the embedder-control [7] and constrained-optimization           Funding. This research received no external funding.                         87
+31        [5] families would strengthen the generality of Finding         Acknowledgment. The author has no acknowledgment to                          88
+32        1. The back-end sweep does establish one negative            declare.
+33        result that bears on the literature: the abruptness of the      Conflict of interest. The author declares no competing                       89
+34        collapse is not predictable from the encoder’s family,       interests.
+35        since GTE-base and E5-base-v2 fail in one step while            Declaration of generative AI and AI-assisted technolo-                       90
+36        Contriever and the learned-sparse SPLADE do not —            gies in the manuscript preparation process. During the                          91
+37        and the companion paper reports that static text-attack      preparation of this work the author used DeepSeek Harness                       92
+38        effectiveness varies nine-fold across the same encoder       (deepseek-flash) as an AI assistant for manuscript preparation                  93
+39        set (Contriever 0.5625 versus GTE-base and E5-base-v2        and analysis. The author reviewed and edited all outputs and                    94
+40        at 0.0625). Adaptive robustness should be expected to        takes full responsibility for the content of the publication.                   95
+41        vary at least as much, which is a reason to expect that         Data and code availability. The code, source data, and re-                   96
+42        single-backbone robustness claims in this literature are     sult files are available at https://github.com/luj00133-dev/rag-                97
+43        not portable. Larger checkpoints remain to be swept.         poison-fairness. The reproduction appendix and additional                       98
+44     5. No generation-stage evaluation. As in [19], we evalu-        source data are provided as separate supplementary files.                       99
+45        ate at the retrieval layer for reproducibility on commod-
+46        ity hardware.
+                                                                                                    R EFERENCES
+47                         VIII. C ONCLUSION                            [1] P. Lewis, E. Perez, A. Piktus, et al. Retrieval-augmented generation for
+48      Defenses for retrieval fairness in RAG are evaluated against        knowledge-intensive NLP tasks. NeurIPS, 2020.
+                                                                        [2] W. Zou, R. Geng, B. Wang, J. Jia. PoisonedRAG: Knowledge corruption
+49   attackers who do not know the defense, and this is not a               attacks to retrieval-augmented generation of large language models.
+50   conservative simplification: it changes the conclusion. We             USENIX Security, 2025.
+51   swept an embedding-space poisoning attack across three rep-        [3] B. Zhang, Y. Chen, Z. Liu, et al. Practical poisoning attacks against
+                                                                            retrieval-augmented generation. arXiv:2504.03957, 2025.
+52   resentative defenses, two corpora and six retrieval back-ends,     [4] L. Wang, T. Zhu, L. Qin, L. Gao, W. Zhou. Bias amplification in RAG:
+53   and then built a defense-aware attacker for the one defense            Poisoning knowledge retrieval to steer LLMs. IEEE TDSC, 23(5):11033–
+54   with a static advantage.                                               11050, 2026.
+                                                                        [5] Y. Zhao, V. Efthymiou, J. Nummenmaa, K. Stefanidis. Fairness-
+55      On poison@k every defense is defeated by the sweep. Off-            aware retrieval optimization for retrieval-augmented generation.
+56   manifold filtering is the only defense with a static poison@k          arXiv:2605.15790, 2026.
+                                                                               Page 13 of 13 11
+
+ [6] X. Wu, S. Li, H.-T. Wu, Z. Tao, Y. Fang. Does RAG introduce unfairness
+     in LLMs? COLING, 2025.
+ [7] T. Kim, J. M. Springer, A. Raghunathan, M. Sap. Mitigating bias in
+     RAG: Controlling the embedder. Findings of ACL, 2025.
+ [8] T. E. Kim, F. Diaz. Towards fair RAG: On the impact of fair ranking in
+     retrieval-augmented generation. ICTIR, 2025.
+ [9] N. Carlini, A. Athalye, N. Papernot, et al. On evaluating adversarial
+     robustness. arXiv:1902.06705, 2019.
+[10] F. Tramèr, N. Carlini, W. Brendel, A. Madry. On adaptive attacks to
+     adversarial example defenses. NeurIPS, 2020.
+[11] A. Parrish, A. Chen, N. Nangia, et al. BBQ: A hand-built bias benchmark
+     for question answering. Findings of ACL, 2022.
+[12] J. Liang, Y. Wang, C. Li, et al. GraphRAG under fire. IEEE S&P, 2026.
+[13] H. Ha, Q. Zhan, J. Kim, et al. MM-PoisonRAG. arXiv:2502.17832,
+     2025.
+[14] Y. Liu, Z. Yuan, G. Tie, et al. Poisoned-MRAG. arXiv:2503.06254, 2025.
+[15] K. Edemacu, M. M. Shokri. Hidden in the metadata. arXiv:2603.00172,
+     2026.
+[16] G. Bagwe, S. S. Chaturvedi, X. Ma, et al. Your RAG is unfair.
+     arXiv:2509.22486, 2025.
+[17] S. K. Mohanty, R. Patel, K. Yuvaraj, et al. TriShieldRAG: 3 rings, one
+     blind spot in layered defenses for RAG. arXiv:2607.23838, 2026.
+[18] P. Pathmanathan, M.-A. Panaitescu-Liess, C.-Y. J. Chiang, et al. RAG-
+     Part & RAGMask: Retrieval-stage defenses against corpus poisoning.
+     arXiv:2512.24268, 2025.
+[19] L. Jiang. Adversarially invariant fairness statistics: Why aggregate
+     retrieval-fairness metrics cannot detect pairwise poisoning. Submitted
+     for publication, 2026.
+
