@@ -13,6 +13,7 @@ Author: Lu Jiang
 - Review PDF: `paper/Jiang_TDSC_Manuscript.pdf`
 - LaTeX source (IEEEtran, 11 pages): `paper/latex/Jiang_TDSC_Manuscript.tex`
 - Cover letter: `paper/Jiang_TDSC_CoverLetter.pdf`
+- Separate supplementary Appendix A (Reproduction): `paper/Jiang_TDSC_Appendices.pdf`
 - Figures and source data: `paper/figures_B/`
 - Portal source-data package: `paper/Jiang_TDSC_Source_Data.zip`
 

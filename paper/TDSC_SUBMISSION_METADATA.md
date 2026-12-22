@@ -38,9 +38,13 @@ account password to the assistant.**
    AI-use questions consistently with the statements above. The companion paper
    is a separate manuscript under review; it is disclosed in the cover letter and
    reference [19].
-6. Upload `Jiang_TDSC_Manuscript.pdf` and `Jiang_TDSC_CoverLetter.pdf`; upload
-   source files only if the portal requests them. Then complete the final author
-   approval/submit action.
+6. In the Manuscript file field upload `paper/latex/Jiang_TDSC_Manuscript.tex`.
+   In Cover letter/Comments upload `Jiang_TDSC_CoverLetter.pdf`. Upload
+   `Jiang_TDSC_Appendices.pdf` as a separate Supplementary Material for Review
+   file (required after the 2026-12-22 admin return; Appendix A must not be in
+   the main manuscript). Upload `Jiang_TDSC_LaTeX_Supplementary.zip` to the
+   LaTeX Supplementary File field so the TEX has its figures. Then complete the
+   final author approval/submit action.
 
 ## Check before clicking Submit
 

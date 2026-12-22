@@ -14,7 +14,9 @@ significant component and explicitly puts LLM security out of scope (checked
 |---|---|
 | `Jiang_TDSC_Manuscript.pdf` | **final review PDF: IEEEtran two-column, 11 pages, four figures** |
 | `latex/Jiang_TDSC_Manuscript.tex` / `latex/Jiang_TDSC_Manuscript.pdf` | LaTeX source and build output of the two-column PDF |
-| `Jiang_TDSC_Manuscript.docx` | Word content version, single-column, 20 pages (not the formatted submission) |
+| `Jiang_TDSC_Manuscript.docx` | Word content version, single-column, 19 pages (not the formatted submission) |
+| `Jiang_TDSC_Appendices.pdf` | **separate Appendix A (2 pages) — required after the 2026-12-22 admin return; upload as supplementary file** |
+| `Jiang_TDSC_Appendices.docx` / `.md` | editable/source versions of the separate appendix |
 | `Jiang_TDSC_CoverLetter.pdf` | **upload-ready cover letter PDF (3 pages)** |
 | `Jiang_TDSC_CoverLetter.docx` | editable Word version of the cover letter |
 | `Jiang_TDSC_CoverLetter.md` | cover-letter source (author must confirm declarations) |
@@ -212,7 +214,7 @@ shows several optional upload fields.
 | Manuscript file (`DOC, DOCX or TEX`) | `latex/Jiang_TDSC_Manuscript.tex` | the source of the 11-page IEEEtran PDF |
 | Cover letter / Comments | `Jiang_TDSC_CoverLetter.pdf` | already uploaded in the screenshot |
 | LaTeX Supplementary File | `Jiang_TDSC_LaTeX_Supplementary.zip` | four figure PDFs needed by the TEX to compile |
-| Supplementary Material for Review | `Jiang_TDSC_Source_Data.zip` | four source-data CSVs named in the figure captions |
+| Supplementary Material for Review | **`Jiang_TDSC_Appendices.pdf`** (required) and optionally `Jiang_TDSC_Source_Data.zip` | the editor returned the manuscript on 2026-12-22 because appendices may not be in the main file; Appendix A is now a separate two-page supplementary file. The source-data ZIP holds the four CSVs named in the figure captions. |
 | Main Document - Tracked Changes | **skip** | initial submission, not a revision; no tracked-changes version exists |
 | Image | **skip** | figures are supplied as LaTeX supplementary files; they are embedded in the PDF |
 | Previously Published - Statement / Files | **skip** | nothing previously published; the companion is separate and under review |
@@ -222,6 +224,13 @@ The `Jiang_TDSC_Manuscript.pdf` is the reading/review copy and should not be put
 in the portal's Manuscript file slot (it accepts only DOC/DOCX/TEX).
 No separate title page is needed: TDSC is single-anonymous and the author block is
 inside the manuscript. No IEEE highlights are required.
+
+**2026-12-22 editorial return:** the administrator returned the submission because
+the IEEE Computer Society does not allow appendices inside the main manuscript
+file. Appendix A (Reproduction) has been removed from the main Markdown/TEX/PDF
+and rebuilt as the separate `Jiang_TDSC_Appendices.pdf` (2 pages). The main
+manuscript is 11 pages without it. Resubmit with the main manuscript file plus
+the appendix as a separate supplementary file.
 
 ## Still to do before portal upload
 

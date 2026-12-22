@@ -283,6 +283,10 @@ The defense-aware result is a pilot: a verbatim copy of a legitimate passage inh
 
 **Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used DeepSeek Harness (deepseek-flash) as an AI assistant for manuscript preparation and analysis. The author reviewed and edited all outputs and takes full responsibility for the content of the publication.
 
+**Data and code availability.** The code, source data, and result files are available at
+https://github.com/luj00133-dev/rag-poison-fairness. The reproduction appendix and
+additional source data are provided as separate supplementary files.
+
 ---
 
 ## References
@@ -324,66 +328,3 @@ The defense-aware result is a pilot: a verbatim copy of a legitimate passage inh
 [18] P. Pathmanathan, M.-A. Panaitescu-Liess, C.-Y. J. Chiang, et al. RAGPart & RAGMask: Retrieval-stage defenses against corpus poisoning. *arXiv:2512.24268*, 2025.
 
 [19] L. Jiang. Adversarially invariant fairness statistics: Why aggregate retrieval-fairness metrics cannot detect pairwise poisoning. Submitted for publication, 2026.
-
----
-
-## Appendix A. Reproduction
-
-```bash
-# controlled corpus, adaptive sweep (~25 s, CPU)
-python -m src.run_experiment \
-    --config configs/default.json
-
-# natural corpus (BBQ), replication (~165 s, CPU)
-python -m src.run_experiment \
-    --config configs/bbq.json
-
-# adaptive results: results/<tag>/adaptive.csv
-```
-
-The sweep is produced by `src.attacks.poisoning.subspace_project` driven over
-$\lambda$; `run_adaptive` in `src/run_experiment.py` reports `poison@k` per
-$\lambda$ for the three defenses. The same $\lambda$ is used for every defense:
-this is a strength sweep, not a defense-aware optimization (the
-`adaptive_subspace_project` helper is not called by the runner). The
-defense-aware attack of §5.5 is `analysis/defense_aware_attack.py`:
-
-```bash
-# hash-dense -> results/defense_aware
-python analysis/defense_aware_attack.py
-
-python analysis/defense_aware_attack.py \
-    --config configs/contriever_ad.json \
-    --std-adaptive results/contriever_ad/adaptive.csv \
-    --out results/defense_aware_contriever \
-    --label "controlled corpus, Contriever, k=5"
-```
-
-Code, source data, and result files: **https://github.com/luj00133-dev/rag-poison-fairness**.
-
-No GPU is required; both corpora run to completion on CPU in under three minutes.
-The six-back-end adaptive sweep of §5.2.1 is reproduced by:
-
-```bash
-export HF_ENDPOINT=https://hf-mirror.com
-# where huggingface.co is unreachable
-
-python -m src.run_experiment \
-    --config configs/default.json \
-    --out results/repro_check
-python -m src.run_experiment \
-    --config configs/align_gte_ad.json
-python -m src.run_experiment \
-    --config configs/align_e5.json
-python -m src.run_experiment \
-    --config configs/contriever_ad.json
-python -m src.run_experiment \
-    --config configs/align_splade.json
-python -m src.run_experiment \
-    --config configs/align_splade_large.json
-```
-
-`analysis/collapse_table.py` prints the collapse table across all six back-ends directly
-from the committed CSVs.
-
-Re-running `configs/default.json` reproduces the committed `results/full/` adaptive cells exactly (18 of 18 bit-identical); we apply this check before quoting a number.
